@@ -43,6 +43,7 @@ function topo(ativa) {
   const link = (rota, nome, icone) => h('a', { href: `#/${rota}`, class: 'nav-link', 'aria-current': ativa === rota ? 'page' : null }, ic(icone), h('span', {}, nome));
   return h('header', { class: 'topo' },
     h('div', { class: 'topo-in' },
+      h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': t('voltarCF') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('a', { class: 'marca', href: '#/estudio', 'aria-label': 'Morpho.ux' },
         h('img', { src: 'img/icone.svg', alt: '', width: 36, height: 36 }),
         h('span', {}, 'Morpho', h('b', {}, '.ux'))),
@@ -77,6 +78,7 @@ function telaAbertura() {
   const entrar = () => { E.estado().viuAbertura = true; E.salvar(); };
   limpar(app).append(h('main', { id: 'conteudo', class: 'abertura', tabindex: '-1' },
     h('div', { class: 'abertura-texto' },
+      h('a', { class: 'voltar-cf abertura-voltar', href: '/code-fauna/', 'aria-label': t('voltarCF') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('div', { class: 'idioma claro', role: 'group', 'aria-label': t('idioma') },
         ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), onclick: () => trocarLang(l) }, l === 'pt' ? 'Português' : 'English'))),
       h('p', { class: 'kicker' }, t('welKicker')),

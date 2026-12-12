@@ -78,6 +78,9 @@ html.calmo *, html.calmo *::before, html.calmo *::after { transition: none !impo
 /* Topo: claro, para não pesar na vista */
 .topo { position: sticky; top: 0; z-index: 20; background: rgba(250, 249, 245, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); border-bottom: 1px solid var(--linha); }
 .topo-in { max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.voltar-cf { font: 700 .85rem/1 var(--titulo); color: var(--mute); text-decoration: none; white-space: nowrap; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--linha); background: rgba(255, 255, 255, .6); }
+.voltar-cf:hover { color: var(--indigo); border-color: var(--indigo); }
+.abertura-voltar { display: inline-block; margin: 0 12px 12px 0; vertical-align: top; }
 .marca { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 1.25rem var(--titulo); margin-right: auto; letter-spacing: -.03em; }
 .marca b { color: var(--indigo); font-weight: 800; }
 .marca img { border-radius: 11px; }
@@ -93,6 +96,7 @@ html.calmo *, html.calmo *::before, html.calmo *::after { transition: none !impo
 .topo .icbtn:hover { background: var(--lavanda); }
 @media (max-width: 760px) {
   .topo-in { gap: 8px; }
+  .topo .voltar-cf .vt { display: none; }
   .topo nav { order: 3; width: 100%; justify-content: space-between; }
   .nav-link { padding: 6px 8px; white-space: nowrap; }
   .nav-link span { font-size: .82rem; }

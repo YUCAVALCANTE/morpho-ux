@@ -71,7 +71,7 @@ const UI = {
     sobre2: 'Faz parte das Code Fauna Studio Experiences: uma experiência à parte das trilhas principais, com entrada direta, progressão própria e conclusão independente. Você pode jogar antes, durante ou depois dos outros jogos.',
     sobre3: 'Esta é a versão de protótipo: quatro missões jogáveis, para testar se a proposta ensina antes de construir os 12 módulos. Personagens, participantes e dados dos testes são fictícios e simulados. As opiniões da equipe do Atelier não substituem testes com usuários reais.',
     sobre4: 'Privacidade: não há cookies de rastreamento nem métricas. Sem conta, o progresso fica só no seu navegador e pode ser apagado nos ajustes. A conta é opcional (a mesma da Code Fauna): guarda só o progresso e os certificados, e você pode baixar seus dados ou apagar a conta quando quiser. O jogo não é uma certificação profissional; as referências (Double Diamond, heurísticas de Nielsen, WCAG 2.2) fundamentam o currículo, sem associação ou endosso.',
-    codigo: 'Código no GitHub', colecao: 'Conheça a Code Fauna', personagens: 'Personagens',
+    codigo: 'Código no GitHub', colecao: 'Conheça a Code Fauna', voltarCF: 'Voltar para a Code Fauna', personagens: 'Personagens',
     // telas e tabelas
     // conta opcional (mesma da Code Fauna)
     entrar: 'Entrar', entrarTitulo: 'Entrar na Code Fauna', contaTitulo: 'Sua conta', contaDe: 'Conta de {n}',
@@ -162,7 +162,7 @@ const UI = {
     sobre2: 'It is part of Code Fauna Studio Experiences: an experience apart from the main tracks, with direct entry, its own progression and independent completion. You can play it before, during or after the other games.',
     sobre3: 'This is the prototype: four playable missions, to test whether the approach teaches before building all 12 modules. Characters, participants and test data are fictional and simulated. The Atelier team\'s opinions don\'t replace testing with real users.',
     sobre4: 'Privacy: there are no tracking cookies or analytics. Without an account, progress lives only in your browser and can be erased in Settings. The account is optional (the same Code Fauna account): it keeps only your progress and certificates, and you can download your data or delete it at any time. The game is not a professional certification; the references (Double Diamond, Nielsen\'s heuristics, WCAG 2.2) ground the curriculum, without affiliation or endorsement.',
-    codigo: 'Code on GitHub', colecao: 'Discover Code Fauna', personagens: 'Characters',
+    codigo: 'Code on GitHub', colecao: 'Discover Code Fauna', voltarCF: 'Back to Code Fauna', personagens: 'Characters',
     entrar: 'Sign in', entrarTitulo: 'Sign in to Code Fauna', contaTitulo: 'Your account', contaDe: '{n}\'s account',
     entrarTx: 'It\'s optional. With an account, your progress is saved in the cloud, you can continue on any device and you can issue the certificate with a verification code. It\'s the same account as the other Code Fauna games. Without one, everything still works and progress stays in this browser.',
     entrarPriv: 'We keep only your progress and what the provider sends to identify the account (name and email). No ads, no analytics, no selling data. You can download your data or delete the account at any time.',
