@@ -27,6 +27,10 @@ Regras que valem para todo conteúdo:
 
 Correções de tradução e relatos de barreiras de acessibilidade são muito bem-vindos.
 
+## Licença das contribuições
+
+Ao contribuir, você concorda que o código entra sob a licença AGPL-3.0 e o conteúdo e a arte sob CC BY-NC-SA 4.0, como o resto do projeto.
+
 ---
 
 **English:** open an issue for mistakes. Missions are JSON files in `conteudo/missoes/`, every text has `pt` and `en`. Run the two test commands above before opening a pull request.
