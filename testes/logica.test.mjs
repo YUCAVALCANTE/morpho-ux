@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { contraste, razaoExibida, passaContraste, avaliarClassificacao, avaliarMarcacao, avaliarSinais, avaliarFoco, mover } from '../js/logica.js';
+import { contraste, razaoExibida, passaContraste, avaliarClassificacao, avaliarMarcacao, avaliarSinais, avaliarFoco, mover, caminhoAte, avaliarEstrutura, avaliarWireframe } from '../js/logica.js';
 
 const ler = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const missoes = readdirSync(new URL('../conteudo/missoes/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => ler(`conteudo/missoes/${f}`));
@@ -85,6 +85,24 @@ test('cada missão começa sem estar resolvida e as demonstrações resolvem', (
         assert.equal(avaliarFoco(e.inicial, e.certa, true).ok, false, `${onde}: a ordem inicial já está certa`);
         assert.deepEqual([...e.inicial].sort(), e.elementos.map(x => x.id).sort(), onde);
       }
+      if (e.tipo === 'arvore') {
+        const caminho = caminhoAte(e.arvore, e.alvo);
+        assert.ok(caminho && caminho.length >= 2, `${onde}: o alvo precisa estar dentro de uma seção`);
+        assert.ok(e.acharam < e.participantes / 2, `${onde}: o teste antigo deveria mostrar o problema`);
+      }
+      if (e.tipo === 'estrutura') {
+        const votado = Object.fromEntries(e.itens.map(i => [i.id, i.grupoVotado]));
+        assert.equal(avaliarEstrutura(e.itens, votado).ok, true, onde);
+        assert.equal(avaliarEstrutura(e.itens, {}).ok, false, onde);
+        for (const it of e.itens) assert.ok(it.votos > 0 && it.votos <= 12, `${onde}/${it.id}: votos`);
+      }
+      if (e.tipo === 'wireframe') {
+        assert.equal(avaliarWireframe(e.solucao, e.regras).ok, true, `${onde}: a solução da demonstração não passa`);
+        assert.equal(avaliarWireframe(e.inicial, e.regras).ok, false, `${onde}: a tela inicial já passa`);
+        const todosGrandes = e.blocos.map(b => ({ id: b.id, tamanho: 'grande' }));
+        assert.equal(avaliarWireframe(todosGrandes, e.regras).ok, false, `${onde}: tudo na tela e grande não pode passar`);
+        for (const f of avaliarWireframe(e.inicial, e.regras).falhas) assert.ok(e.fbs[f], `${onde}: falta retorno para ${f}`);
+      }
     }
   }
 });
@@ -111,4 +129,31 @@ test('os números citados nas opções certas batem com as tabelas', () => {
   assert.ok(ev.opcoes.find(o => o.ok).texto.pt.includes('10 pessoas'));
   const t = m.transferencia;
   assert.ok(t.tabela.linhas[0].includes('6 / 10') && t.tabela.linhas[0].includes('9 / 10'));
+});
+
+test('árvore, estrutura e wireframe: regras básicas', () => {
+  const arv = [{ id: 'a', filhos: [{ id: 'b', filhos: [{ id: 'c' }] }] }, { id: 'd' }];
+  assert.deepEqual(caminhoAte(arv, 'c'), ['a', 'b', 'c']);
+  assert.deepEqual(caminhoAte(arv, 'd'), ['d']);
+  assert.equal(caminhoAte(arv, 'x'), null);
+  const itens = [{ id: 'x', aceitos: ['g1', 'g2'] }, { id: 'y', aceitos: ['g1'] }];
+  assert.equal(avaliarEstrutura(itens, { x: 'g2', y: 'g1' }).ok, true);
+  assert.deepEqual(avaliarEstrutura(itens, { x: 'g3' }).errados, ['x']);
+  assert.deepEqual(avaliarEstrutura(itens, { x: 'g3' }).vazios, ['y']);
+  const regras = { visiveis: ['a'], ocultos: ['z'], noTopo: { ids: ['a'], n: 1 }, grande: ['a'], maxGrandes: 1 };
+  assert.equal(avaliarWireframe([{ id: 'a', tamanho: 'grande' }, { id: 'b', tamanho: 'medio' }], regras).ok, true);
+  assert.deepEqual(avaliarWireframe([{ id: 'b', tamanho: 'grande' }, { id: 'a', tamanho: 'grande' }, { id: 'z', tamanho: 'pequeno' }], regras).falhas,
+    ['oculto:z', 'topo:a', 'maxGrandes']);
+  assert.deepEqual(avaliarWireframe([], regras).falhas, ['visivel:a']);
+});
+
+test('os números do módulo 04 batem entre etapas', () => {
+  const m = missoes.find(x => x.id === 'onde-esta-meu-jogo');
+  const arv = m.etapas.find(x => x.tipo === 'arvore');
+  const re = m.etapas.find(x => x.id === 'reteste');
+  assert.equal(re.tabela.linhas[0][1], `${arv.acharam} / ${arv.participantes}`);
+  assert.ok(arv.concluido.pt.includes(`${arv.acharam} de ${arv.participantes}`));
+  assert.ok(arv.concluido.pt.includes(`${arv.procuraram.conta} foram`));
+  const est = m.etapas.find(x => x.tipo === 'estrutura');
+  for (const it of est.itens.filter(i => est.pistas[1].pt.includes(i.nome.pt))) assert.ok(est.pistas[1].pt.includes(`${it.votos} de 12`));
 });

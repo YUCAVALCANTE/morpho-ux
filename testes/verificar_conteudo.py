@@ -107,6 +107,55 @@ def conferir_etapa(e, caminho):
         uma_certa(e["opcoes"], f"{caminho}.opcoes")
     if tipo == "foco" and sorted(e["inicial"]) != sorted(e["certa"]):
         erro(f"{caminho}: ordem inicial e certa têm elementos diferentes")
+    if tipo == "arvore":
+        def ids_arvore(nos):
+            for n in nos:
+                yield n["id"]
+                yield from ids_arvore(n.get("filhos", []))
+        def folhas(nos):
+            for n in nos:
+                if n.get("filhos"):
+                    yield from folhas(n["filhos"])
+                else:
+                    yield n["id"]
+        todos = list(ids_arvore(e["arvore"]))
+        if len(todos) != len(set(todos)):
+            erro(f"{caminho}: ids repetidos na árvore")
+        if e["alvo"] not in set(folhas(e["arvore"])):
+            erro(f"{caminho}: o alvo {e['alvo']} precisa ser uma folha da árvore")
+        for k, v in e.get("procuraram", {}).items():
+            if k not in todos:
+                erro(f"{caminho}: procuraram cita {k}, que não está na árvore")
+            if not 0 < v <= e["participantes"]:
+                erro(f"{caminho}: procuraram[{k}] fora de 1..participantes")
+        if not 0 < e["acharam"] <= e["participantes"]:
+            erro(f"{caminho}: acharam fora de 1..participantes")
+    if tipo == "estrutura":
+        grupos = {g["id"] for g in e["grupos"]}
+        for it in e["itens"]:
+            if not it["aceitos"] or not set(it["aceitos"]) <= grupos:
+                erro(f"{caminho}: item {it['id']} aceita grupo inexistente")
+            if it["grupoVotado"] not in it["aceitos"]:
+                erro(f"{caminho}: o grupo mais votado de {it['id']} precisa ser aceito")
+    if tipo == "wireframe":
+        cat = {b["id"] for b in e["blocos"]}
+        reg = e["regras"]
+        citados = set(reg.get("visiveis", [])) | set(reg.get("ocultos", [])) | set(reg.get("grande", []))
+        citados |= set(reg.get("noTopo", {}).get("ids", []))
+        for lista in ("inicial", "solucao"):
+            bl = [b["id"] for b in e[lista]]
+            if not set(bl) <= cat or len(bl) != len(set(bl)):
+                erro(f"{caminho}.{lista}: blocos repetidos ou fora do catálogo")
+            if any(b["tamanho"] not in ("pequeno", "medio", "grande") for b in e[lista]):
+                erro(f"{caminho}.{lista}: tamanho inválido")
+        if not citados <= cat:
+            erro(f"{caminho}: regras citam blocos fora do catálogo")
+        chaves = {f"visivel:{i}" for i in reg.get("visiveis", [])} | {f"oculto:{i}" for i in reg.get("ocultos", [])}
+        chaves |= {f"topo:{i}" for i in reg.get("noTopo", {}).get("ids", [])} | {f"grande:{i}" for i in reg.get("grande", [])}
+        if reg.get("maxGrandes") is not None:
+            chaves.add("maxGrandes")
+        if chaves - set(e["fbs"]):
+            erro(f"{caminho}: falta retorno (fbs) para {sorted(chaves - set(e['fbs']))}")
 
 
 for mid, n in citadas.items():

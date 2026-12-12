@@ -78,3 +78,48 @@ export function mover(lista, i, delta) {
   [nova[i], nova[j]] = [nova[j], nova[i]];
   return nova;
 }
+
+// ---------- Módulo 04: arquitetura da informação ----------
+
+// Caminho (lista de ids) da raiz até um nó da árvore de navegação, ou null.
+export function caminhoAte(arvore, alvo, trilha = []) {
+  for (const no of arvore) {
+    const aqui = [...trilha, no.id];
+    if (no.id === alvo) return aqui;
+    if (no.filhos) {
+      const r = caminhoAte(no.filhos, alvo, aqui);
+      if (r) return r;
+    }
+  }
+  return null;
+}
+
+// Uma estrutura proposta: cada item vai para um grupo. itens: [{id, aceitos:[ids de grupo]}].
+// Devolve os itens sem grupo e os que estão num grupo que a pesquisa não sustenta.
+export function avaliarEstrutura(itens, atribuicao) {
+  const vazios = itens.filter(it => !atribuicao[it.id]).map(it => it.id);
+  const errados = itens.filter(it => atribuicao[it.id] && !it.aceitos.includes(atribuicao[it.id])).map(it => it.id);
+  return { ok: !vazios.length && !errados.length, vazios, errados, certos: itens.length - vazios.length - errados.length, total: itens.length };
+}
+
+// ---------- Módulo 05: wireframes ----------
+
+// blocos: [{id, tamanho: 'grande'|'medio'|'pequeno'}] na ordem da tela (os ocultos não entram).
+// regras: { noTopo: {ids, n}, visiveis: [ids], ocultos: [ids], maxGrandes, grande: [ids] }
+// Devolve a lista de regras que falharam (chaves), na ordem em que o feedback deve aparecer.
+export function avaliarWireframe(blocos, regras) {
+  const ids = blocos.map(b => b.id);
+  const falhas = [];
+  for (const id of regras.visiveis || []) if (!ids.includes(id)) { falhas.push(`visivel:${id}`); }
+  for (const id of regras.ocultos || []) if (ids.includes(id)) { falhas.push(`oculto:${id}`); }
+  if (regras.noTopo) {
+    const topo = ids.slice(0, regras.noTopo.n);
+    for (const id of regras.noTopo.ids) if (ids.includes(id) && !topo.includes(id)) falhas.push(`topo:${id}`);
+  }
+  for (const id of regras.grande || []) {
+    const b = blocos.find(x => x.id === id);
+    if (b && b.tamanho !== 'grande') falhas.push(`grande:${id}`);
+  }
+  if (regras.maxGrandes != null && blocos.filter(b => b.tamanho === 'grande').length > regras.maxGrandes) falhas.push('maxGrandes');
+  return { ok: !falhas.length, falhas };
+}

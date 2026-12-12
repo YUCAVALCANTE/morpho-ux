@@ -2,10 +2,16 @@
 import { t, tx, L } from '../i18n.js';
 import { h, som, escolha, limpar, tabela, retorno } from '../ui.js';
 import { MAQUETES } from '../maquetes.js';
+import { celularWire } from './wireframe.js';
 
 export function etapa(ctx, def) {
   const blocos = [];
   if (def.tela) blocos.push(MAQUETES[def.tela]());
+  if (def.wireframes) { // compara os wireframes que a pessoa montou nas etapas anteriores
+    const cels = def.wireframes.map(w => ctx.memoria[w.memoria]).filter(Boolean)
+      .map(m => celularWire(m.blocos, m.catalogo, L(`Para ${tx(m.persona.nome)}`, `For ${tx(m.persona.nome)}`)));
+    if (cels.length) blocos.push(h('div', { class: 'telas-lado wf-comparar' }, cels));
+  }
   if (def.tabela) {
     blocos.push(h('div', { class: 'evid-tabela' },
       tabela(def.tabela.cabecalho.map(tx), def.tabela.linhas.map(l => l.map(tx)), L('Registros dos testes (dados simulados)', 'Test records (simulated data)'))));
@@ -13,7 +19,7 @@ export function etapa(ctx, def) {
   if (def.relatos?.length) {
     blocos.push(h('section', { class: 'relatos', 'aria-label': t('relatos') },
       h('h3', {}, t('relatos')),
-      h('ul', {}, def.relatos.map(r => h('li', { class: `relato relato-${r.tela.toLowerCase()}` }, h('span', { class: 'relato-tela' }, t('relatosDe', { x: r.tela })), h('q', {}, tx(r.texto).replace(/^"|"$/g, '')))))));
+      h('ul', {}, def.relatos.map(r => h('li', { class: `relato relato-${String(r.id || tx(r.tela)).toLowerCase()}` }, h('span', { class: 'relato-tela' }, t('relatosDe', { x: tx(r.tela) })), h('q', {}, tx(r.texto).replace(/^"|"$/g, '')))))));
   }
   let tentativas = 0;
   const esc = escolha({

@@ -1,0 +1,187 @@
+{
+  "id": "onde-esta-meu-jogo",
+  "modulo": 4,
+  "titulo": { "pt": "Onde está o meu jogo?", "en": "Where is my game?" },
+  "resumo": { "pt": "O app da Ludoteca Ipê empresta jogos de tabuleiro e oferece jogos educativos online. As pessoas até encontram jogos novos, mas quase ninguém consegue voltar ao que estava fazendo.", "en": "The Ipê Game Library app lends board games and offers educational games online. People manage to find new games, but almost nobody can get back to what they were doing." },
+  "duracao": 14,
+  "conceitos": ["arquitetura-informacao", "card-sorting", "teste-arvore", "rotulo-claro", "tarefa"],
+  "simulado": true,
+  "abertura": [
+    { "quem": "nilo", "texto": { "pt": "Olá! Eu cuido de estruturas: onde cada coisa mora e que nome ela tem. A Ludoteca Ipê mandou um pedido curto: \"ninguém acha o jogo que pausou\".", "en": "Hi! I look after structures: where each thing lives and what it's called. Ipê Game Library sent a short request: \"nobody can find the game they paused\"." } },
+    { "quem": "luma", "texto": { "pt": "Os relatos dizem que as duas tarefas mais comuns são retomar um jogo online e ver ou renovar um empréstimo. Descobrir jogos novos vem depois.", "en": "The accounts say the two most common tasks are resuming an online game and checking or renewing a loan. Discovering new games comes after that." } },
+    { "quem": "nilo", "texto": { "pt": "Antes de mexer em qualquer coisa, você vai procurar como se fosse uma pessoa usando o app. Sem olhar o mapa inteiro.", "en": "Before changing anything, you'll search as if you were someone using the app. Without looking at the whole map." } }
+  ],
+  "pergunta": { "pt": "Como organizar o app para que as pessoas encontrem o que vieram fazer, e como saber se a nova estrutura funciona?", "en": "How should the app be organised so people find what they came to do, and how do we know the new structure works?" },
+  "etapas": [
+    {
+      "id": "vocabulario", "tipo": "classificar", "modo": "learn",
+      "titulo": { "pt": "As peças da arquitetura", "en": "The pieces of architecture" },
+      "instrucao": { "pt": "Cada frase descreve uma parte da arquitetura da informação. Escolha qual.", "en": "Each sentence describes a part of information architecture. Pick which one." },
+      "categorias": [
+        { "id": "organizacao", "nome": { "pt": "Organização (grupos)", "en": "Organisation (groups)" } },
+        { "id": "rotulagem", "nome": { "pt": "Rotulagem", "en": "Labelling" } },
+        { "id": "navegacao", "nome": { "pt": "Navegação", "en": "Navigation" } },
+        { "id": "busca", "nome": { "pt": "Busca", "en": "Search" } }
+      ],
+      "itens": [
+        { "texto": { "pt": "Jogos de tabuleiro, jogos online e novidades ficam juntos na mesma seção.", "en": "Board games, online games and new arrivals sit together in the same section." }, "certo": "organizacao",
+          "fb": { "pt": "Decidir o que fica junto é organização: a base de qualquer estrutura.", "en": "Deciding what goes together is organisation: the base of any structure." } },
+        { "texto": { "pt": "A seção se chama \"Descobrir jogos\" em vez de \"Diversos\".", "en": "The section is called \"Discover games\" instead of \"Miscellaneous\"." }, "certo": "rotulagem",
+          "fb": { "pt": "O nome de uma seção é rotulagem. Um bom rótulo diz o que a pessoa vai encontrar ali.", "en": "A section's name is labelling. A good label says what people will find there." } },
+        { "texto": { "pt": "Uma barra fixa no rodapé leva a Continuar, Empréstimos e Descobrir de qualquer tela.", "en": "A fixed bar at the bottom leads to Continue, Loans and Discover from any screen." }, "certo": "navegacao",
+          "fb": { "pt": "Os caminhos para se mover entre as partes são a navegação.", "en": "The paths for moving between parts are the navigation." } },
+        { "texto": { "pt": "Digitar \"cooperativo\" mostra jogos em que todos jogam juntos, mesmo que o nome não tenha essa palavra.", "en": "Typing \"cooperative\" shows games where everyone plays together, even if the name lacks that word." }, "certo": "busca",
+          "fb": { "pt": "Encontrar digitando, inclusive por sinônimos e características, é o sistema de busca.", "en": "Finding by typing, including by synonyms and features, is the search system." } }
+      ],
+      "concluido": { "pt": "Organização, rótulos, navegação e busca trabalham juntos. Quando um falha, os outros não salvam a tarefa.", "en": "Organisation, labels, navigation and search work together. When one fails, the others can't save the task." },
+      "pistas": [
+        { "pt": "Pergunte: a frase fala de o que fica junto, de como algo se chama, de como se move entre partes ou de encontrar digitando?", "en": "Ask: is the sentence about what goes together, what something is called, how to move between parts, or finding by typing?" },
+        { "pt": "Exemplo: \"Descobrir jogos\" em vez de \"Diversos\" é a troca de um nome. Isso é rotulagem.", "en": "Example: \"Discover games\" instead of \"Miscellaneous\" is a change of name. That's labelling." },
+        { "pt": "Mesma seção: organização. Nome da seção: rotulagem. Barra fixa no rodapé: navegação. Digitar \"cooperativo\": busca.", "en": "Same section: organisation. Section name: labelling. Fixed bottom bar: navigation. Typing \"cooperative\": search." }
+      ]
+    },
+    {
+      "id": "teste-arvore", "tipo": "arvore", "modo": "lab",
+      "titulo": { "pt": "Procure como quem usa", "en": "Search like a user" },
+      "instrucao": { "pt": "Este é o menu atual do app, só com os nomes, sem visual (um teste de árvore). Tarefa: você pausou um jogo online ontem e quer continuar de onde parou. Abra as seções e escolha onde acha que está. Errar faz parte: cada lugar onde você procura vira dado.", "en": "This is the app's current menu, names only, no visuals (a tree test). Task: you paused an online game yesterday and want to continue where you left off. Open the sections and pick where you think it is. Getting it wrong is part of it: every place you look becomes data." },
+      "tarefa": { "pt": "Continuar o jogo online que você pausou ontem.", "en": "Continue the online game you paused yesterday." },
+      "alvo": "sessoes",
+      "arvore": [
+        { "id": "inicio", "nome": { "pt": "Início", "en": "Home" } },
+        { "id": "catalogo", "nome": { "pt": "Catálogo", "en": "Catalogue" }, "filhos": [
+          { "id": "tabuleiro", "nome": { "pt": "Tabuleiro", "en": "Board games" } },
+          { "id": "novidades", "nome": { "pt": "Novidades", "en": "New arrivals" } },
+          { "id": "diversos", "nome": { "pt": "Diversos", "en": "Miscellaneous" }, "filhos": [
+            { "id": "online", "nome": { "pt": "Jogos online", "en": "Online games" }, "filhos": [
+              { "id": "todos-online", "nome": { "pt": "Todos os jogos online", "en": "All online games" } },
+              { "id": "sessoes", "nome": { "pt": "Sessões salvas", "en": "Saved sessions" } }
+            ] },
+            { "id": "brindes", "nome": { "pt": "Brindes e sorteios", "en": "Giveaways" } }
+          ] }
+        ] },
+        { "id": "conta", "nome": { "pt": "Minha conta", "en": "My account" }, "filhos": [
+          { "id": "perfil", "nome": { "pt": "Perfil", "en": "Profile" } },
+          { "id": "historico", "nome": { "pt": "Histórico", "en": "History" }, "filhos": [
+            { "id": "emprestimos", "nome": { "pt": "Empréstimos ativos", "en": "Active loans" } },
+            { "id": "jogados", "nome": { "pt": "Jogos jogados", "en": "Games played" } }
+          ] }
+        ] },
+        { "id": "mais", "nome": { "pt": "Mais", "en": "More" }, "filhos": [
+          { "id": "oficinas", "nome": { "pt": "Oficinas", "en": "Workshops" } },
+          { "id": "ajuda", "nome": { "pt": "Ajuda", "en": "Help" } }
+        ] }
+      ],
+      "procuraram": { "jogados": 5, "inicio": 1, "historico": 5, "conta": 6, "perfil": 1, "todos-online": 2 },
+      "participantes": 10,
+      "acharam": 3,
+      "concluido": { "pt": "Você achou, mas repare no caminho: Catálogo, Diversos, Jogos online, Sessões salvas. No teste simulado, só 3 de 10 pessoas chegaram lá; 6 foram primeiro em \"Minha conta\".", "en": "You found it, but look at the path: Catalogue, Miscellaneous, Online games, Saved sessions. In the simulated test, only 3 out of 10 people got there; 6 went to \"My account\" first." },
+      "pistas": [
+        { "pt": "Onde você esperaria encontrar algo que é seu e que está em andamento? Agora, onde o app colocou?", "en": "Where would you expect to find something that is yours and in progress? Now, where did the app put it?" },
+        { "pt": "Exemplo parcial: a palavra \"online\" aparece dentro de uma seção com nome vago. Vale abrir as seções que não dizem o que guardam.", "en": "Partial example: the word \"online\" appears inside a section with a vague name. It's worth opening sections that don't say what they hold." },
+        { "pt": "O caminho é Catálogo, Diversos, Jogos online, Sessões salvas.", "en": "The path is Catalogue, Miscellaneous, Online games, Saved sessions." }
+      ]
+    },
+    {
+      "id": "nova-estrutura", "tipo": "estrutura", "modo": "studio",
+      "titulo": { "pt": "Uma estrutura a partir das tarefas", "en": "A structure built from tasks" },
+      "instrucao": { "pt": "A Luma fez um card sorting com 12 participantes simulados: cada um agrupou os cartões do jeito que fazia sentido. Use o resultado para colocar cada cartão numa das cinco seções propostas.", "en": "Luma ran a card sort with 12 simulated participants: each grouped the cards in whatever way made sense to them. Use the result to place each card in one of the five proposed sections." },
+      "fala": { "quem": "luma", "texto": { "pt": "O número mostra quantas das 12 pessoas colocaram o cartão no grupo mais votado. Quando o empate é grande, as duas escolhas podem fazer sentido.", "en": "The number shows how many of the 12 people put the card in the most-voted group. When it's close, both choices can make sense." } },
+      "grupos": [
+        { "id": "continuar", "nome": { "pt": "Continuar jogando", "en": "Keep playing" } },
+        { "id": "emprestimos", "nome": { "pt": "Meus empréstimos", "en": "My loans" } },
+        { "id": "descobrir", "nome": { "pt": "Descobrir jogos", "en": "Discover games" } },
+        { "id": "oficinas", "nome": { "pt": "Oficinas e eventos", "en": "Workshops and events" } },
+        { "id": "conta", "nome": { "pt": "Conta e ajuda", "en": "Account and help" } }
+      ],
+      "itens": [
+        { "id": "sessoes", "nome": { "pt": "Sessões salvas", "en": "Saved sessions" }, "aceitos": ["continuar"], "votos": 11, "grupoVotado": "continuar" },
+        { "id": "jogados", "nome": { "pt": "Jogos jogados recentemente", "en": "Recently played games" }, "aceitos": ["continuar", "conta"], "votos": 7, "grupoVotado": "continuar" },
+        { "id": "emprestimos", "nome": { "pt": "Empréstimos ativos", "en": "Active loans" }, "aceitos": ["emprestimos"], "votos": 12, "grupoVotado": "emprestimos" },
+        { "id": "renovar", "nome": { "pt": "Renovar empréstimo", "en": "Renew a loan" }, "aceitos": ["emprestimos"], "votos": 11, "grupoVotado": "emprestimos" },
+        { "id": "tabuleiro", "nome": { "pt": "Jogos de tabuleiro", "en": "Board games" }, "aceitos": ["descobrir"], "votos": 10, "grupoVotado": "descobrir" },
+        { "id": "online", "nome": { "pt": "Jogos online", "en": "Online games" }, "aceitos": ["descobrir"], "votos": 9, "grupoVotado": "descobrir" },
+        { "id": "novidades", "nome": { "pt": "Novidades", "en": "New arrivals" }, "aceitos": ["descobrir"], "votos": 10, "grupoVotado": "descobrir" },
+        { "id": "inscricoes", "nome": { "pt": "Inscrição em oficinas", "en": "Workshop sign-up" }, "aceitos": ["oficinas"], "votos": 12, "grupoVotado": "oficinas" },
+        { "id": "perfil", "nome": { "pt": "Perfil", "en": "Profile" }, "aceitos": ["conta"], "votos": 12, "grupoVotado": "conta" },
+        { "id": "ajuda", "nome": { "pt": "Ajuda", "en": "Help" }, "aceitos": ["conta"], "votos": 9, "grupoVotado": "conta" }
+      ],
+      "fbItem": { "pt": "O card sorting aponta outro grupo para este cartão.", "en": "The card sort points to a different group for this card." },
+      "concluido": { "pt": "As seções agora nascem das tarefas das pessoas, não do jeito que o sistema guarda os dados. \"Jogos jogados\" podia ir em dois lugares: quando a pesquisa empata, as duas escolhas valem, desde que você teste.", "en": "The sections now come from people's tasks, not from how the system stores data. \"Recently played\" could go in two places: when research is split, both choices are valid, as long as you test." },
+      "pistas": [
+        { "pt": "Para cada cartão, olhe o grupo mais votado e quantas pessoas votaram nele.", "en": "For each card, look at the most-voted group and how many people voted for it." },
+        { "pt": "Exemplo parcial: \"Sessões salvas\" teve 11 de 12 votos em Continuar jogando. É uma escolha forte.", "en": "Partial example: \"Saved sessions\" got 11 out of 12 votes for Keep playing. That's a strong choice." },
+        { "pt": "Siga o grupo mais votado de cada cartão: Sessões e Jogados em Continuar; Empréstimos e Renovar em Meus empréstimos; Tabuleiro, Online e Novidades em Descobrir; Inscrição em Oficinas; Perfil e Ajuda em Conta e ajuda.", "en": "Follow each card's most-voted group: Sessions and Played in Keep playing; Loans and Renew in My loans; Board, Online and New arrivals in Discover; Sign-up in Workshops; Profile and Help in Account and help." }
+      ]
+    },
+    {
+      "id": "reteste", "tipo": "evidencia", "modo": "lab",
+      "titulo": { "pt": "O teste de árvore, de novo", "en": "The tree test, again" },
+      "instrucao": { "pt": "A Luma repetiu o teste de árvore com a nova estrutura e mais uma tarefa de descoberta. Leia os resultados e escolha a interpretação mais bem sustentada.", "en": "Luma repeated the tree test with the new structure and one more discovery task. Read the results and pick the best-supported interpretation." },
+      "tabela": {
+        "cabecalho": [{ "pt": "Tarefa (10 participantes simulados)", "en": "Task (10 simulated participants)" }, { "pt": "Estrutura antiga", "en": "Old structure" }, { "pt": "Nova estrutura", "en": "New structure" }],
+        "linhas": [
+          [{ "pt": "Continuar o jogo pausado", "en": "Continue the paused game" }, "3 / 10", "9 / 10"],
+          [{ "pt": "Renovar um empréstimo", "en": "Renew a loan" }, "4 / 10", "9 / 10"],
+          [{ "pt": "Achar um jogo cooperativo para crianças", "en": "Find a cooperative game for children" }, "5 / 10", "6 / 10"]
+        ]
+      },
+      "relatos": [
+        { "tela": { "pt": "Nova", "en": "New" }, "texto": { "pt": "\"Continuar jogando estava logo ali. Fácil.\"", "en": "\"Keep playing was right there. Easy.\"" } },
+        { "tela": { "pt": "Nova", "en": "New" }, "texto": { "pt": "\"Achei Descobrir jogos, mas não tinha como filtrar por idade.\"", "en": "\"I found Discover games, but there was no way to filter by age.\"" } }
+      ],
+      "pergunta": { "pt": "O que os resultados mostram?", "en": "What do the results show?" },
+      "opcoes": [
+        { "texto": { "pt": "A nova estrutura resolveu tudo e o projeto acabou.", "en": "The new structure solved everything and the project is done." }, "ok": false,
+          "fb": { "pt": "Retomar e renovar melhoraram muito, mas achar um jogo cooperativo quase não mudou.", "en": "Resuming and renewing improved a lot, but finding a cooperative game barely changed." } },
+        { "texto": { "pt": "As tarefas de retomada melhoraram muito. A descoberta quase não mudou, e o relato aponta a falta de filtros por idade e tipo de jogo; esse é o próximo problema a investigar e testar.", "en": "The resume tasks improved a lot. Discovery barely changed, and the account points to missing filters by age and game type; that's the next problem to investigate and test." }, "ok": true,
+          "fb": { "pt": "Isso. Você leu cada tarefa separadamente e transformou o que não melhorou numa próxima hipótese.", "en": "Yes. You read each task separately and turned what didn't improve into a next hypothesis." } },
+        { "texto": { "pt": "A estrutura antiga era melhor para descoberta, então é melhor voltar a ela.", "en": "The old structure was better for discovery, so it's better to go back to it." }, "ok": false,
+          "fb": { "pt": "Na descoberta, a antiga teve 5 de 10 e a nova 6 de 10: praticamente empate. E a antiga falhava muito nas tarefas mais comuns.", "en": "For discovery, the old one got 5 of 10 and the new one 6 of 10: practically a tie. And the old one failed badly on the most common tasks." } },
+        { "texto": { "pt": "Os números de 9 em 10 provam que a nova estrutura é a ideal para todas as pessoas.", "en": "The 9-out-of-10 figures prove the new structure is ideal for everyone." }, "ok": false, "parcial": true,
+          "fb": { "pt": "É uma melhora grande, mas com 10 participantes simulados não dá para falar em \"todas as pessoas\". E a descoberta ainda está fraca.", "en": "It's a big improvement, but with 10 simulated participants you can't speak of \"everyone\". And discovery is still weak." } }
+      ],
+      "concluido": { "pt": "Estrutura nunca termina no primeiro desenho: cada teste mostra o que melhorou e o que ainda falta.", "en": "A structure never ends at the first draft: each test shows what improved and what is still missing." },
+      "pistas": [
+        { "pt": "Compare as três linhas uma por uma. Todas melhoraram do mesmo tanto?", "en": "Compare the three rows one by one. Did they all improve by the same amount?" },
+        { "pt": "Exemplo parcial: de 3/10 para 9/10 é uma mudança grande. De 5/10 para 6/10, não.", "en": "Partial example: from 3/10 to 9/10 is a big change. From 5/10 to 6/10, not really." },
+        { "pt": "A interpretação sustentada reconhece a melhora na retomada e trata a descoberta como o próximo problema, com base no relato sobre filtros.", "en": "The supported interpretation acknowledges the improvement in resuming and treats discovery as the next problem, based on the account about filters." }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia", "tipo": "evidencia", "modo": "critique",
+    "titulo": { "pt": "Um caso novo: a biblioteca municipal", "en": "A new case: the city library" },
+    "fala": { "quem": "nilo", "texto": { "pt": "O site da biblioteca municipal tem este menu: Institucional, Serviços, Diversos e Links úteis. A tarefa mais comum é renovar um livro, e quase ninguém consegue. O que você proporia?", "en": "The city library website has this menu: About us, Services, Miscellaneous and Useful links. The most common task is renewing a book, and almost nobody manages it. What would you propose?" } },
+    "instrucao": { "pt": "Escolha a proposta mais bem fundamentada.", "en": "Pick the best-grounded proposal." },
+    "pergunta": { "pt": "Qual proposta você levaria para a biblioteca?", "en": "Which proposal would you take to the library?" },
+    "opcoes": [
+      { "texto": { "pt": "Colocar \"Renovar livro\" dentro de Serviços, que é onde a equipe guarda esse sistema.", "en": "Put \"Renew a book\" inside Services, which is where staff keep that system." }, "ok": false,
+        "fb": { "pt": "Organizar pelo jeito que a equipe trabalha é o mesmo erro da Ludoteca. A estrutura deve partir das tarefas de quem usa.", "en": "Organising by how staff work is the same mistake as the Game Library. Structure should start from users' tasks." } },
+      { "texto": { "pt": "Levantar as tarefas mais comuns, fazer um card sorting, propor seções com rótulos claros (como \"Meus empréstimos\") e validar com um teste de árvore antes de mudar o site.", "en": "Gather the most common tasks, run a card sort, propose sections with clear labels (like \"My loans\") and validate with a tree test before changing the site." }, "ok": true,
+        "fb": { "pt": "Isso. Você usou o mesmo processo: tarefas, agrupamento pelas pessoas, rótulos claros e teste antes de decidir.", "en": "Yes. You used the same process: tasks, grouping by people, clear labels and a test before deciding." } },
+      { "texto": { "pt": "Trocar \"Diversos\" por \"Outros\".", "en": "Change \"Miscellaneous\" to \"Other\"." }, "ok": false, "parcial": true,
+        "fb": { "pt": "Tirar \"Diversos\" é um bom começo, mas \"Outros\" é tão vago quanto. E o problema principal é onde a tarefa mais comum mora.", "en": "Dropping \"Miscellaneous\" is a good start, but \"Other\" is just as vague. And the main problem is where the most common task lives." } },
+      { "texto": { "pt": "Resolver só com uma busca melhor, sem mexer no menu.", "en": "Fix it with better search only, without touching the menu." }, "ok": false, "parcial": true,
+        "fb": { "pt": "Uma boa busca ajuda, mas muita gente navega pelo menu. Busca e estrutura se complementam; uma não substitui a outra.", "en": "Good search helps, but many people navigate by the menu. Search and structure complement each other; one doesn't replace the other." } }
+    ],
+    "concluido": { "pt": "Você aplicou o processo num contexto novo: estrutura a partir das tarefas, rótulos claros e teste antes de decidir.", "en": "You applied the process in a new context: structure from tasks, clear labels and a test before deciding." },
+    "pistas": [
+      { "pt": "Que passos você fez na Ludoteca antes de propor a nova estrutura?", "en": "What steps did you take at the Game Library before proposing the new structure?" },
+      { "pt": "Exemplo parcial: trocar um rótulo vago ajuda, mas não diz onde a tarefa mais comum deveria estar.", "en": "Partial example: changing a vague label helps, but doesn't say where the most common task should be." },
+      { "pt": "A proposta fundamentada é levantar tarefas, fazer card sorting, propor seções com rótulos claros e validar com teste de árvore.", "en": "The grounded proposal is to gather tasks, run a card sort, propose sections with clear labels and validate with a tree test." }
+    ]
+  },
+  "portfolio": {
+    "pergunta": { "pt": "Qual registro de decisão vai para o portfólio?", "en": "Which decision record goes into the portfolio?" },
+    "opcoes": [
+      { "texto": { "pt": "Adotar as cinco seções baseadas nas tarefas (Continuar jogando, Meus empréstimos, Descobrir jogos, Oficinas e eventos, Conta e ajuda). Retomar e renovar foram de 3 e 4 para 9 em 10 no teste simulado. Próximo passo: investigar filtros de descoberta e testar com mais pessoas.", "en": "Adopt the five task-based sections (Keep playing, My loans, Discover games, Workshops and events, Account and help). Resuming and renewing went from 3 and 4 to 9 out of 10 in the simulated test. Next step: investigate discovery filters and test with more people." }, "ok": true,
+        "fb": { "pt": "Decisão, evidência, limite e próximo passo. Um registro completo.", "en": "Decision, evidence, limit and next step. A complete record." } },
+      { "texto": { "pt": "Adotar a nova estrutura porque ficou mais organizada.", "en": "Adopt the new structure because it's more organised." }, "ok": false, "parcial": true,
+        "fb": { "pt": "\"Mais organizada\" é uma opinião. O registro precisa citar a evidência (o teste) e o que ainda falta.", "en": "\"More organised\" is an opinion. The record needs to cite the evidence (the test) and what's still missing." } },
+      { "texto": { "pt": "Manter a estrutura antiga e só trocar os nomes das seções.", "en": "Keep the old structure and only rename the sections." }, "ok": false,
+        "fb": { "pt": "Os rótulos importam, mas o teste mostrou que o problema era também onde as coisas moravam.", "en": "Labels matter, but the test showed the problem was also where things lived." } }
+    ],
+    "limites": { "pt": "Os participantes, os votos do card sorting e os resultados dos testes são simulados. Um teste de árvore mede se as pessoas encontram as coisas pelos nomes e pela estrutura, sem o visual; a tela final ainda precisa ser testada.", "en": "Participants, card sort votes and test results are simulated. A tree test measures whether people find things by names and structure, without visuals; the final screen still needs testing." }
+  },
+  "fecho": { "quem": "nilo", "texto": { "pt": "Uma boa estrutura quase não se nota: a pessoa simplesmente vai aonde queria ir. Agora dá para desenhar a tela em cima dela.", "en": "A good structure is barely noticed: people simply go where they wanted to go. Now we can sketch the screen on top of it." } }
+}

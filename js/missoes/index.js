@@ -6,5 +6,8 @@ import * as evidencia from './evidencia.js';
 import * as contraste from './contraste.js';
 import * as sinais from './sinais.js';
 import * as foco from './foco.js';
+import * as arvore from './arvore.js';
+import * as estrutura from './estrutura.js';
+import * as wireframe from './wireframe.js';
 
-export const TIPOS = { classificar, telas, evidencia, contraste, sinais, foco };
+export const TIPOS = { classificar, telas, evidencia, contraste, sinais, foco, arvore, estrutura, wireframe };

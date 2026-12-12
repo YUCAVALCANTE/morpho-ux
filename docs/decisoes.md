@@ -15,7 +15,11 @@ O GDD organiza 12 módulos em quatro atos internos, sem dizer quais módulos vã
 
 ## 2. Quais missões entraram
 
-O MVP do GDD fala em três laboratórios: diagnóstico de UX (módulo 1), arquitetura e wireframe (4–5) e acessibilidade/teste (9–11). O protótipo começa pelos dois que mais se apoiam em regras verificáveis e dados simulados: **01 First Look** e **09 Include** (baseado na Missão de referência B). O laboratório de arquitetura e wireframe é o próximo passo, porque pede um editor com componentes predefinidos.
+O MVP do GDD fala em três laboratórios: diagnóstico de UX (módulo 1), arquitetura e wireframe (4–5) e acessibilidade/teste (9–11). O protótipo começa pelos dois que mais se apoiam em regras verificáveis e dados simulados: **01 First Look** e **09 Include** (baseado na Missão de referência B). Logo depois entrou o laboratório de arquitetura e wireframe: **04 Structure** ("Onde está o meu jogo?") e **05 Sketch** ("Duas portas de entrada"), com o mesmo cenário (a Ludoteca Ipê), para que a estrutura do módulo 04 vire a tela do módulo 05.
+
+- **Teste de árvore e card sorting simulados.** O jogador procura de verdade no menu antigo antes de ver os dados; depois monta a estrutura nova a partir dos votos de 12 participantes simulados. Onde a pesquisa empata ("Jogos jogados recentemente"), mais de uma resposta é aceita, e o texto diz isso.
+- **Editor de wireframe com componentes predefinidos, não um editor livre.** O GDD deixa o editor genérico fora do MVP. Aqui o jogador trabalha com 8 blocos fixos e só três decisões: entra ou sai da tela, posição e tamanho (P, M, G). A verificação usa regras ligadas ao objetivo da persona (o que precisa estar visível, no topo, em destaque, e no máximo um bloco grande), nunca a aparência. Tudo funciona com botões, sem arrastar.
+- **Duas alternativas, nenhuma vencedora.** A etapa final compara os dois wireframes do próprio jogador e a resposta certa é que cada um serve um objetivo e os dois ainda precisam de teste, como pede o domínio do módulo 05 ("comparar pelo objetivo do usuário, não pela estética isolada").
 
 A missão 01 também incorpora um pedaço da Missão de referência C (a diferença entre taxas não prova superioridade) na etapa de evidências, e da Missão A (menos passos nem sempre é melhor) na transferência.
 
@@ -29,4 +33,4 @@ A Morpho, o Atelier Iris e a paleta seguem o estudo visual aprovado pelo usuári
 
 ## 5. Nomes das missões
 
-Os títulos das missões ("Bonita não é o mesmo que fácil", "A informação invisível") são propostas do protótipo; os nomes dos módulos seguem o GDD, em inglês.
+Os títulos das missões ("Bonita não é o mesmo que fácil", "Onde está o meu jogo?", "Duas portas de entrada", "A informação invisível") são propostas do protótipo; os nomes dos módulos seguem o GDD, em inglês.
