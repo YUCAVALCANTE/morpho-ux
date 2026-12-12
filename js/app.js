@@ -64,6 +64,7 @@ function trocarLang(l) {
 function rodape() {
   return h('footer', { class: 'rodape' },
     h('p', {}, h('a', { href: '#/sobre' }, t('sobre')), ' · ', h('a', { href: REPO }, t('codigo')), ' · ', h('a', { href: '/code-fauna/' }, t('colecao'))),
+    h('p', { class: 'small' }, h('a', { href: '/code-fauna/privacidade/' + (getLang() === 'en' ? '#en' : '') }, L('Privacidade', 'Privacy')), ' · ', h('a', { href: '/code-fauna/termos/' + (getLang() === 'en' ? '#en' : '') }, L('Termos de uso', 'Terms of use'))),
     h('p', { class: 'small' }, 'Code Fauna Studio Experiences · Different worlds. Different languages. One journey.'));
 }
 
