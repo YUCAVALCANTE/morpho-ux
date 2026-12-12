@@ -1,0 +1,56 @@
+# Modelo de missão
+
+O GDD (cap. 04) define o ciclo de uma missão: receber um brief → analisar evidências → definir objetivo → explorar alternativas → prototipar → testar → interpretar → revisar → registrar a decisão. Cada missão é um JSON em `conteudo/missoes/<id>.json`.
+
+## Campos comuns
+
+```json
+{
+  "id": "first-look",                    // igual ao nome do arquivo; nunca mude depois de publicado
+  "modulo": 1,                           // número do módulo em modulos.json
+  "titulo": { "pt": "…", "en": "…" },
+  "resumo": { "pt": "…", "en": "…" },
+  "duracao": 10,                         // minutos estimados
+  "conceitos": ["ui", "ux"],             // ids da biblioteca
+  "simulado": true,                      // mostra o selo "Dados simulados"
+  "abertura": [{ "quem": "morpho", "texto": {} }],
+  "pergunta": {},                        // a pergunta do brief, fixa na lateral
+  "etapas": [ { "id": "…", "tipo": "…", "modo": "learn|studio|critique|lab", "titulo": {}, "instrucao": {}, "pistas": [{}, {}, {}], "concluido": {}, "...": "campos do tipo" } ],
+  "transferencia": { "id": "transferencia", "tipo": "…", "fala": { "quem": "…", "texto": {} }, "...": "como uma etapa" },
+  "portfolio": { "pergunta": {}, "opcoes": [{ "texto": {}, "ok": true, "fb": {} }], "limites": {} },
+  "fecho": { "quem": "morpho", "texto": {} }
+}
+```
+
+Opções de escolha: `{ "texto": {}, "ok": true|false, "fb": {}, "parcial": true }`. `parcial` mostra "Quase" em vez de "Ainda não". Cada grupo tem exatamente uma opção certa (o teste confere). Qualquer etapa pode ter `fala` (um personagem apresenta a etapa).
+
+## Tipos de etapa
+
+| Tipo | Interação | Campos |
+|---|---|---|
+| `classificar` | cada frase recebe uma categoria (grupo de botões) | `categorias[{id, nome}]`, `itens[{texto, certo, fb}]` |
+| `telas` com `acao: "prever"` | mostra maquetes lado a lado; o jogador registra um palpite (não há palpite errado) | `telas[]`, `opcoes[{id, texto, previsao}]` |
+| `telas` com `acao: "marcar"` | o jogador marca as partes de uma maquete que atrapalham a tarefa | `tela`, `minimo`, `zonas[{id, nome, problema, natureza, fb}]` |
+| `evidencia` | registros simulados, relatos e/ou maquete, e uma escolha de diagnóstico | `tabela{cabecalho, linhas}`, `relatos[{tela, texto}]`, `tela`, `pergunta`, `opcoes` |
+| `contraste` | escolher a cor do texto até a razão mínima (calculada de verdade) | `fundo`, `inicial`, `alvo`, `cores[{hex, nome}]` |
+| `sinais` | acrescentar informação além da cor, conferindo em tons de cinza | `opcoes[{id, nome}]`, `exige[]`, `proibe[]`, `fbs{semRotulo, soVibrante, piscar}` |
+| `foco` | reordenar a sequência de Tab e ligar o contorno de foco | `elementos[{id, nome}]`, `inicial[]`, `certa[]` |
+
+`natureza` de uma zona é `regra` (verificável, como contraste ou rótulo) ou `contexto` (julgamento que depende da situação). O feedback mostra essa etiqueta, como pede o GDD.
+
+## Criar uma missão nova
+
+1. Escreva o JSON em `conteudo/missoes/` e acrescente o id em `missoes` do módulo, em `conteudo/modulos.json` (e em `ordemSugerida`).
+2. Se a interação já existe, use um `tipo` existente. Se não, crie `js/missoes/<tipo>.js` exportando `etapa(ctx, def)` e registre em `js/missoes/index.js`. Uma maquete nova vai em `js/maquetes.js`, sempre com descrição em texto.
+3. Regras de avaliação novas vão em `js/logica.js`, com teste em `testes/logica.test.mjs`.
+4. Acrescente os arquivos novos à lista `BASICO` do `sw.js`.
+5. Rode `python testes/verificar_conteudo.py` e `node --test testes/logica.test.mjs`.
+
+## Regras de conteúdo (do GDD)
+
+- Participantes, relatos e dados de teste são simulados e sempre identificados. As opiniões de Luma, Nilo e Vera não substituem testes com usuários reais.
+- Não há vidas, cronômetro obrigatório nem ranking de beleza. O erro é parte do processo.
+- O jogo não recompensa a tela mais bonita nem a regra pronta ("menos passos é sempre melhor"); recompensa a decisão que as evidências sustentam, com seus limites.
+- Quando não há dados suficientes, o feedback sinaliza a incerteza.
+- Simulações de deficiência (como ver em tons de cinza) ajudam a encontrar problemas, mas não representam a vivência de pessoas reais.
+- Nenhuma maquete reproduz marcas ou interfaces proprietárias.

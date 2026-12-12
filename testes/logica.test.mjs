@@ -1,0 +1,114 @@
+// Regras de avaliação e solubilidade das missões do Morpho.ux.
+// Uso: node --test testes/logica.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { contraste, razaoExibida, passaContraste, avaliarClassificacao, avaliarMarcacao, avaliarSinais, avaliarFoco, mover } from '../js/logica.js';
+
+const ler = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+const missoes = readdirSync(new URL('../conteudo/missoes/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => ler(`conteudo/missoes/${f}`));
+const etapasDe = m => [...m.etapas, m.transferencia];
+const num = s => parseFloat(String(s).replace(',', '.'));
+
+test('contraste segue a fórmula da WCAG', () => {
+  assert.equal(razaoExibida(contraste('#000000', '#FFFFFF')), 21);
+  assert.equal(razaoExibida(contraste('#FFFFFF', '#FFFFFF')), 1);
+  assert.equal(contraste('#123456', '#FFFFFF'), contraste('#FFFFFF', '#123456'));
+  // valor de referência conhecido: #767676 sobre branco ≈ 4,54:1
+  assert.ok(Math.abs(contraste('#767676', '#FFFFFF') - 4.54) < 0.01);
+  assert.equal(passaContraste('#777777', '#FFFFFF'), false); // ≈ 4,48:1
+  assert.throws(() => contraste('azul', '#fff'));
+});
+
+test('razaoExibida não arredonda para cima até passar', () => {
+  assert.equal(razaoExibida(4.4999), 4.49);
+});
+
+test('classificação: vazios, erros e acerto', () => {
+  const itens = [{ certo: 'a' }, { certo: 'b' }];
+  assert.deepEqual(avaliarClassificacao(itens, [null, 'b']).vazios, [0]);
+  assert.deepEqual(avaliarClassificacao(itens, ['b', 'b']).erros, [0]);
+  assert.equal(avaliarClassificacao(itens, ['a', 'b']).ok, true);
+});
+
+test('marcação: mínimo de problemas reais e nenhuma questão de gosto', () => {
+  const zonas = [{ id: 'g', problema: false }, { id: 'p1', problema: true }, { id: 'p2', problema: true }, { id: 'p3', problema: true }];
+  assert.equal(avaliarMarcacao(zonas, ['p1', 'p2'], 2).ok, true);
+  assert.equal(avaliarMarcacao(zonas, ['p1'], 2).faltam, 1);
+  assert.equal(avaliarMarcacao(zonas, ['p1', 'p2', 'g'], 2).ok, false);
+  assert.deepEqual(avaliarMarcacao(zonas, ['p1', 'p2', 'g'], 2).falsos, ['g']);
+});
+
+test('sinais: rótulo exigido, piscar proibido', () => {
+  const def = { exige: ['rotulo'], proibe: ['piscar'] };
+  assert.equal(avaliarSinais(def, ['rotulo']).ok, true);
+  assert.equal(avaliarSinais(def, ['rotulo', 'icone']).ok, true);
+  assert.equal(avaliarSinais(def, ['rotulo', 'piscar']).motivo, 'piscar');
+  assert.equal(avaliarSinais(def, ['vibrante']).motivo, 'soVibrante');
+  assert.equal(avaliarSinais(def, ['icone']).motivo, 'semRotulo');
+  assert.equal(avaliarSinais(def, []).motivo, 'semRotulo');
+});
+
+test('foco: ordem e contorno visível', () => {
+  const certa = ['a', 'b', 'c'];
+  assert.equal(avaliarFoco(['a', 'b', 'c'], certa, true).ok, true);
+  assert.equal(avaliarFoco(['a', 'b', 'c'], certa, false).ok, false);
+  assert.equal(avaliarFoco(['b', 'a', 'c'], certa, true).posCertas, 1);
+  assert.deepEqual(mover(['a', 'b', 'c'], 0, 1), ['b', 'a', 'c']);
+  assert.deepEqual(mover(['a', 'b', 'c'], 0, -1), ['a', 'b', 'c']);
+});
+
+test('cada missão começa sem estar resolvida e as demonstrações resolvem', () => {
+  for (const m of missoes) {
+    for (const e of etapasDe(m)) {
+      const onde = `${m.id}/${e.id}`;
+      if (e.tipo === 'classificar') {
+        assert.equal(avaliarClassificacao(e.itens, e.itens.map(i => i.certo)).ok, true, onde);
+        assert.equal(avaliarClassificacao(e.itens, e.itens.map(() => null)).ok, false, onde);
+      }
+      if (e.tipo === 'telas' && e.acao === 'marcar') {
+        assert.equal(avaliarMarcacao(e.zonas, e.zonas.filter(z => z.problema).map(z => z.id), e.minimo).ok, true, onde);
+        assert.equal(avaliarMarcacao(e.zonas, e.zonas.map(z => z.id), e.minimo).ok, false, `${onde}: marcar tudo não pode passar`);
+      }
+      if (e.tipo === 'contraste') {
+        assert.equal(passaContraste(e.inicial, e.fundo, e.alvo), false, `${onde}: a cor inicial já passa`);
+        assert.ok(e.cores.some(c => passaContraste(c.hex, e.fundo, e.alvo)), `${onde}: nenhuma cor passa`);
+        assert.ok(e.cores.some(c => c.hex === e.inicial), onde);
+      }
+      if (e.tipo === 'sinais') {
+        assert.equal(avaliarSinais(e, e.exige).ok, true, onde);
+        assert.equal(avaliarSinais(e, e.opcoes.map(o => o.id)).ok, false, `${onde}: ligar tudo não pode passar`);
+        for (const motivo of ['semRotulo', 'soVibrante', 'piscar']) assert.ok(e.fbs[motivo], `${onde}: falta feedback ${motivo}`);
+      }
+      if (e.tipo === 'foco') {
+        assert.equal(avaliarFoco(e.certa, e.certa, true).ok, true, onde);
+        assert.equal(avaliarFoco(e.inicial, e.certa, true).ok, false, `${onde}: a ordem inicial já está certa`);
+        assert.deepEqual([...e.inicial].sort(), e.elementos.map(x => x.id).sort(), onde);
+      }
+    }
+  }
+});
+
+test('as razões de contraste citadas nos textos batem com o cálculo', () => {
+  const m = missoes.find(x => x.id === 'informacao-invisivel');
+  const e = m.etapas.find(x => x.tipo === 'contraste');
+  const demo = e.pistas[2].pt;
+  for (const [, hex, valor] of demo.matchAll(/\((#[0-9A-F]{6})\) dá cerca de ([\d,]+):1/gi)) {
+    assert.ok(Math.abs(contraste(hex, e.fundo) - num(valor)) < 0.06, `${hex}: texto diz ${valor}`);
+  }
+  const bib = ler('conteudo/biblioteca.json').conceitos.find(c => c.id === 'contraste');
+  for (const [, hex, valor] of bib.ex.pt.matchAll(/(#[0-9A-F]{6}) sobre branco dá cerca de ([\d,]+):1|(#[0-9A-F]{6}) dá cerca de ([\d,]+):1/gi)) {
+    if (hex) assert.ok(Math.abs(contraste(hex, '#FFFFFF') - num(valor)) < 0.06, `${hex}: biblioteca diz ${valor}`);
+  }
+  assert.ok(Math.abs(contraste('#5F6B7A', '#FFFFFF') - 5.4) < 0.06);
+});
+
+test('os números citados nas opções certas batem com as tabelas', () => {
+  const m = missoes.find(x => x.id === 'first-look');
+  const ev = m.etapas.find(x => x.id === 'evidencias');
+  const linhas = ev.tabela.linhas.map(l => l.slice(1).join(' '));
+  assert.ok(linhas.some(l => l.includes('5 / 10') && l.includes('9 / 10')));
+  assert.ok(ev.opcoes.find(o => o.ok).texto.pt.includes('10 pessoas'));
+  const t = m.transferencia;
+  assert.ok(t.tabela.linhas[0].includes('6 / 10') && t.tabela.linhas[0].includes('9 / 10'));
+});
