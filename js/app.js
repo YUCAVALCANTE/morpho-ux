@@ -258,7 +258,7 @@ function navegar(r) { location.hash = `#/${r}`; }
 function rotear() {
   const [rota, arg, extra] = location.hash.replace(/^#\/?/, '').split('/');
   document.querySelectorAll('dialog').forEach(d => d.remove());
-  document.title = 'Morpho.ux · Design interfaces. Test experiences.';
+  document.title = L('Curso de UI e UX grátis, sem programar · Morpho.ux', 'Free UI and UX course, no coding · Morpho.ux');
   if (!rota) return E.estado().viuAbertura ? telaEstudio() : telaAbertura();
   if (rota === 'inicio') return telaAbertura();
   if (rota === 'estudio') return telaEstudio();

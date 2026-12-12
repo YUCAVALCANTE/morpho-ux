@@ -6,6 +6,7 @@ const BASICO = [
   "./",
   "index.html",
   "css/estudio.css",
+  "css/paginas.css",
   "js/app.js",
   "js/i18n.js",
   "js/estado.js",

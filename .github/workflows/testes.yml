@@ -26,3 +26,5 @@ jobs:
         run: python testes/verificar_conteudo.py
       - name: Regras de avaliação e solubilidade das missões
         run: node --test testes/logica.test.mjs
+      - name: Páginas para buscadores em dia
+        run: python ferramentas/gerar_seo.py --conferir
