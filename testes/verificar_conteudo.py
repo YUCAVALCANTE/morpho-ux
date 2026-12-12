@@ -206,7 +206,8 @@ for mid, n in citadas.items():
 sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
 basico = set(re.findall(r'"([^"]+)"', sw[sw.index("BASICO"):sw.index("];")]))
 esperados = {"index.html", "manifest.webmanifest"}
-esperados |= {str(p.relative_to(RAIZ)) for p in (RAIZ / "js").rglob("*.js")}
+# js/vendor (biblioteca do Supabase) fica de fora: só carrega quando a pessoa entra na conta, com internet.
+esperados |= {str(p.relative_to(RAIZ)) for p in (RAIZ / "js").rglob("*.js") if "vendor" not in p.parts}
 esperados |= {str(p.relative_to(RAIZ)) for p in (RAIZ / "css").glob("*.css")}
 esperados |= {str(p.relative_to(RAIZ)) for p in (RAIZ / "conteudo").rglob("*.json")}
 for f in sorted(esperados - basico):

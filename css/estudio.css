@@ -583,3 +583,68 @@ caption { font: 600 .85rem var(--sans); letter-spacing: 0; text-transform: none;
 .termo-novo p { margin: 0 0 4px; }
 .termo-novo .kicker { color: var(--ciano-txt); }
 .termo-novo-ex span { font-weight: 600; }
+
+/* ---------- conta opcional (mesma da Code Fauna) ---------- */
+.conta-btn { width: auto; min-width: 42px; padding: 0 14px 0 10px; gap: 6px; display: inline-flex; align-items: center; border-radius: 999px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--indigo-claro); }
+.conta-btn.dentro { padding: 0; width: 42px; box-shadow: none; }
+.conta-btn .inicial { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--lavanda); color: var(--indigo-esc); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--indigo-claro); }
+@media (max-width: 560px) { .conta-btn .conta-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .conta-btn { padding: 0; width: 42px; } }
+.conta-corpo p { margin: 10px 0; }
+.provedores { display: grid; gap: 10px; margin: 16px 0; }
+.btn.provedor { justify-content: center; gap: 10px; width: 100%; }
+.marca-prov { width: 20px; height: 20px; flex: none; }
+dialog.conta hr { border: 0; border-top: 1px solid var(--linha); margin: 18px 0 10px; }
+.aviso-apagar { color: var(--erro); }
+
+/* ---------- certificado ---------- */
+.pagina-cert { padding-top: 28px; padding-bottom: 48px; }
+.pagina-cert h1 { margin-top: 14px; }
+.cert-progresso { background: var(--papel); border-radius: var(--r); padding: 16px 20px; margin: 18px 0; box-shadow: var(--sombra), inset 0 0 0 1px var(--linha); }
+.cert-progresso .cert-conta { font-weight: 600; margin-bottom: .4em; }
+.cert-progresso ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.cert-progresso li { display: flex; align-items: center; gap: 10px; }
+.cert-marca-item { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 1.5px var(--indigo-claro); color: var(--ok); }
+.cert-progresso li.ok .cert-marca-item { background: var(--ok-claro); box-shadow: none; }
+.cert-marca-item .ic { width: 14px; height: 14px; }
+.cert-caixa { background: var(--lavanda-clara); border-radius: var(--r); padding: 18px 22px; margin: 18px 0; box-shadow: inset 0 0 0 1px var(--linha); }
+.cert-form label { display: block; font-weight: 600; }
+.cert-form input { width: 100%; max-width: 480px; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #8F8AB8; background: var(--papel); }
+.cert-erro { color: var(--erro); margin: 8px 0 0; }
+.cert-erro:empty { display: none; }
+.cert-convite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--lavanda-clara); border-radius: var(--r); padding: 14px 18px; margin: 14px 0 22px; box-shadow: inset 0 0 0 1px var(--linha); }
+.cert-convite p { margin: 0; }
+
+.certificado { position: relative; margin: 22px 0 6px; padding: 44px 48px 36px; background: var(--papel); border-radius: 6px; color: var(--azul-2); text-align: center;
+  box-shadow: var(--sombra), inset 0 0 0 1px var(--linha), inset 0 0 0 10px var(--papel), inset 0 0 0 11px var(--indigo-claro); }
+.certificado::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 6px; opacity: .5;
+  background: radial-gradient(circle at 100% 0, var(--lavanda) 0, transparent 38%), radial-gradient(circle at 0 100%, var(--ciano-claro) 0, transparent 34%); }
+.certificado > * { position: relative; }
+.cert-topo { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 22px; }
+.cert-marca { margin: 0; font-weight: 700; font-size: 1.1rem; text-align: left; line-height: 1.2; }
+.cert-marca span { display: block; font-weight: 500; font-size: .8rem; color: var(--mute); }
+.cert-tipo { font-weight: 700; color: var(--indigo); letter-spacing: .02em; margin-bottom: 1.2em; }
+.cert-linha { color: var(--mute); margin: 0; }
+.cert-nome { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin: .25em 0 .35em; overflow-wrap: anywhere; }
+.cert-curso { font-size: 1.2rem; font-weight: 600; margin: .3em 0 1.6em; }
+.cert-rodape { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; text-align: left; border-top: 1px solid var(--linha); padding-top: 18px; }
+.cert-rodape p { margin: 0; }
+.cert-data { margin-bottom: .6em !important; }
+.cert-rot { font-size: .82rem; color: var(--mute); }
+.cert-codigo { font: 600 1.15rem ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .06em; color: var(--azul-2); }
+.cert-confira { font-size: .84rem; color: var(--mute); margin-top: .5em !important; }
+.cert-qr { width: 112px; height: 112px; flex: none; background: #fff; border-radius: 8px; padding: 4px; }
+.cert-qr svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 560px) {
+  .certificado { padding: 32px 22px 26px; }
+  .cert-rodape { flex-direction: column; align-items: center; text-align: center; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: #fff; }
+  body::before, .topo, .rodape, .pular, .nao-imprimir, #anuncio { display: none !important; }
+  .pagina-cert { padding: 0; max-width: none; }
+  .pagina-cert h1 { display: none; }
+  .certificado { margin: 0; box-shadow: inset 0 0 0 1px #ccc, inset 0 0 0 10px #fff, inset 0 0 0 11px #c9c3ee; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cert-qr { width: 3cm; height: 3cm; }
+}
+.cert-emitido { margin-bottom: 20px; }
