@@ -14,9 +14,164 @@
   "pergunta": { "pt": "Como organizar o app para que as pessoas encontrem o que vieram fazer, e como saber se a nova estrutura funciona?", "en": "How should the app be organised so people find what they came to do, and how do we know the new structure works?" },
   "etapas": [
     {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "nilo",
+        "texto": {
+          "pt": "Antes de mexer no app, deixa eu explicar o que é \"arquitetura da informação\". O nome assusta, mas a ideia é do dia a dia.",
+          "en": "Before we touch the app, let me explain what \"information architecture\" is. The name sounds scary, but the idea is an everyday one."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Arquitetura da informação",
+            "en": "Information architecture"
+          },
+          "simples": {
+            "pt": "É decidir onde cada coisa mora num site ou app, que nome ela tem e por qual caminho a pessoa chega até ela.",
+            "en": "It's deciding where each thing lives in a site or app, what it's called and which path people take to reach it."
+          },
+          "diaADia": {
+            "pt": "Num supermercado, o arroz fica perto do feijão e as placas no alto dizem \"Mercearia\". Alguém pensou nisso.",
+            "en": "In a supermarket, rice sits near beans and the signs overhead say \"Groceries\". Someone thought that through."
+          },
+          "naMissao": {
+            "pt": "No app da Ludoteca, o jogo pausado está escondido dentro de \"Diversos\".",
+            "en": "In the Game Library app, the paused game is hidden inside \"Miscellaneous\"."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Organização",
+            "en": "Organisation"
+          },
+          "simples": {
+            "pt": "É escolher o que fica junto com o quê, formando grupos.",
+            "en": "It's choosing what goes together, forming groups."
+          },
+          "diaADia": {
+            "pt": "Talheres numa gaveta, panelas em outra.",
+            "en": "Cutlery in one drawer, pans in another."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Rotulagem",
+            "en": "Labelling"
+          },
+          "simples": {
+            "pt": "É dar nome aos grupos e links. Um bom rótulo diz o que tem lá dentro antes de você abrir.",
+            "en": "It's naming groups and links. A good label tells you what's inside before you open it."
+          },
+          "diaADia": {
+            "pt": "Uma caixa escrita \"Diversos\" no armário obriga a abrir para saber o que tem; \"Pilhas e lâmpadas\" não.",
+            "en": "A cupboard box marked \"Misc\" makes you open it to know what's inside; \"Batteries and bulbs\" doesn't."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Navegação",
+            "en": "Navigation"
+          },
+          "simples": {
+            "pt": "São os caminhos para andar entre as partes: menus, abas, botões de voltar.",
+            "en": "These are the paths for moving between parts: menus, tabs, back buttons."
+          },
+          "diaADia": {
+            "pt": "As placas de corredor e as setas no chão de um hospital.",
+            "en": "The corridor signs and floor arrows in a hospital."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Busca",
+            "en": "Search"
+          },
+          "simples": {
+            "pt": "É encontrar digitando, em vez de procurar pelos menus.",
+            "en": "It's finding things by typing, instead of looking through menus."
+          },
+          "diaADia": {
+            "pt": "Perguntar ao funcionário do mercado \"onde fica o fermento?\".",
+            "en": "Asking a shop assistant \"where's the baking powder?\"."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Tarefa",
+            "en": "Task"
+          },
+          "simples": {
+            "pt": "É algo concreto que a pessoa veio fazer. Boas estruturas partem das tarefas mais comuns, não de como a empresa se organiza por dentro.",
+            "en": "It's something concrete the person came to do. Good structures start from the most common tasks, not from how the company is organised inside."
+          },
+          "diaADia": {
+            "pt": "\"Pagar a conta de luz\" é uma tarefa; \"usar o app do banco\" não é.",
+            "en": "\"Pay the electricity bill\" is a task; \"use the banking app\" isn't."
+          },
+          "naMissao": {
+            "pt": "As tarefas mais comuns na Ludoteca são retomar um jogo e ver ou renovar um empréstimo.",
+            "en": "The most common tasks at the Game Library are resuming a game and checking or renewing a loan."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Teste de árvore",
+            "en": "Tree test"
+          },
+          "simples": {
+            "pt": "É pedir para a pessoa achar algo num menu que só tem os nomes, sem cores nem imagens. Mostra se os grupos e os nomes levam ao lugar certo.",
+            "en": "It's asking someone to find something in a menu that only has names, no colours or images. It shows whether the groups and names lead to the right place."
+          },
+          "diaADia": {
+            "pt": "Como achar um livro na biblioteca só lendo as placas das estantes.",
+            "en": "Like finding a book in a library just by reading the shelf signs."
+          },
+          "naMissao": {
+            "pt": "Você mesmo vai fazer um teste de árvore no menu atual do app.",
+            "en": "You'll do a tree test yourself on the app's current menu."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Card sorting",
+            "en": "Card sorting"
+          },
+          "simples": {
+            "pt": "É dar às pessoas cartões com os conteúdos do app e pedir que elas juntem do jeito que faz sentido para elas. Mostra como elas pensam.",
+            "en": "It's giving people cards with the app's contents and asking them to group them in whatever way makes sense to them. It shows how they think."
+          },
+          "diaADia": {
+            "pt": "Pedir para a família arrumar a geladeira e ver quem põe o queijo junto do presunto e quem põe junto do leite.",
+            "en": "Asking the family to sort the fridge and seeing who puts the cheese with the ham and who puts it with the milk."
+          },
+          "naMissao": {
+            "pt": "12 pessoas organizaram os cartões da Ludoteca. Você vai usar o resultado.",
+            "en": "12 people sorted the Game Library's cards. You'll use the result."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece as peças. Na próxima etapa, vamos ver se você reconhece cada uma em situações do app.",
+        "en": "Now you know the pieces. In the next step, let's see if you can spot each one in situations from the app."
+      },
+      "pistas": []
+    },
+    {
       "id": "vocabulario", "tipo": "classificar", "modo": "learn",
       "titulo": { "pt": "As peças da arquitetura", "en": "The pieces of architecture" },
-      "instrucao": { "pt": "Cada frase descreve uma parte da arquitetura da informação. Escolha qual.", "en": "Each sentence describes a part of information architecture. Pick which one." },
+      "instrucao": { "pt": "Cada frase descreve uma das peças que você acabou de conhecer. Escolha qual. Se esquecer alguma, abra \"Rever os termos\" logo acima.", "en": "Each sentence describes one of the pieces you just met. Pick which one. If you forget one, open \"Review the terms\" just above." },
       "categorias": [
         { "id": "organizacao", "nome": { "pt": "Organização (grupos)", "en": "Organisation (groups)" } },
         { "id": "rotulagem", "nome": { "pt": "Rotulagem", "en": "Labelling" } },

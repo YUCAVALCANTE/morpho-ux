@@ -28,6 +28,7 @@ Opções de escolha: `{ "texto": {}, "ok": true|false, "fb": {}, "parcial": true
 
 | Tipo | Interação | Campos |
 |---|---|---|
+| `conceitos` | "Antes de começar": apresenta, um por vez, os termos da missão em linguagem simples, com exemplo do dia a dia e da missão. Sem pistas e sem resposta errada. É **obrigatória como primeira etapa** de toda missão; depois dela, cada etapa mostra "Rever os termos" | `cartoes[{termo, simples, diaADia, naMissao?}]`, `pistas: []` |
 | `classificar` | cada frase recebe uma categoria (grupo de botões) | `categorias[{id, nome}]`, `itens[{texto, certo, fb}]` |
 | `telas` com `acao: "prever"` | mostra maquetes lado a lado; o jogador registra um palpite (não há palpite errado) | `telas[]`, `opcoes[{id, texto, previsao}]` |
 | `telas` com `acao: "marcar"` | o jogador marca as partes de uma maquete que atrapalham a tarefa | `tela`, `minimo`, `zonas[{id, nome, problema, natureza, fb}]` |

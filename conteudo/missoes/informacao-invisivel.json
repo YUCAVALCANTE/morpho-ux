@@ -14,6 +14,123 @@
   "pergunta": { "pt": "Como tornar a informação do painel perceptível para todo mundo, e o que podemos afirmar depois da correção?", "en": "How do we make the dashboard's information perceivable to everyone, and what can we claim after the fix?" },
   "etapas": [
     {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "vera",
+        "texto": {
+          "pt": "Eu sou a Vera e cuido de acessibilidade. Antes de mexer no painel, vou explicar as quatro ideias que a gente vai usar. Nenhuma precisa de conhecimento técnico.",
+          "en": "I'm Vera and I look after accessibility. Before we touch the dashboard, I'll explain the four ideas we'll use. None of them needs technical knowledge."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Acessibilidade digital",
+            "en": "Digital accessibility"
+          },
+          "simples": {
+            "pt": "É fazer sites e apps que pessoas com deficiência também consigam usar: quem enxerga pouco, quem não distingue cores, quem não usa mouse, quem ouve a tela com um leitor de tela.",
+            "en": "It's making sites and apps that people with disabilities can also use: people with low vision, who can't tell colours apart, who don't use a mouse, who listen to the screen with a screen reader."
+          },
+          "diaADia": {
+            "pt": "Legendas num vídeo ajudam quem não ouve, e também quem está num ônibus sem fone.",
+            "en": "Captions on a video help people who can't hear, and also people on a bus without headphones."
+          },
+          "naMissao": {
+            "pt": "O voluntário da Cozinha Ipê não distingue bem verde de vermelho e reenviou marmitas por engano.",
+            "en": "The Ipê Kitchen volunteer can't tell green from red well and resent meal boxes by mistake."
+          }
+        },
+        {
+          "termo": {
+            "pt": "WCAG",
+            "en": "WCAG"
+          },
+          "simples": {
+            "pt": "É o guia internacional de acessibilidade na web, com critérios que dá para verificar. O nível AA é o mais usado como meta: é o \"bom o bastante\" que leis e empresas costumam pedir.",
+            "en": "It's the international web accessibility guide, with criteria you can check. Level AA is the most common target: the \"good enough\" that laws and companies usually ask for."
+          },
+          "diaADia": {
+            "pt": "Como as normas de uma rampa: inclinação máxima, corrimão, largura mínima.",
+            "en": "Like the rules for a ramp: maximum slope, handrail, minimum width."
+          },
+          "naMissao": {
+            "pt": "Vamos verificar três critérios da WCAG 2.2 no painel. Só três, não todos.",
+            "en": "We'll check three WCAG 2.2 criteria on the dashboard. Just three, not all of them."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Contraste",
+            "en": "Contrast"
+          },
+          "simples": {
+            "pt": "É a diferença de claridade entre o texto e o fundo, medida numa escala de 1:1 (nenhuma diferença) até 21:1 (preto no branco). Para texto normal, o AA pede pelo menos 4,5:1.",
+            "en": "It's the difference in lightness between text and background, measured on a scale from 1:1 (no difference) to 21:1 (black on white). For normal text, AA asks for at least 4.5:1."
+          },
+          "diaADia": {
+            "pt": "Cinza-claro no branco é difícil de ler, ainda mais no sol ou com a vista cansada.",
+            "en": "Light grey on white is hard to read, especially in sunlight or with tired eyes."
+          },
+          "naMissao": {
+            "pt": "O jogo calcula o contraste de verdade enquanto você escolhe a cor do texto.",
+            "en": "The game calculates the real contrast while you pick the text colour."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Informação além da cor",
+            "en": "Information beyond colour"
+          },
+          "simples": {
+            "pt": "A cor não pode ser o único jeito de dizer algo. Junto com ela vai um texto, um símbolo com nome ou uma forma diferente.",
+            "en": "Colour must not be the only way to say something. Alongside it goes text, a named symbol or a different shape."
+          },
+          "diaADia": {
+            "pt": "O semáforo também usa posição: o vermelho fica sempre em cima. Quem não distingue as cores ainda sabe qual está aceso.",
+            "en": "Traffic lights also use position: red is always at the top. People who can't tell the colours apart still know which one is on."
+          },
+          "naMissao": {
+            "pt": "No painel, sucesso e falha são só um ponto verde ou vermelho.",
+            "en": "On the dashboard, success and failure are just a green or red dot."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Foco do teclado",
+            "en": "Keyboard focus"
+          },
+          "simples": {
+            "pt": "Muita gente navega sem mouse, apertando a tecla Tab para pular de um botão para o próximo. O \"foco\" é o botão onde a pessoa está agora, e precisa aparecer na tela e seguir uma ordem que faça sentido.",
+            "en": "Many people navigate without a mouse, pressing Tab to jump from one button to the next. \"Focus\" is the button the person is on right now; it must show on screen and follow an order that makes sense."
+          },
+          "diaADia": {
+            "pt": "É como o cursor piscando quando você digita: sem ele, você não sabe onde a letra vai aparecer.",
+            "en": "It's like the blinking cursor when you type: without it, you don't know where the letter will appear."
+          },
+          "naMissao": {
+            "pt": "Experimente agora: aperte Tab algumas vezes e veja o contorno andar por este jogo.",
+            "en": "Try it now: press Tab a few times and watch the outline move through this game."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece as quatro ideias. Vamos começar pelo que dá para medir: o contraste.",
+        "en": "Now you know the four ideas. Let's start with what we can measure: contrast."
+      },
+      "pistas": []
+    },
+    {
       "id": "contraste", "tipo": "contraste", "modo": "studio",
       "titulo": { "pt": "Texto que dá para ler", "en": "Text you can read" },
       "instrucao": { "pt": "O texto das linhas do painel usa um cinza muito claro sobre branco. Escolha uma cor de texto que alcance pelo menos 4,5:1 de contraste, o mínimo da WCAG 2.2 (nível AA) para texto normal.", "en": "The dashboard row text uses a very pale grey on white. Pick a text colour that reaches at least 4.5:1 contrast, the WCAG 2.2 minimum (level AA) for normal text." },

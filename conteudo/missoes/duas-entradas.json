@@ -47,6 +47,139 @@
   },
   "etapas": [
     {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Hoje você vai desenhar uma tela. Calma: ninguém vai pedir para você saber desenhar. Primeiro, algumas palavras.",
+          "en": "Today you'll sketch a screen. Don't worry: nobody will ask you to be able to draw. First, a few words."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Wireframe",
+            "en": "Wireframe"
+          },
+          "simples": {
+            "pt": "É um rascunho da tela feito com caixas simples, que mostra o que vai aparecer e em que ordem, sem cores nem imagens.",
+            "en": "It's a draft of a screen made of simple boxes, showing what will appear and in what order, without colours or images."
+          },
+          "diaADia": {
+            "pt": "Como a planta de uma casa antes de escolher a cor das paredes.",
+            "en": "Like a house's floor plan before choosing the wall colours."
+          },
+          "naMissao": {
+            "pt": "Você vai montar a tela inicial da Ludoteca com caixas cinzentas.",
+            "en": "You'll build the Game Library home screen out of grey boxes."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Baixa fidelidade",
+            "en": "Low fidelity"
+          },
+          "simples": {
+            "pt": "Quer dizer \"de propósito simples e inacabado\". Por parecer rascunho, as pessoas comentam a ideia, e não a cor do botão.",
+            "en": "It means \"simple and unfinished on purpose\". Because it looks like a draft, people comment on the idea, not on the button colour."
+          },
+          "diaADia": {
+            "pt": "Um esboço num guardanapo para explicar onde fica a cozinha numa reforma.",
+            "en": "A sketch on a napkin to explain where the kitchen goes in a renovation."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Hierarquia visual",
+            "en": "Visual hierarchy"
+          },
+          "simples": {
+            "pt": "É usar tamanho e posição para dizer o que é mais importante. O que é maior e vem primeiro chama o olho primeiro. Se tudo é grande, nada se destaca.",
+            "en": "It's using size and position to say what matters most. What's bigger and comes first catches the eye first. If everything is big, nothing stands out."
+          },
+          "diaADia": {
+            "pt": "Na capa de um jornal, a notícia principal tem a maior manchete, no topo.",
+            "en": "On a newspaper's front page, the main story has the biggest headline, at the top."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Proximidade",
+            "en": "Proximity"
+          },
+          "simples": {
+            "pt": "Coisas perto umas das outras parecem fazer parte do mesmo grupo. O espaço vazio separa grupos.",
+            "en": "Things close to each other seem to belong to the same group. Empty space separates groups."
+          },
+          "diaADia": {
+            "pt": "Numa mesa de festa, os pratos de doces ficam juntos e longe dos salgados.",
+            "en": "At a party table, the sweet dishes sit together and away from the savoury ones."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Semelhança",
+            "en": "Similarity"
+          },
+          "simples": {
+            "pt": "Coisas parecidas (mesma forma, cor ou tamanho) são lidas como da mesma família.",
+            "en": "Similar things (same shape, colour or size) are read as one family."
+          },
+          "diaADia": {
+            "pt": "Num time, todo mundo de uniforme igual: você sabe na hora quem é de qual time.",
+            "en": "On a team, everyone in the same kit: you instantly know who's on which side."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Alinhamento",
+            "en": "Alignment"
+          },
+          "simples": {
+            "pt": "Quando as coisas começam na mesma linha, a tela fica calma e o olho sabe por onde seguir.",
+            "en": "When things start on the same line, the screen feels calm and the eye knows where to go."
+          },
+          "diaADia": {
+            "pt": "Livros arrumados na estante, todos encostados na mesma borda.",
+            "en": "Books on a shelf, all lined up against the same edge."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Objetivo do usuário",
+            "en": "User goal"
+          },
+          "simples": {
+            "pt": "É o que a pessoa quer conseguir naquele momento. Duas telas se comparam pelo objetivo que atendem, não por qual é mais bonita.",
+            "en": "It's what the person wants to achieve at that moment. Two screens are compared by the goal they serve, not by which is prettier."
+          },
+          "diaADia": {
+            "pt": "Na padaria, quem tem pressa quer o pão; quem tem tempo quer ver as novidades da vitrine.",
+            "en": "At the bakery, someone in a rush wants bread; someone with time wants to browse the window."
+          },
+          "naMissao": {
+            "pt": "O Seu Bento quer continuar um jogo; o Caio quer descobrir jogos novos.",
+            "en": "Mr Bento wants to continue a game; Caio wants to discover new games."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você tem o vocabulário. Na próxima etapa, vamos reconhecer esses princípios em telas de verdade.",
+        "en": "Now you have the vocabulary. In the next step, let's spot these principles on real screens."
+      },
+      "pistas": []
+    },
+    {
       "id": "principios",
       "tipo": "classificar",
       "modo": "learn",
@@ -55,8 +188,8 @@
         "en": "How the eye reads a screen"
       },
       "instrucao": {
-        "pt": "Cada frase descreve um princípio de composição. Escolha qual.",
-        "en": "Each sentence describes a composition principle. Pick which one."
+        "pt": "Cada frase descreve um dos princípios que você acabou de conhecer. Escolha qual. Se esquecer algum, abra \"Rever os termos\" logo acima.",
+        "en": "Each sentence describes one of the principles you just met. Pick which one. If you forget one, open \"Review the terms\" just above."
       },
       "categorias": [
         {

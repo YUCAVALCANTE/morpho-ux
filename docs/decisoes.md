@@ -34,3 +34,9 @@ A Morpho, o Atelier Iris e a paleta seguem o estudo visual aprovado pelo usuári
 ## 5. Nomes das missões
 
 Os títulos das missões ("Bonita não é o mesmo que fácil", "Onde está o meu jogo?", "Duas portas de entrada", "A informação invisível") são propostas do protótipo; os nomes dos módulos seguem o GDD, em inglês.
+
+## 6. Ninguém começa sem saber o que é cada termo
+
+Na primeira versão, as missões abriam pedindo para classificar frases em "UI", "usabilidade", "rotulagem", "proximidade" etc. sem ter explicado essas palavras: o jogo começava avançado demais para quem nunca estudou UX (observação do usuário em dezembro de 2026). Agora toda missão começa com a etapa **Antes de começar** (modo Learn): cada termo aparece sozinho, com uma definição em linguagem simples, um exemplo do dia a dia (comprar comida por app, supermercado, semáforo) e um exemplo da própria missão. Só depois vem a prática. Os termos continuam acessíveis em "Rever os termos" em todas as etapas seguintes.
+
+O teste `todo termo cobrado no "classificar" foi explicado antes` e a checagem de conteúdo impedem que uma missão nova volte a cobrar um termo sem apresentá-lo.

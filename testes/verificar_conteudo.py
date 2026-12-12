@@ -3,6 +3,7 @@
 - conteudo/modulos.json tem os 12 módulos do GDD, numerados de 1 a 12, nos 4 atos;
 - toda missão citada num módulo existe em conteudo/missoes/ e aponta de volta para o módulo certo;
 - todo texto {pt, en} tem as duas línguas, sem campo vazio;
+- toda missão começa com uma etapa "Antes de começar" (tipo conceitos) que explica os termos;
 - cada etapa e cada transferência tem exatamente 3 pistas (pergunta, exemplo parcial, demonstração)
   e um tipo de etapa que existe em js/missoes/;
 - cada grupo de opções de resposta tem exatamente uma certa; respostas de classificar e zonas apontam para algo que existe;
@@ -85,9 +86,18 @@ if arquivos != set(citadas):
 
 
 def conferir_etapa(e, caminho):
-    if len(e.get("pistas", [])) != 3:
-        erro(f"{caminho}: precisa de 3 pistas")
     tipo = e.get("tipo")
+    if tipo == "conceitos":
+        if e.get("pistas"):
+            erro(f"{caminho}: etapa de conceitos não tem pistas")
+        if len(e.get("cartoes", [])) < 3:
+            erro(f"{caminho}: apresente pelo menos 3 termos")
+        for i, c in enumerate(e.get("cartoes", [])):
+            for campo in ("termo", "simples", "diaADia"):
+                if campo not in c:
+                    erro(f"{caminho}.cartoes[{i}]: falta {campo}")
+    elif len(e.get("pistas", [])) != 3:
+        erro(f"{caminho}: precisa de 3 pistas")
     if tipo not in TIPOS:
         erro(f"{caminho}: tipo de etapa desconhecido {tipo}")
     if "fala" in e and e["fala"]["quem"] not in personagens:
@@ -178,6 +188,9 @@ for mid, n in citadas.items():
     ids = [e["id"] for e in d["etapas"]]
     if len(ids) != len(set(ids)):
         erro(f"{mid}: ids de etapa repetidos")
+    # Ninguém começa uma missão sem saber o que são os termos dela.
+    if d["etapas"][0].get("tipo") != "conceitos":
+        erro(f"{mid}: a primeira etapa deve ser \"Antes de começar\" (tipo conceitos)")
     for i, e in enumerate(d["etapas"]):
         conferir_etapa(e, f"{mid}.etapas[{i}]")
     conferir_etapa(d["transferencia"], f"{mid}.transferencia")
