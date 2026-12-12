@@ -41,6 +41,8 @@ const dataLonga = iso => new Date(iso).toLocaleDateString(getLang() === 'en' ? '
 
 function cartaoCertificado(cert) {
   const CF = window.CodeFaunaCertificado;
+  // Carga horária: número fixo por curso, definido no ajudante do hub (docs/certificados.md, "Carga horária").
+  const carga = CF.cargaHoraria?.(JOGO);
   const qr = h('div', { class: 'cert-qr' });
   qr.innerHTML = CF.qrSvg(cert.codigo, { alt: L(`QR code para validar o certificado ${cert.codigo}`, `QR code to verify certificate ${cert.codigo}`) });
   return h('article', { class: 'certificado', 'aria-label': t('certDe') },
@@ -55,6 +57,7 @@ function cartaoCertificado(cert) {
     h('div', { class: 'cert-rodape' },
       h('div', {},
         h('p', { class: 'cert-data' }, t('certEm', { d: dataLonga(cert.emitido_em) })),
+        carga ? h('p', { class: 'cert-carga' }, t(carga === 1 ? 'certCarga1' : 'certCarga', { n: carga })) : null,
         h('p', { class: 'cert-rot' }, t('certCodigo')),
         h('p', { class: 'cert-codigo' }, cert.codigo),
         h('p', { class: 'cert-confira' }, t('certConfira'))),

@@ -22,6 +22,7 @@ Segue o padrão da Code Fauna em `docs/certificados.md` do repositório code-fau
 - Logado e com as missões concluídas: a pessoa confirma o nome e o jogo chama `emitir_certificado('ux', nome)`.
   O banco confere as missões com `concluida = true` salvas na conta e devolve o código `CF-MUX-XXXX-XXXX`.
   Emitir de novo devolve o mesmo código. O QR leva ao validador do hub.
+- Carga horária: vem de `CodeFaunaCertificado.cargaHoraria('ux')`, definida no hub (hoje 1 hora), e sai impressa no certificado.
 - Impressão: "Imprimir ou salvar em PDF" imprime só o certificado, em A4 deitado.
 - O ajudante e o gerador de QR vêm do hub, na mesma origem: `/code-fauna/js/certificado.js` e
   `/code-fauna/js/vendor/qrcode.js`.
