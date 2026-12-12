@@ -1,0 +1,752 @@
+{
+  "id": "first-look",
+  "modulo": 1,
+  "titulo": {
+    "pt": "Bonita não é o mesmo que fácil",
+    "en": "Pretty is not the same as easy"
+  },
+  "resumo": {
+    "pt": "A Casa do Cidadão testou duas telas para agendar atendimento. Uma encanta à primeira vista; a outra é discreta. Qual delas ajuda as pessoas a agendar?",
+    "en": "The Citizen's House tested two screens for booking an appointment. One is striking at first sight; the other is plain. Which one helps people book?"
+  },
+  "duracao": 10,
+  "conceitos": [
+    "ui",
+    "ux",
+    "usabilidade",
+    "utilidade",
+    "acessibilidade",
+    "contexto",
+    "evidencia",
+    "amostra",
+    "rotulo"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Bem-vinda, bem-vindo ao Atelier Iris. Aqui ninguém escolhe a tela mais bonita: a gente investiga qual ajuda as pessoas a fazer o que precisam.",
+        "en": "Welcome to Atelier Iris. Nobody here picks the prettiest screen: we investigate which one helps people do what they need."
+      }
+    },
+    {
+      "quem": "luma",
+      "texto": {
+        "pt": "Chegou um brief da Casa do Cidadão, um serviço que emite documentos. Muita gente começa o agendamento online e não termina. Eles testaram duas telas com dez pessoas cada.",
+        "en": "A brief came in from the Citizen's House, a service that issues documents. Many people start booking online and never finish. They tested two screens with ten people each."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Antes de olhar os números, vamos combinar o vocabulário. Depois você dá seu primeiro palpite e procura os problemas com os próprios olhos.",
+        "en": "Before looking at the numbers, let's agree on vocabulary. Then you'll make your first guess and look for problems with your own eyes."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Qual tela ajuda mais pessoas a agendar o atendimento, e o que sustenta essa conclusão?",
+    "en": "Which screen helps more people book the appointment, and what supports that conclusion?"
+  },
+  "etapas": [
+    {
+      "id": "vocabulario",
+      "tipo": "classificar",
+      "modo": "learn",
+      "titulo": {
+        "pt": "UI, UX e companhia",
+        "en": "UI, UX and friends"
+      },
+      "instrucao": {
+        "pt": "Cada frase fala de um aspecto diferente da experiência. Escolha o aspecto de cada uma e verifique.",
+        "en": "Each sentence is about a different aspect of the experience. Pick the aspect for each one and check."
+      },
+      "categorias": [
+        {
+          "id": "ui",
+          "nome": {
+            "pt": "Interface visual (UI)",
+            "en": "Visual interface (UI)"
+          }
+        },
+        {
+          "id": "usabilidade",
+          "nome": {
+            "pt": "Usabilidade",
+            "en": "Usability"
+          }
+        },
+        {
+          "id": "acessibilidade",
+          "nome": {
+            "pt": "Acessibilidade",
+            "en": "Accessibility"
+          }
+        },
+        {
+          "id": "utilidade",
+          "nome": {
+            "pt": "Utilidade",
+            "en": "Usefulness"
+          }
+        },
+        {
+          "id": "contexto",
+          "nome": {
+            "pt": "Contexto de uso",
+            "en": "Context of use"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "O botão principal é índigo, com cantos arredondados.",
+            "en": "The main button is indigo, with rounded corners."
+          },
+          "certo": "ui",
+          "fb": {
+            "pt": "Cor e forma são decisões de interface visual. Elas importam, mas sozinhas não dizem se a tarefa funciona.",
+            "en": "Colour and shape are visual interface decisions. They matter, but on their own they don't say whether the task works."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Na tela de teste, 9 de 10 pessoas agendaram sem ajuda em menos de 2 minutos.",
+            "en": "On the test screen, 9 out of 10 people booked without help in under 2 minutes."
+          },
+          "certo": "usabilidade",
+          "fb": {
+            "pt": "Conseguir concluir, rápido e sem ajuda, é usabilidade: eficácia e eficiência medidas com pessoas.",
+            "en": "Completing quickly and without help is usability: effectiveness and efficiency measured with people."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Os horários podem ser escolhidos só com o teclado e são lidos pelo leitor de tela.",
+            "en": "Time slots can be picked with the keyboard only and are read by the screen reader."
+          },
+          "certo": "acessibilidade",
+          "fb": {
+            "pt": "Funcionar por teclado e com leitor de tela é acessibilidade: ninguém fica de fora por causa de como interage.",
+            "en": "Working by keyboard and with a screen reader is accessibility: nobody is left out because of how they interact."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O serviço abre aos sábados, quando a maioria das pessoas consegue ir.",
+            "en": "The service opens on Saturdays, when most people can go."
+          },
+          "certo": "utilidade",
+          "fb": {
+            "pt": "Oferecer o que a pessoa realmente precisa é utilidade. Uma tela perfeita com horários inúteis não resolve.",
+            "en": "Offering what people actually need is usefulness. A perfect screen with useless time slots solves nothing."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Muita gente agenda pelo celular, no ônibus, com uma mão só.",
+            "en": "Many people book on their phone, on the bus, one-handed."
+          },
+          "certo": "contexto",
+          "fb": {
+            "pt": "Onde, como e com que dispositivo a pessoa usa é o contexto de uso. Ele muda o que é \"fácil\".",
+            "en": "Where, how and on which device people use it is the context of use. It changes what \"easy\" means."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Tudo isso junto forma a experiência (UX). A interface visual (UI) é uma parte importante, não o todo.",
+        "en": "All of this together makes up the experience (UX). The visual interface (UI) is an important part, not the whole."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte a cada frase: ela fala de aparência, de conseguir fazer a tarefa, de quem fica de fora, do que o serviço oferece ou de onde a pessoa está?",
+          "en": "Ask each sentence: is it about looks, about getting the task done, about who gets left out, about what the service offers, or about where the person is?"
+        },
+        {
+          "pt": "Exemplo: \"o botão é índigo\" fala só de aparência, então é interface visual. \"No ônibus, com uma mão\" descreve a situação da pessoa.",
+          "en": "Example: \"the button is indigo\" is only about looks, so it's visual interface. \"On the bus, one-handed\" describes the person's situation."
+        },
+        {
+          "pt": "Botão índigo: UI. 9 de 10 em 2 minutos: usabilidade. Teclado e leitor de tela: acessibilidade. Sábados: utilidade. Celular no ônibus: contexto de uso.",
+          "en": "Indigo button: UI. 9 of 10 in 2 minutes: usability. Keyboard and screen reader: accessibility. Saturdays: usefulness. Phone on the bus: context of use."
+        }
+      ]
+    },
+    {
+      "id": "palpite",
+      "tipo": "telas",
+      "modo": "studio",
+      "acao": "prever",
+      "titulo": {
+        "pt": "Primeiro olhar",
+        "en": "First look"
+      },
+      "instrucao": {
+        "pt": "Estas são as duas telas testadas. Olhe com calma e dê seu palpite: em qual delas mais pessoas conseguiram terminar o agendamento? Não existe palpite errado; ele vai para o portfólio e a gente confere depois.",
+        "en": "These are the two tested screens. Take your time and make a guess: on which one did more people finish booking? There is no wrong guess; it goes into your portfolio and we'll check it later."
+      },
+      "telas": [
+        "agenda-a",
+        "agenda-b"
+      ],
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": {
+            "pt": "Na tela A",
+            "en": "On screen A"
+          },
+          "previsao": {
+            "pt": "Palpite: mais pessoas terminariam na tela A.",
+            "en": "Guess: more people would finish on screen A."
+          }
+        },
+        {
+          "id": "b",
+          "texto": {
+            "pt": "Na tela B",
+            "en": "On screen B"
+          },
+          "previsao": {
+            "pt": "Palpite: mais pessoas terminariam na tela B.",
+            "en": "Guess: more people would finish on screen B."
+          }
+        },
+        {
+          "id": "igual",
+          "texto": {
+            "pt": "Mais ou menos igual",
+            "en": "About the same"
+          },
+          "previsao": {
+            "pt": "Palpite: as duas telas teriam resultados parecidos.",
+            "en": "Guess: both screens would have similar results."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Palpite guardado. Agora olhe a tela A de perto, como alguém que precisa agendar.",
+        "en": "Guess saved. Now look closely at screen A, as someone who needs to book."
+      },
+      "pistas": [
+        {
+          "pt": "Imagine que você está no ônibus, com pressa, e precisa tirar a segunda via do RG. O que você faria primeiro em cada tela?",
+          "en": "Imagine you're on the bus, in a hurry, and need a replacement ID card. What would you do first on each screen?"
+        },
+        {
+          "pt": "Repare em como cada tela diz o nome dos serviços e quais horários estão livres.",
+          "en": "Notice how each screen names the services and shows which times are free."
+        },
+        {
+          "pt": "Qualquer palpite vale. O importante é registrar o que você espera antes de ver os dados, para poder comparar depois.",
+          "en": "Any guess counts. What matters is recording what you expect before seeing the data, so you can compare later."
+        }
+      ]
+    },
+    {
+      "id": "problemas",
+      "tipo": "telas",
+      "modo": "critique",
+      "acao": "marcar",
+      "titulo": {
+        "pt": "Onde a tela A atrapalha",
+        "en": "Where screen A gets in the way"
+      },
+      "instrucao": {
+        "pt": "Marque as partes da tela A que podem impedir alguém de agendar. Cuidado: algo que você não acha bonito não é, por si só, um problema de uso. Encontre pelo menos 4 problemas sem marcar questões só de gosto.",
+        "en": "Mark the parts of screen A that could stop someone from booking. Careful: something you don't find pretty is not, by itself, a usability problem. Find at least 4 problems without marking matters of taste alone."
+      },
+      "tela": "agenda-a",
+      "minimo": 4,
+      "zonas": [
+        {
+          "id": "marca",
+          "nome": {
+            "pt": "Logotipo e nome do serviço",
+            "en": "Logo and service name"
+          },
+          "problema": false,
+          "fb": {
+            "pt": "Identificar o serviço no topo ajuda a pessoa a saber onde está. Não é um problema.",
+            "en": "Naming the service at the top helps people know where they are. Not a problem."
+          }
+        },
+        {
+          "id": "faixa",
+          "nome": {
+            "pt": "Faixa colorida com \"Agende já ✨\"",
+            "en": "Colourful banner with \"Book now ✨\""
+          },
+          "problema": false,
+          "fb": {
+            "pt": "A faixa é decorativa. Pode não ser do seu gosto, mas não há evidência de que ela impede o agendamento. Gosto não é diagnóstico.",
+            "en": "The banner is decorative. You may not like it, but there's no evidence it stops anyone from booking. Taste is not a diagnosis."
+          }
+        },
+        {
+          "id": "servicos",
+          "nome": {
+            "pt": "Serviços só com ícones",
+            "en": "Icon-only services"
+          },
+          "problema": true,
+          "fb": {
+            "pt": "Ícones sem nome obrigam a adivinhar. Um documento e uma carteira podem parecer a mesma coisa.",
+            "en": "Unnamed icons force people to guess. A document and a wallet can look alike."
+          },
+          "natureza": "contexto"
+        },
+        {
+          "id": "horarios",
+          "nome": {
+            "pt": "Horários livres e ocupados",
+            "en": "Free and taken time slots"
+          },
+          "problema": true,
+          "fb": {
+            "pt": "Livre e ocupado só se distinguem por um tom claro de cor. Quem não percebe essa diferença escolhe horários que não existem.",
+            "en": "Free and taken differ only by a pale shade. Anyone who can't see the difference picks slots that don't exist."
+          },
+          "natureza": "regra"
+        },
+        {
+          "id": "campos",
+          "nome": {
+            "pt": "Campos de nome e telefone",
+            "en": "Name and phone fields"
+          },
+          "problema": true,
+          "fb": {
+            "pt": "A dica fica dentro do campo e some ao digitar. A pessoa esquece se era nome completo ou se o telefone leva DDD.",
+            "en": "The hint sits inside the field and disappears when typing. People forget whether it was the full name or whether the phone needs an area code."
+          },
+          "natureza": "regra"
+        },
+        {
+          "id": "botao",
+          "nome": {
+            "pt": "Botão \"Ir\"",
+            "en": "\"Go\" button"
+          },
+          "problema": true,
+          "fb": {
+            "pt": "\"Ir\" não diz o que acontece. Confirma? Vai para outra página? Um rótulo vago gera insegurança.",
+            "en": "\"Go\" doesn't say what happens. Does it confirm? Open another page? A vague label creates uncertainty."
+          },
+          "natureza": "contexto"
+        },
+        {
+          "id": "erro",
+          "nome": {
+            "pt": "Mensagem \"Erro 0x32\"",
+            "en": "\"Error 0x32\" message"
+          },
+          "problema": true,
+          "fb": {
+            "pt": "Uma mensagem técnica não diz o que deu errado nem como corrigir.",
+            "en": "A technical message says neither what went wrong nor how to fix it."
+          },
+          "natureza": "regra"
+        }
+      ],
+      "concluido": {
+        "pt": "Esses são problemas de uso, não de gosto. Mas olhar a tela é só o começo: falta ver o que aconteceu com as pessoas.",
+        "en": "These are usability problems, not matters of taste. But looking at the screen is only the start: we still need to see what happened to people."
+      },
+      "pistas": [
+        {
+          "pt": "Para cada parte, pergunte: se isso estivesse diferente, mais gente conseguiria agendar? Se a resposta for \"não sei, é só aparência\", provavelmente não é um problema de uso.",
+          "en": "For each part, ask: if this were different, would more people manage to book? If the answer is \"don't know, it's just looks\", it's probably not a usability problem."
+        },
+        {
+          "pt": "Exemplo: tente dizer em voz alta qual ícone é \"Segunda via do RG\". Se você precisa adivinhar, os ícones são um problema.",
+          "en": "Example: try saying out loud which icon is \"Replacement ID card\". If you have to guess, the icons are a problem."
+        },
+        {
+          "pt": "Os problemas são: serviços só com ícones, horários que diferem só por cor, campos sem rótulo visível, botão \"Ir\" vago e a mensagem \"Erro 0x32\". O logotipo e a faixa decorativa não impedem a tarefa.",
+          "en": "The problems are: icon-only services, time slots that differ only by colour, fields without visible labels, the vague \"Go\" button and the \"Error 0x32\" message. The logo and the decorative banner don't block the task."
+        }
+      ]
+    },
+    {
+      "id": "evidencias",
+      "tipo": "evidencia",
+      "modo": "lab",
+      "titulo": {
+        "pt": "O que os testes mostraram",
+        "en": "What the tests showed"
+      },
+      "instrucao": {
+        "pt": "A Luma trouxe os registros simulados dos testes e alguns relatos. Leia tudo e escolha o diagnóstico que as evidências sustentam.",
+        "en": "Luma brought the simulated test records and a few accounts. Read everything and pick the diagnosis the evidence supports."
+      },
+      "fala": {
+        "quem": "luma",
+        "texto": {
+          "pt": "Dez participantes por tela, todos com a mesma tarefa: agendar a segunda via do RG para sábado de manhã.",
+          "en": "Ten participants per screen, all with the same task: book a replacement ID card for Saturday morning."
+        }
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Indicador",
+            "en": "Measure"
+          },
+          {
+            "pt": "Tela A",
+            "en": "Screen A"
+          },
+          {
+            "pt": "Tela B",
+            "en": "Screen B"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "Concluíram o agendamento",
+              "en": "Completed the booking"
+            },
+            "5 / 10",
+            "9 / 10"
+          ],
+          [
+            {
+              "pt": "Tempo mediano de quem concluiu",
+              "en": "Median time of those who finished"
+            },
+            "4 min 10 s",
+            "1 min 50 s"
+          ],
+          [
+            {
+              "pt": "Erros observados (total)",
+              "en": "Errors observed (total)"
+            },
+            "14",
+            "3"
+          ],
+          [
+            {
+              "pt": "Acharam a tela mais bonita",
+              "en": "Found the screen prettier"
+            },
+            "7 / 10",
+            "3 / 10"
+          ]
+        ]
+      },
+      "relatos": [
+        {
+          "tela": "A",
+          "texto": {
+            "pt": "\"É linda, mas não sabia qual ícone era o do RG.\"",
+            "en": "\"It's beautiful, but I didn't know which icon was the ID one.\""
+          }
+        },
+        {
+          "tela": "A",
+          "texto": {
+            "pt": "\"Escolhi um horário clarinho e nada acontecia. Depois vi que estava ocupado.\"",
+            "en": "\"I picked a pale time slot and nothing happened. Then I saw it was taken.\""
+          }
+        },
+        {
+          "tela": "A",
+          "texto": {
+            "pt": "\"Apareceu Erro 0x32. Desisti.\"",
+            "en": "\"It said Error 0x32. I gave up.\""
+          }
+        },
+        {
+          "tela": "B",
+          "texto": {
+            "pt": "\"Meio sem graça, mas resolvi rápido.\"",
+            "en": "\"A bit dull, but I got it done fast.\""
+          }
+        },
+        {
+          "tela": "B",
+          "texto": {
+            "pt": "\"Agendei, mas não achei o endereço da unidade.\"",
+            "en": "\"I booked, but couldn't find the branch address.\""
+          }
+        }
+      ],
+      "pergunta": {
+        "pt": "Qual diagnóstico as evidências sustentam?",
+        "en": "Which diagnosis does the evidence support?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "A tela A é melhor, porque 7 de 10 pessoas a acharam mais bonita.",
+            "en": "Screen A is better, because 7 out of 10 people found it prettier."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Achar bonita é uma informação real, mas não diz se a pessoa conseguiu agendar. Na tela A, metade desistiu.",
+            "en": "Finding it pretty is real information, but it doesn't say whether people managed to book. On screen A, half gave up."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Neste cenário, a tela B ajudou mais pessoas a agendar. Os relatos ligam os abandonos da A aos ícones sem nome, aos horários só por cor e ao erro técnico. Como são 10 pessoas por tela, vale confirmar com mais testes.",
+            "en": "In this scenario, screen B helped more people book. The accounts link the drop-offs on A to unnamed icons, colour-only time slots and the technical error. With 10 people per screen, it's worth confirming with more tests."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Você separou aparência de facilidade de uso, ligou números a relatos e reconheceu o limite da amostra.",
+            "en": "Yes. You separated appearance from ease of use, linked numbers to accounts and acknowledged the sample limit."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A tela B é melhor em tudo, para qualquer público, e não precisa de mudanças.",
+            "en": "Screen B is better at everything, for any audience, and needs no changes."
+          },
+          "ok": false,
+          "parcial": true,
+          "fb": {
+            "pt": "B foi melhor nesta tarefa, mas 10 pessoas simuladas não falam por qualquer público. E um relato mostra uma falta de utilidade: o endereço da unidade.",
+            "en": "B did better on this task, but 10 simulated people don't speak for every audience. And one account shows a usefulness gap: the branch address."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Não dá para concluir nada, porque gosto é pessoal.",
+            "en": "Nothing can be concluded, because taste is personal."
+          },
+          "ok": false,
+          "parcial": true,
+          "fb": {
+            "pt": "Gosto é pessoal, mas conclusão, tempo e erros não são gosto. Dá para concluir algo sobre este cenário, com cuidado.",
+            "en": "Taste is personal, but completion, time and errors are not taste. Something can be concluded about this scenario, carefully."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Repare: a tela mais bonita para a maioria foi a que menos funcionou. Aparência e facilidade de uso são coisas diferentes, e as duas importam.",
+        "en": "Notice: the screen most people found prettier was the one that worked worst. Appearance and ease of use are different things, and both matter."
+      },
+      "pistas": [
+        {
+          "pt": "Qual linha da tabela fala de conseguir agendar? Qual fala de aparência?",
+          "en": "Which table row is about managing to book? Which is about appearance?"
+        },
+        {
+          "pt": "Exemplo parcial: 5/10 contra 9/10 é uma diferença grande. Agora confira se os relatos explicam por que as pessoas desistiram da A.",
+          "en": "Partial example: 5/10 versus 9/10 is a big gap. Now check whether the accounts explain why people gave up on A."
+        },
+        {
+          "pt": "O diagnóstico sustentado é o que reconhece que B ajudou mais pessoas a agendar neste cenário, liga isso aos relatos e lembra que 10 pessoas por tela pedem confirmação.",
+          "en": "The supported diagnosis is the one that says B helped more people book in this scenario, links that to the accounts and notes that 10 people per screen call for confirmation."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "lab",
+    "titulo": {
+      "pt": "Um caso novo: a oficina da biblioteca",
+      "en": "A new case: the library workshop"
+    },
+    "fala": {
+      "quem": "nilo",
+      "texto": {
+        "pt": "A Biblioteca Jatobá também testou duas versões da inscrição para uma oficina. Uma tem um passo só; a outra tem três. Qual você recomendaria?",
+        "en": "Jatobá Library also tested two versions of a workshop sign-up. One has a single step; the other has three. Which would you recommend?"
+      }
+    },
+    "instrucao": {
+      "pt": "Leia os registros simulados e escolha a recomendação mais bem justificada.",
+      "en": "Read the simulated records and pick the best-justified recommendation."
+    },
+    "tabela": {
+      "cabecalho": [
+        {
+          "pt": "Indicador",
+          "en": "Measure"
+        },
+        {
+          "pt": "Versão X (1 passo)",
+          "en": "Version X (1 step)"
+        },
+        {
+          "pt": "Versão Y (3 passos)",
+          "en": "Version Y (3 steps)"
+        }
+      ],
+      "linhas": [
+        [
+          {
+            "pt": "Concluíram a inscrição",
+            "en": "Completed sign-up"
+          },
+          "6 / 10",
+          "9 / 10"
+        ],
+        [
+          {
+            "pt": "Tempo mediano de quem concluiu",
+            "en": "Median time of those who finished"
+          },
+          "2 min 40 s",
+          "2 min 30 s"
+        ],
+        [
+          {
+            "pt": "Disseram \"tem passos demais\"",
+            "en": "Said \"too many steps\""
+          },
+          "0 / 10",
+          "4 / 10"
+        ]
+      ]
+    },
+    "relatos": [
+      {
+        "tela": "X",
+        "texto": {
+          "pt": "\"Tudo numa tela só, mas os campos não diziam o que era cada um.\"",
+          "en": "\"All on one screen, but the fields didn't say what each one was.\""
+        }
+      },
+      {
+        "tela": "Y",
+        "texto": {
+          "pt": "\"Três etapas, com a barra mostrando onde eu estava. Achei longo, mas fácil.\"",
+          "en": "\"Three steps, with a bar showing where I was. Felt long, but easy.\""
+        }
+      }
+    ],
+    "pergunta": {
+      "pt": "Qual recomendação as evidências sustentam?",
+      "en": "Which recommendation does the evidence support?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Versão X, porque menos passos sempre melhora a experiência.",
+          "en": "Version X, because fewer steps always improve the experience."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Menos passos nem sempre é melhor. Aqui, a versão de um passo teve menos inscrições concluídas, e os relatos apontam campos sem rótulo.",
+          "en": "Fewer steps aren't always better. Here, the one-step version had fewer completed sign-ups, and the accounts point to unlabelled fields."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Versão Y por enquanto: mais pessoas concluíram e o tempo foi parecido. Vale investigar a sensação de \"passos demais\" e testar uma versão com rótulos claros em menos etapas.",
+          "en": "Version Y for now: more people completed it and the time was similar. It's worth investigating the \"too many steps\" feeling and testing a version with clear labels in fewer steps."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Você usou a conclusão como critério principal, levou a percepção das pessoas a sério e propôs uma próxima hipótese testável.",
+          "en": "Yes. You used completion as the main criterion, took people's perception seriously and proposed a testable next hypothesis."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Versão Y, e as reclamações de \"passos demais\" podem ser ignoradas.",
+          "en": "Version Y, and the \"too many steps\" complaints can be ignored."
+        },
+        "ok": false,
+        "parcial": true,
+        "fb": {
+          "pt": "Y concluiu mais, mas 4 em 10 pessoas sentiram o fluxo longo. Ignorar isso desperdiça uma pista para a próxima versão.",
+          "en": "Y completed more, but 4 in 10 people felt the flow was long. Ignoring that wastes a clue for the next version."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Tanto faz: os tempos foram quase iguais.",
+          "en": "It doesn't matter: the times were almost the same."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "O tempo foi parecido entre quem concluiu, mas muito mais gente desistiu na versão X. Conseguir concluir vem antes da rapidez.",
+          "en": "Time was similar among those who finished, but many more people gave up on version X. Being able to finish comes before speed."
+        }
+      }
+    ],
+    "concluido": {
+      "pt": "Você transferiu a ideia para um caso novo: o critério é o que as pessoas conseguem fazer, não a regra pronta nem a aparência.",
+      "en": "You carried the idea into a new case: the criterion is what people can do, not a ready-made rule or looks."
+    },
+    "pistas": [
+      {
+        "pt": "Qual linha mostra quantas pessoas conseguiram se inscrever? Ela concorda com a ideia de que menos passos é sempre melhor?",
+        "en": "Which row shows how many people managed to sign up? Does it agree with the idea that fewer steps is always better?"
+      },
+      {
+        "pt": "Exemplo parcial: 9/10 concluíram a Y, mas 4 pessoas acharam longa. Uma boa recomendação usa os dois dados.",
+        "en": "Partial example: 9/10 completed Y, but 4 people found it long. A good recommendation uses both facts."
+      },
+      {
+        "pt": "A recomendação sustentada é ficar com a Y por enquanto, investigar a sensação de passos demais e testar uma versão com rótulos claros em menos etapas.",
+        "en": "The supported recommendation is to keep Y for now, investigate the too-many-steps feeling and test a version with clear labels in fewer steps."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "Qual registro de decisão vai para o portfólio do projeto?",
+      "en": "Which decision record goes into the project portfolio?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Adotar a tela A, porque a maioria gostou mais da aparência.",
+          "en": "Adopt screen A, because most people liked how it looks."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "A preferência visual conta, mas a tela A fez metade das pessoas desistir. A decisão precisa partir do que as pessoas conseguem fazer.",
+          "en": "Visual preference counts, but screen A made half the people give up. The decision has to start from what people can do."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Seguir com a estrutura da tela B, acrescentar o endereço da unidade que faltou e testar de novo com mais pessoas, incluindo quem usa leitor de tela. A aparência pode evoluir sem perder os rótulos claros.",
+          "en": "Go with screen B's structure, add the missing branch address and test again with more people, including screen reader users. The look can evolve without losing the clear labels."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Um bom registro: decisão, evidência, o que ainda falta e o próximo teste.",
+          "en": "A good record: decision, evidence, what's still missing and the next test."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A tela B está aprovada e o projeto está encerrado.",
+          "en": "Screen B is approved and the project is closed."
+        },
+        "ok": false,
+        "parcial": true,
+        "fb": {
+          "pt": "B funcionou melhor, mas ainda falta o endereço e a amostra foi pequena. Encerrar agora deixa riscos sem resposta.",
+          "en": "B worked better, but the address is still missing and the sample was small. Closing now leaves risks unanswered."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "Participantes, relatos e números são simulados. Dez pessoas por tela revelam problemas e tendências, mas não provam superioridade. Gostar da aparência também importa; só não substitui conseguir concluir a tarefa.",
+      "en": "Participants, accounts and numbers are simulated. Ten people per screen reveal problems and trends, but don't prove superiority. Liking the look matters too; it just doesn't replace being able to finish the task."
+    }
+  },
+  "fecho": {
+    "quem": "morpho",
+    "texto": {
+      "pt": "Sua primeira metamorfose: do \"eu gosto\" para o \"as pessoas conseguem\". É esse olhar que a gente vai afiar nos próximos módulos.",
+      "en": "Your first metamorphosis: from \"I like it\" to \"people can do it\". That's the eye we'll sharpen in the coming modules."
+    }
+  }
+}

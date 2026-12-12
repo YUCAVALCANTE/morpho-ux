@@ -1,3 +1,65 @@
 # Morpho.ux
 
-**Design interfaces. Test experiences.** Experiência da [Code Fauna](https://yucavalcante.com/code-fauna/) para aprender UI e UX.
+**Design interfaces. Test experiences.** Experiência grátis e open source da [Code Fauna](https://yucavalcante.com/code-fauna/) para aprender **UI, UX e design de produto introdutório** sem precisar programar, em português e inglês.
+
+No Atelier Iris, um estúdio que atende serviços digitais com problemas reais de uso, você investiga necessidades, critica interfaces, testa protótipos e justifica cada decisão com evidências. A borboleta Morpho é a mentora: ela pergunta antes de responder, e sua metamorfose representa a solução que evolui por iterações.
+
+*English below.*
+
+## Uma experiência à parte das trilhas
+
+O Morpho.ux faz parte das **Code Fauna Studio Experiences**: entra direto pelo catálogo, tem progressão própria e conclusão independente. Não é pré-requisito de nenhum outro jogo e nenhum outro jogo depende dele.
+
+## Estado: protótipo
+
+São 12 módulos planejados em quatro atos (Discover, Define, Develop, Deliver). O protótipo tem **2 missões jogáveis**, com participantes e dados simulados, pistas em três níveis, uma etapa de transferência e o portfólio:
+
+| Módulo | Missão | O que se aprende |
+|---|---|---|
+| 01 · First Look | Bonita não é o mesmo que fácil | UI x UX, usabilidade, utilidade, acessibilidade, contexto de uso; diagnosticar duas telas de agendamento e ler o resultado de um teste |
+| 09 · Include | A informação invisível | contraste (WCAG 2.2 AA, calculado de verdade), informação além da cor, ordem e visibilidade do foco; checagem parcial x conformidade |
+
+## Como se joga
+
+- **Modos do GDD em cada etapa:** Learn, Studio, Critique, Lab e Portfolio.
+- **Primeiro olhar, depois evidência.** Você registra um palpite antes de ver os dados e compara depois.
+- **O feedback separa regras verificáveis** (contraste, rótulos, foco) **de julgamentos de contexto** (clareza, adequação de um fluxo).
+- **Pistas em 3 níveis:** pergunta orientadora, exemplo parcial e demonstração completa. A demonstração não conta como domínio; a transferência confirma depois.
+- **Rubrica de 0 a 3 por missão:** inicial, adequado, transferível. XP celebra atividade e não libera nada.
+- **Portfólio** com palpites, decisões e limites de cada projeto, exportável em Markdown.
+- Sem conta, sem vidas, sem cronômetro, sem ranking de beleza. O progresso fica no seu navegador.
+- Acessível: teclado em tudo (marcar partes de uma tela, reordenar o foco, escolher cores), descrição em texto para cada maquete, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Meta WCAG 2.2 AA, ainda sem auditoria ([docs/acessibilidade.md](docs/acessibilidade.md)).
+- Funciona offline depois da primeira visita.
+
+## Rodar localmente
+
+```bash
+python3 -m http.server
+# abra http://localhost:8000
+```
+
+Testes:
+
+```bash
+python testes/verificar_conteudo.py
+node --test testes/logica.test.mjs
+```
+
+## Documentação
+
+- [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Decisões do protótipo](docs/decisoes.md)
+- O GDD e o documento mestre da Code Fauna ficam no [hub da coleção](https://github.com/YUCAVALCANTE/code-fauna).
+
+## Licença
+
+Código sob [MIT](LICENSE). Conteúdo das missões (`conteudo/`) sob [CC BY 4.0](conteudo/LICENSE). O jogo não é uma certificação profissional. As referências do currículo (Double Diamond do Design Council, heurísticas da Nielsen Norman Group, WCAG 2.2 do W3C) não implicam associação nem endosso.
+
+---
+
+## English
+
+**Morpho.ux** is a free, open-source Code Fauna experience for learning UI, UX and introductory product design without coding, in Portuguese and English. At Atelier Iris, guided by Morpho the blue butterfly, you investigate needs, critique interfaces, test prototypes and justify every decision with evidence. It is a standalone *Studio Experience*, separate from the main Code Fauna tracks.
+
+This is the **prototype**: 2 playable missions (modules 01 and 09 of 12 planned), each with three-level hints, a transfer step and a portfolio. No account, no lives, no timer; progress stays in your browser. Fully keyboard-accessible, every mock-up has a text description, and nothing depends on colour or sound alone.
+
+Run locally with `python3 -m http.server`. Code is MIT; mission content is CC BY 4.0.

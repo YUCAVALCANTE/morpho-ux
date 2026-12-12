@@ -1,0 +1,305 @@
+// Morpho.ux: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço (#/...).
+import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
+import { h, ic, anunciar, limpar, fala } from './ui.js';
+import * as E from './estado.js';
+import { telaMissao } from './motor.js';
+
+const C = { modulos: [], atos: [], ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
+const app = document.getElementById('app');
+const REPO = 'https://github.com/YUCAVALCANTE/morpho-ux';
+
+async function json(caminho) {
+  const r = await fetch(caminho, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(caminho);
+  return r.json();
+}
+
+async function carregarConteudo() {
+  const [m, p, b] = await Promise.all([json('conteudo/modulos.json'), json('conteudo/personagens.json'), json('conteudo/biblioteca.json')]);
+  C.modulos = m.modulos; C.atos = m.atos; C.ordem = m.ordemSugerida;
+  C.personagens = p; C.biblioteca = b.conceitos;
+  const ids = [...new Set(m.modulos.flatMap(w => w.missoes))];
+  const lista = await Promise.all(ids.map(id => json(`conteudo/missoes/${id}.json`)));
+  lista.forEach(d => { C.missoes[d.id] = d; });
+}
+
+const dois = n => String(n).padStart(2, '0');
+
+// ---------- ajustes visuais ----------
+function aplicarAjustes() {
+  const a = E.estado().ajustes;
+  const r = document.documentElement;
+  r.classList.toggle('texto-maior', a.texto === 'maior');
+  r.classList.toggle('texto-grande', a.texto === 'grande');
+  r.classList.toggle('contraste', !!a.contraste);
+  r.classList.toggle('calmo', !!a.movimento);
+}
+
+// ---------- topo e rodapé ----------
+function topo(ativa) {
+  const st = E.estado();
+  const link = (rota, nome, icone) => h('a', { href: `#/${rota}`, class: 'nav-link', 'aria-current': ativa === rota ? 'page' : null }, ic(icone), h('span', {}, nome));
+  return h('header', { class: 'topo' },
+    h('div', { class: 'topo-in' },
+      h('a', { class: 'marca', href: '#/estudio', 'aria-label': 'Morpho.ux' },
+        h('img', { src: 'img/icone.svg', alt: '', width: 36, height: 36 }),
+        h('span', {}, 'Morpho', h('b', {}, '.ux'))),
+      h('nav', { 'aria-label': t('principal') }, link('estudio', t('estudio'), 'estudio'), link('portfolio', t('portfolio'), 'portfolio'), link('biblioteca', t('biblioteca'), 'biblioteca')),
+      h('span', { class: 'xp', title: t('xpNota') }, `${st.xp} ${t('xp')}`),
+      h('div', { class: 'idioma', role: 'group', 'aria-label': t('idioma') },
+        ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), lang: l === 'pt' ? 'pt-BR' : 'en', onclick: () => trocarLang(l) }, l.toUpperCase()))),
+      h('button', { class: 'icbtn', 'aria-label': t('ajustes'), onclick: abrirAjustes }, ic('ajustes'))));
+}
+
+function trocarLang(l) {
+  E.estado().lang = l;
+  E.salvar();
+  setLang(l);
+  rotear();
+}
+
+function rodape() {
+  return h('footer', { class: 'rodape' },
+    h('p', {}, h('a', { href: '#/sobre' }, t('sobre')), ' · ', h('a', { href: REPO }, t('codigo')), ' · ', h('a', { href: '/code-fauna/' }, t('colecao'))),
+    h('p', { class: 'small' }, 'Code Fauna Studio Experiences · Different worlds. Different languages. One journey.'));
+}
+
+function pagina(ativa, ...conteudo) {
+  limpar(app).append(topo(ativa), h('main', { id: 'conteudo', tabindex: '-1' }, ...conteudo), rodape());
+}
+
+// ---------- telas ----------
+function telaAbertura() {
+  const entrar = () => { E.estado().viuAbertura = true; E.salvar(); };
+  limpar(app).append(h('main', { id: 'conteudo', class: 'abertura', tabindex: '-1' },
+    h('div', { class: 'abertura-texto' },
+      h('div', { class: 'idioma claro', role: 'group', 'aria-label': t('idioma') },
+        ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), onclick: () => trocarLang(l) }, l === 'pt' ? 'Português' : 'English'))),
+      h('p', { class: 'kicker' }, t('welKicker')),
+      h('h1', {}, 'Morpho', h('span', {}, '.ux')),
+      h('p', { class: 'slogan', lang: 'en' }, t('welSlogan')),
+      h('p', { class: 'lead' }, t('welTitulo')),
+      h('p', {}, t('welTexto')),
+      h('div', { class: 'acoes esq' },
+        h('a', { class: 'btn grande', href: `#/missao/${C.ordem[0]}`, onclick: entrar }, t('welComecar'), ic('seta')),
+        h('a', { class: 'btn alt grande', href: '#/estudio', onclick: entrar }, t('welEstudio'))),
+      h('p', { class: 'small' }, t('welSemConta')),
+      h('p', { class: 'small aviso' }, ic('info'), t('welAviso'))),
+    h('div', { class: 'abertura-arte reservado', role: 'img', 'aria-label': t('welArte') },
+      h('span', { class: 'reservado-txt', 'aria-hidden': 'true' }, t('welArte')))));
+}
+
+function proximaMissao() {
+  return C.ordem.map(id => C.missoes[id]).find(m => !E.estado().missoes[m.id]?.concluida);
+}
+
+function telaEstudio() {
+  const st = E.estado();
+  const prox = proximaMissao();
+  const destaque = prox
+    ? h('a', { class: 'btn grande', href: `#/missao/${prox.id}` }, t('continuar', { m: tx(prox.titulo) }), ic('seta'))
+    : h('p', { class: 'tudo-feito' }, t('tudoFeito'));
+  const secoes = C.atos.map(ato => h('section', { class: `ato ato-${ato.id}`, 'aria-labelledby': `ato-${ato.id}` },
+    h('div', { class: 'ato-cab' },
+      h('h2', { id: `ato-${ato.id}` }, tx(ato.nome)),
+      h('p', {}, tx(ato.resumo))),
+    h('ol', { class: 'modulos' }, C.modulos.filter(w => w.ato === ato.id).map(w => cartaoModulo(w, st)))));
+  pagina('estudio',
+    h('div', { class: 'estudio-cab largura' },
+      h('div', {}, h('h1', { tabindex: '-1' }, t('estudioTitulo')), h('p', {}, t('estudioIntro'))),
+      h('div', { class: 'estudio-morpho' }, fala('morpho', prox
+        ? { pt: `Tem um brief esperando por você: "${prox.titulo.pt}". Antes de decidir, o que você precisaria saber?`, en: `There's a brief waiting for you: "${prox.titulo.en}". Before deciding, what would you need to know?` }
+        : { pt: 'Você concluiu os briefs do protótipo. Os próximos módulos estão em construção.', en: 'You have completed the prototype briefs. The next modules are under construction.' }, C.personagens), destaque)),
+    h('div', { class: 'largura' }, secoes));
+}
+
+function cartaoModulo(w, st) {
+  const m = w.missoes.map(id => C.missoes[id]).find(Boolean);
+  const jogavel = !!m;
+  const niv = m ? E.nivel(m.id, m) : 0;
+  const concl = m && st.missoes[m.id]?.concluida;
+  const estadoTxt = concl ? t('concluida') : jogavel ? t('jogavel') : t('planejado');
+  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''}` },
+    h('a', { href: jogavel ? `#/missao/${m.id}` : `#/modulo/${w.n}`, class: 'modulo-link' },
+      h('span', { class: 'mod-num', 'aria-hidden': 'true' }, dois(w.n)),
+      h('span', { class: 'mod-corpo' },
+        h('span', { class: 'mod-nome', lang: 'en' }, h('span', { class: 'sr' }, `${t('modulo')} ${w.n}: `), w.nome),
+        h('span', { class: 'mod-comp' }, tx(w.competencia)),
+        m ? h('span', { class: 'mod-missao' }, `${tx(m.titulo)} · ${t('minutos', { n: m.duracao })}`) : null),
+      h('span', { class: 'mod-estado' }, estadoTxt,
+        jogavel && niv ? h('span', { class: 'pips', role: 'img', 'aria-label': t('nivel', { n: niv }) }, [1, 2, 3].map(k => h('i', { class: k <= niv ? 'on' : '' }))) : null)));
+}
+
+function telaModulo(n) {
+  const w = C.modulos.find(x => String(x.n) === String(n));
+  if (!w) return navegar('estudio');
+  const ato = C.atos.find(a => a.id === w.ato);
+  pagina('estudio', h('article', { class: 'largura estreita ficha-modulo' },
+    h('a', { href: '#/estudio', class: 'link' }, ic('voltar'), t('voltarEstudio')),
+    h('p', { class: 'kicker' }, `${tx(ato.nome)} · ${t('modulo')} ${dois(w.n)}`),
+    h('h1', { tabindex: '-1', lang: 'en' }, w.nome),
+    h('p', { class: 'status-planejado' }, t('planejado')),
+    h('p', {}, t('emConstrucaoTx')),
+    h('dl', { class: 'ficha' },
+      h('dt', {}, t('competencia')), h('dd', {}, tx(w.competencia)),
+      h('dt', {}, t('missaoPlan')), h('dd', {}, tx(w.missao)),
+      h('dt', {}, t('criterio')), h('dd', {}, tx(w.dominio)))));
+}
+
+function telaPortfolio() {
+  const st = E.estado();
+  const feitas = C.ordem.map(id => C.missoes[id]).filter(m => st.missoes[m.id]?.concluida || st.missoes[m.id]?.previsoes?.length);
+  const entradas = feitas.map(m => {
+    const p = st.missoes[m.id];
+    const n = E.nivel(m.id, m);
+    const dec = p.portfolio?.ok ? tx(m.portfolio.opcoes[p.portfolio.escolha].texto) : '—';
+    return h('article', { class: 'entrada-portfolio' },
+      h('p', { class: 'kicker' }, `${t('modulo')} ${dois(m.modulo)} · ${t('niveis')[n]}`),
+      h('h2', {}, tx(m.titulo)),
+      h('p', { class: 'pergunta-portfolio' }, tx(m.pergunta)),
+      p.previsoes.length ? h('div', {}, h('h3', {}, t('seusPalpites')), h('ul', {}, p.previsoes.map(x => h('li', {}, x)))) : null,
+      h('h3', {}, t('decisao')), h('p', {}, dec),
+      h('h3', {}, t('limites')), h('p', {}, tx(m.portfolio.limites)),
+      h('h3', {}, t('suasNotas')), h('p', { class: 'notas' }, st.notas[m.id] || t('semNotas')));
+  });
+  pagina('portfolio', h('div', { class: 'largura estreita portfolio-geral' },
+    h('h1', { tabindex: '-1' }, t('portfolioTitulo')),
+    h('p', {}, t('portfolioGeralIntro')),
+    feitas.length ? h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', onclick: () => exportarPortfolio(feitas) }, ic('baixar'), t('exportar'))) : null,
+    entradas.length ? entradas : h('p', { class: 'vazio' }, t('portfolioVazio'))));
+}
+
+function exportarPortfolio(feitas) {
+  const st = E.estado();
+  const linhas = [`# Morpho.ux · ${t('portfolioTitulo')}`, ''];
+  feitas.forEach(m => {
+    const p = st.missoes[m.id];
+    linhas.push(`## ${tx(m.titulo)}`, '', `**${t('pergunta')}:** ${tx(m.pergunta)}`, '');
+    if (p.previsoes.length) { linhas.push(`**${t('seusPalpites')}:**`); p.previsoes.forEach(x => linhas.push(`- ${x}`)); linhas.push(''); }
+    if (p.portfolio?.ok) linhas.push(`**${t('decisao')}:** ${tx(m.portfolio.opcoes[p.portfolio.escolha].texto)}`, '');
+    linhas.push(`**${t('limites')}:** ${tx(m.portfolio.limites)}`, '');
+    if (st.notas[m.id]) linhas.push(`**${t('suasNotas')}:** ${st.notas[m.id]}`, '');
+  });
+  const a = h('a', { href: URL.createObjectURL(new Blob([linhas.join('\n')], { type: 'text/markdown' })), download: 'morpho-ux-portfolio.md' });
+  document.body.append(a); a.click(); a.remove();
+}
+
+function telaBiblioteca(foco) {
+  const busca = h('input', { type: 'search', id: 'busca', placeholder: t('buscar'), 'aria-label': t('buscar') });
+  const lista = h('div', { class: 'conceitos' });
+  function render() {
+    const q = busca.value.trim().toLowerCase();
+    limpar(lista);
+    let total = 0;
+    for (const ato of C.atos) {
+      const ns = C.modulos.filter(w => w.ato === ato.id).map(w => w.n);
+      const cs = C.biblioteca.filter(c => ns.includes(c.modulo) && (!q || `${tx(c.nome)} ${tx(c.def)}`.toLowerCase().includes(q)));
+      if (!cs.length) continue;
+      total += cs.length;
+      lista.append(h('h2', {}, tx(ato.nome)), h('div', { class: 'grade-conceitos' }, cs.map(c => h('article', { class: 'conceito', id: `c-${c.id}`, tabindex: '-1' },
+        h('p', { class: 'kicker' }, `${t('modulo')} ${dois(c.modulo)} · ${C.modulos.find(w => w.n === c.modulo)?.nome || ''}`),
+        h('h3', {}, tx(c.nome)), h('p', {}, tx(c.def)), h('p', { class: 'exemplo' }, h('strong', {}, `${t('exemplo')}: `), tx(c.ex))))));
+    }
+    if (!total) lista.append(h('p', { class: 'vazio' }, t('nenhum')));
+  }
+  busca.addEventListener('input', render);
+  render();
+  pagina('biblioteca', h('div', { class: 'largura biblioteca' }, h('h1', { tabindex: '-1' }, t('bibTitulo')), h('p', {}, t('bibIntro')), busca, lista));
+  if (foco) setTimeout(() => { const el = document.getElementById(`c-${foco}`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); el.classList.add('destacado'); } }, 50);
+}
+
+function telaSobre() {
+  pagina('sobre', h('article', { class: 'largura estreita sobre' },
+    h('h1', { tabindex: '-1' }, t('sobreTitulo')),
+    h('p', {}, t('sobre1')), h('p', {}, t('sobre2')), h('p', {}, t('sobre3')), h('p', {}, t('sobre4')),
+    h('h2', {}, t('personagens')),
+    h('ul', { class: 'personagens' }, Object.entries(C.personagens).map(([k, p]) => h('li', {}, fala(k, p.descricao, C.personagens))))));
+}
+
+// ---------- ajustes ----------
+function abrirAjustes() {
+  const a = E.estado().ajustes;
+  const voltarFoco = document.activeElement;
+  const fechar = () => { dlg.close(); dlg.remove(); voltarFoco?.focus?.(); };
+  const alternar = (chave, rotulo) => {
+    const b = h('button', { class: 'alternar', role: 'switch', 'aria-checked': String(!!a[chave]), onclick: () => {
+      a[chave] = !a[chave];
+      b.setAttribute('aria-checked', String(a[chave]));
+      b.querySelector('.estado').textContent = a[chave] ? t('ligado') : t('desligado');
+      E.salvar(); aplicarAjustes();
+    } }, h('span', {}, rotulo), h('span', { class: 'estado' }, a[chave] ? t('ligado') : t('desligado')));
+    return b;
+  };
+  const tamanhos = h('div', { class: 'seg', role: 'group', 'aria-label': t('ajTexto') }, ['normal', 'maior', 'grande'].map(k => h('button', { 'aria-pressed': String(a.texto === k), onclick: e => {
+    a.texto = k; E.salvar(); aplicarAjustes();
+    tamanhos.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+  } }, t(k))));
+  let confirmar = false;
+  const apagar = h('button', { class: 'btn perigo mini', onclick: () => {
+    if (!confirmar) { confirmar = true; apagar.textContent = t('ajApagarQ'); return; }
+    E.apagarTudo(); aplicarAjustes(); anunciar(t('ajApagado')); fechar(); rotear();
+  } }, t('ajApagar'));
+  const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
+    h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajTitulo')), h('button', { class: 'icbtn', 'aria-label': t('fechar'), onclick: fechar }, ic('x'))),
+    h('div', { class: 'aj-linha' }, h('span', {}, t('ajTexto')), tamanhos),
+    alternar('contraste', t('ajContraste')),
+    alternar('movimento', t('ajMovimento')),
+    alternar('som', t('ajSom')),
+    h('p', { class: 'small' }, t('ajSalvo')),
+    apagar);
+  dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
+  document.body.append(dlg);
+  dlg.showModal();
+}
+
+// ---------- rotas ----------
+function navegar(r) { location.hash = `#/${r}`; }
+
+function rotear() {
+  const [rota, arg, extra] = location.hash.replace(/^#\/?/, '').split('/');
+  document.querySelectorAll('dialog').forEach(d => d.remove());
+  document.title = 'Morpho.ux · Design interfaces. Test experiences.';
+  if (!rota) return E.estado().viuAbertura ? telaEstudio() : telaAbertura();
+  if (rota === 'inicio') return telaAbertura();
+  if (rota === 'estudio') return telaEstudio();
+  if (rota === 'modulo') return telaModulo(arg);
+  if (rota === 'portfolio') return telaPortfolio();
+  if (rota === 'biblioteca') return telaBiblioteca(arg);
+  if (rota === 'sobre') return telaSobre();
+  if (rota === 'missao' && C.missoes[arg]) {
+    E.estado().viuAbertura = true; E.salvar();
+    const i = C.ordem.indexOf(arg);
+    const prox = C.ordem.slice(i + 1).map(id => C.missoes[id]).find(m => m && !E.estado().missoes[m.id]?.concluida);
+    limpar(app).append(topo('missao'), h('main', { id: 'conteudo', tabindex: '-1' }));
+    document.title = `${tx(C.missoes[arg].titulo)} · Morpho.ux`;
+    return telaMissao(app.querySelector('main'), C.missoes[arg], {
+      personagens: C.personagens, biblioteca: C.biblioteca, proxima: prox,
+      apenasTransferencia: extra === 'transferencia' && !!E.estado().missoes[arg]?.concluida,
+      aoSair: () => navegar('estudio'),
+    });
+  }
+  return telaEstudio();
+}
+
+function depoisDeRotear() {
+  const alvo = app.querySelector('h1[tabindex]') || app.querySelector('main');
+  if (alvo && !location.hash.startsWith('#/biblioteca/')) alvo.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+async function iniciar() {
+  E.carregar();
+  setLang(E.estado().lang || langInicial());
+  aplicarAjustes();
+  try {
+    await carregarConteudo();
+  } catch {
+    limpar(app).append(h('p', { class: 'erro-carga' }, t('erroCarga')));
+    return;
+  }
+  window.addEventListener('hashchange', () => { rotear(); depoisDeRotear(); });
+  document.querySelector('.pular')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('conteudo')?.focus(); });
+  rotear();
+}
+
+iniciar();

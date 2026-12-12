@@ -1,0 +1,119 @@
+{
+  "id": "informacao-invisivel",
+  "modulo": 9,
+  "titulo": { "pt": "A informação invisível", "en": "The invisible information" },
+  "resumo": { "pt": "O painel de pedidos da Cozinha Comunitária Ipê mostra entregas que deram certo e que falharam. Só que, para muita gente, essa diferença simplesmente não aparece.", "en": "The Ipê Community Kitchen order dashboard shows deliveries that succeeded and failed. But for many people, that difference simply doesn't show." },
+  "duracao": 12,
+  "conceitos": ["acessibilidade", "contraste", "so-cor", "foco", "rotulo", "conformidade"],
+  "simulado": true,
+  "abertura": [
+    { "quem": "vera", "texto": { "pt": "Recebi uma mensagem de um voluntário da Cozinha Ipê: ele não enxerga bem as cores e reenviou marmitas que já tinham sido entregues. O painel só diferencia sucesso e falha por verde e vermelho.", "en": "I got a message from an Ipê Kitchen volunteer: he doesn't see colours well and resent meals that had already been delivered. The dashboard only tells success and failure apart by green and red." } },
+    { "quem": "vera", "texto": { "pt": "E não é só isso. O texto é pequeno e clarinho, e quem usa teclado se perde: o foco pula de um lado para o outro e nem aparece.", "en": "And that's not all. The text is small and pale, and keyboard users get lost: focus jumps around and isn't even visible." } },
+    { "quem": "morpho", "texto": { "pt": "Algumas dessas coisas dá para verificar com regras claras, como o contraste. Outras exigem testar com pessoas. Vamos começar pelo que dá para medir.", "en": "Some of these things can be checked against clear rules, like contrast. Others need testing with people. Let's start with what can be measured." } }
+  ],
+  "pergunta": { "pt": "Como tornar a informação do painel perceptível para todo mundo, e o que podemos afirmar depois da correção?", "en": "How do we make the dashboard's information perceivable to everyone, and what can we claim after the fix?" },
+  "etapas": [
+    {
+      "id": "contraste", "tipo": "contraste", "modo": "studio",
+      "titulo": { "pt": "Texto que dá para ler", "en": "Text you can read" },
+      "instrucao": { "pt": "O texto das linhas do painel usa um cinza muito claro sobre branco. Escolha uma cor de texto que alcance pelo menos 4,5:1 de contraste, o mínimo da WCAG 2.2 (nível AA) para texto normal.", "en": "The dashboard row text uses a very pale grey on white. Pick a text colour that reaches at least 4.5:1 contrast, the WCAG 2.2 minimum (level AA) for normal text." },
+      "fundo": "#FFFFFF",
+      "inicial": "#9AA3AE",
+      "alvo": 4.5,
+      "cores": [
+        { "hex": "#9AA3AE", "nome": { "pt": "Cinza névoa (atual)", "en": "Mist grey (current)" } },
+        { "hex": "#18A6C5", "nome": { "pt": "Ciano da marca", "en": "Brand cyan" } },
+        { "hex": "#7B8794", "nome": { "pt": "Cinza médio", "en": "Mid grey" } },
+        { "hex": "#5F6B7A", "nome": { "pt": "Cinza ardósia", "en": "Slate grey" } },
+        { "hex": "#18304E", "nome": { "pt": "Azul profundo", "en": "Deep blue" } }
+      ],
+      "concluido": { "pt": "Agora o texto passa no critério de contraste mínimo. Repare que o ciano da marca, tão bonito, não serve para texto pequeno sobre branco.", "en": "The text now meets the minimum contrast criterion. Notice that the lovely brand cyan doesn't work for small text on white." },
+      "pistas": [
+        { "pt": "A razão aparece ao lado de cada cor. Qual delas chega a 4,5 ou mais?", "en": "The ratio shows next to each colour. Which ones reach 4.5 or more?" },
+        { "pt": "Exemplo parcial: cinzas muito claros e cores vibrantes costumam ter pouco contraste com o branco. Procure tons mais escuros.", "en": "Partial example: very pale greys and vivid colours usually have little contrast with white. Look for darker shades." },
+        { "pt": "O cinza ardósia (#5F6B7A) dá cerca de 5,4:1 e o azul profundo (#18304E) cerca de 13,4:1. Os dois passam.", "en": "Slate grey (#5F6B7A) gives about 5.4:1 and deep blue (#18304E) about 13.4:1. Both pass." }
+      ]
+    },
+    {
+      "id": "alem-da-cor", "tipo": "sinais", "modo": "studio",
+      "titulo": { "pt": "Além do verde e do vermelho", "en": "Beyond green and red" },
+      "instrucao": { "pt": "O status de cada entrega é só um ponto verde ou vermelho. Escolha o que acrescentar para que a informação continue clara sem cor. Use \"Ver em tons de cinza\" para conferir.", "en": "Each delivery's status is just a green or red dot. Choose what to add so the information stays clear without colour. Use \"View in greyscale\" to check." },
+      "opcoes": [
+        { "id": "rotulo", "nome": { "pt": "Rótulo de texto (Entregue, Falhou, A caminho)", "en": "Text label (Delivered, Failed, On the way)" } },
+        { "id": "icone", "nome": { "pt": "Símbolo com nome acessível (✓, ✕, ⋯)", "en": "Symbol with an accessible name (✓, ✕, ⋯)" } },
+        { "id": "vibrante", "nome": { "pt": "Cores mais vibrantes", "en": "More vivid colours" } },
+        { "id": "piscar", "nome": { "pt": "Fazer a linha com falha piscar", "en": "Make the failed row blink" } }
+      ],
+      "exige": ["rotulo"],
+      "proibe": ["piscar"],
+      "fbs": {
+        "semRotulo": { "pt": "Sem um texto, quem não distingue as cores ainda precisa adivinhar. Um símbolo ajuda, mas sozinho pode ser ambíguo.", "en": "Without text, anyone who can't tell the colours apart still has to guess. A symbol helps, but on its own it can be ambiguous." },
+        "soVibrante": { "pt": "Cores mais vibrantes continuam sendo só cor. Em tons de cinza, verde e vermelho podem ficar quase iguais.", "en": "More vivid colours are still just colour. In greyscale, green and red can look almost the same." },
+        "piscar": { "pt": "Piscar chama atenção, mas distrai, pode incomodar e, em certas frequências, é um risco para pessoas com fotossensibilidade. Prefira texto e símbolo.", "en": "Blinking grabs attention, but it distracts, can be uncomfortable and, at certain rates, is a risk for people with photosensitivity. Prefer text and a symbol." }
+      },
+      "concluido": { "pt": "Agora o status se lê em texto, com ou sem cor. A cor continua ajudando quem a percebe, mas deixou de ser o único sinal.", "en": "The status now reads as text, with or without colour. Colour still helps those who see it, but it is no longer the only signal." },
+      "pistas": [
+        { "pt": "Ligue \"Ver em tons de cinza\". O que precisaria aparecer para você saber qual entrega falhou?", "en": "Turn on \"View in greyscale\". What would need to show for you to know which delivery failed?" },
+        { "pt": "Exemplo parcial: trocar a cor por outra cor não resolve. A informação precisa existir em outra forma, como palavra ou símbolo.", "en": "Partial example: swapping one colour for another doesn't help. The information has to exist in another form, like a word or a symbol." },
+        { "pt": "Ligue o rótulo de texto (e, se quiser, o símbolo com nome acessível). Deixe o piscar desligado.", "en": "Turn on the text label (and, if you like, the symbol with an accessible name). Leave blinking off." }
+      ]
+    },
+    {
+      "id": "foco", "tipo": "foco", "modo": "studio",
+      "titulo": { "pt": "Um caminho pelo teclado", "en": "A path by keyboard" },
+      "instrucao": { "pt": "Quem usa teclado anda pelos controles com a tecla Tab. Hoje o foco começa em \"Reenviar\", pula para o menu e é invisível. Reordene os controles para seguir a leitura da tela (de cima para baixo, da esquerda para a direita) e ligue o contorno de foco. Use \"Simular Tab\" para conferir.", "en": "Keyboard users move through controls with the Tab key. Right now focus starts on \"Resend\", jumps to the menu and is invisible. Reorder the controls to follow the screen's reading order (top to bottom, left to right) and turn on the focus outline. Use \"Simulate Tab\" to check." },
+      "elementos": [
+        { "id": "menu", "nome": { "pt": "Menu", "en": "Menu" } },
+        { "id": "buscar", "nome": { "pt": "Buscar pedido", "en": "Search orders" } },
+        { "id": "filtro", "nome": { "pt": "Filtrar por status", "en": "Filter by status" } },
+        { "id": "exportar", "nome": { "pt": "Exportar", "en": "Export" } },
+        { "id": "reenviar", "nome": { "pt": "Reenviar (pedido 204)", "en": "Resend (order 204)" } }
+      ],
+      "inicial": ["reenviar", "menu", "exportar", "buscar", "filtro"],
+      "certa": ["menu", "buscar", "filtro", "exportar", "reenviar"],
+      "concluido": { "pt": "O foco agora segue a ordem de leitura e aparece onde está. Para ter certeza de que funciona na prática, o próximo passo seria testar com quem navega por teclado todos os dias.", "en": "Focus now follows the reading order and shows where it is. To be sure it works in practice, the next step would be testing with people who navigate by keyboard every day." },
+      "pistas": [
+        { "pt": "Olhe a tela como se fosse ler um texto: o que vem primeiro no topo, à esquerda?", "en": "Look at the screen as if reading text: what comes first at the top left?" },
+        { "pt": "Exemplo parcial: o menu e a busca ficam no topo, então vêm antes do filtro e do botão Exportar, que ficam na barra logo abaixo.", "en": "Partial example: the menu and search sit at the top, so they come before the filter and the Export button, which are in the bar just below." },
+        { "pt": "A ordem é: Menu, Buscar pedido, Filtrar por status, Exportar, Reenviar. E o contorno de foco precisa estar ligado.", "en": "The order is: Menu, Search orders, Filter by status, Export, Resend. And the focus outline must be on." }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia", "tipo": "evidencia", "modo": "critique",
+    "titulo": { "pt": "Um caso novo: o campo que fica vermelho", "en": "A new case: the field that turns red" },
+    "fala": { "quem": "vera", "texto": { "pt": "No cadastro de voluntários, quando o telefone está errado, o campo só ganha uma borda vermelha. Qual correção você proporia?", "en": "On the volunteer sign-up form, when the phone number is wrong, the field just gets a red border. What fix would you propose?" } },
+    "instrucao": { "pt": "Olhe o exemplo e escolha a correção que resolve a barreira.", "en": "Look at the example and pick the fix that removes the barrier." },
+    "tela": "campo-erro",
+    "pergunta": { "pt": "Qual correção resolve a barreira?", "en": "Which fix removes the barrier?" },
+    "opcoes": [
+      { "texto": { "pt": "Deixar a borda vermelha mais grossa.", "en": "Make the red border thicker." }, "ok": false,
+        "fb": { "pt": "Mais grossa, a borda chama mais atenção, mas continua sem dizer o que está errado nem como corrigir.", "en": "A thicker border draws more attention, but it still says neither what is wrong nor how to fix it." } },
+      { "texto": { "pt": "Mostrar, junto ao campo e ligada a ele, uma mensagem em texto que diz o que corrigir, como \"Informe o telefone com DDD, por exemplo (11) 91234-5678\", mantendo também a borda.", "en": "Show, next to the field and linked to it, a text message saying what to fix, such as \"Enter the phone number with area code, e.g. (11) 91234-5678\", while keeping the border too." }, "ok": true,
+        "fb": { "pt": "Isso. A informação existe em texto, está perto do campo, é anunciada pelo leitor de tela e ensina a corrigir. A cor vira reforço.", "en": "Yes. The information exists as text, sits next to the field, is announced by screen readers and explains the fix. Colour becomes reinforcement." } },
+      { "texto": { "pt": "Acrescentar um ícone vermelho de alerta ao lado do campo.", "en": "Add a red alert icon next to the field." }, "ok": false, "parcial": true,
+        "fb": { "pt": "O ícone adiciona uma forma além da cor, o que ajuda. Mas ainda não diz o que corrigir, e sem nome acessível o leitor de tela não o anuncia.", "en": "The icon adds a shape beyond colour, which helps. But it still doesn't say what to fix, and without an accessible name screen readers won't announce it." } },
+      { "texto": { "pt": "Mostrar a explicação só quando o mouse passar por cima do campo.", "en": "Show the explanation only when the mouse hovers over the field." }, "ok": false,
+        "fb": { "pt": "Quem usa teclado, toque ou leitor de tela pode nunca ver a explicação. A mensagem precisa estar disponível sem passar o mouse.", "en": "Keyboard, touch and screen reader users may never see the explanation. The message has to be available without hovering." } }
+    ],
+    "concluido": { "pt": "Você aplicou a mesma ideia num contexto novo: a informação precisa existir em texto, perto de onde a pessoa está, e a cor fica como reforço.", "en": "You applied the same idea in a new context: the information has to exist as text, close to where the person is, with colour as reinforcement." },
+    "pistas": [
+      { "pt": "Imagine que você não vê a cor vermelha. O que esse campo te diz?", "en": "Imagine you can't see red. What does this field tell you?" },
+      { "pt": "Exemplo parcial: a boa correção diz o que está errado e como corrigir, sem depender de cor nem de mouse.", "en": "Partial example: a good fix says what's wrong and how to fix it, without relying on colour or a mouse." },
+      { "pt": "A correção certa é a mensagem em texto junto ao campo, ligada a ele, dizendo como informar o telefone, mantendo a borda como reforço.", "en": "The right fix is the text message next to and linked to the field, saying how to enter the phone number, keeping the border as reinforcement." }
+    ]
+  },
+  "portfolio": {
+    "pergunta": { "pt": "O que podemos afirmar no relatório para a Cozinha Ipê?", "en": "What can we claim in the report to the Ipê Kitchen?" },
+    "opcoes": [
+      { "texto": { "pt": "O painel agora está em conformidade com a WCAG 2.2 nível AA.", "en": "The dashboard now conforms to WCAG 2.2 level AA." }, "ok": false,
+        "fb": { "pt": "Verificamos três critérios num painel. Conformidade exige todos os critérios aplicáveis, em todas as telas do escopo.", "en": "We checked three criteria on one dashboard. Conformance requires every applicable criterion, on every screen in scope." } },
+      { "texto": { "pt": "Os critérios que verificamos (contraste do texto, informação além da cor, ordem e visibilidade do foco) passam neste painel. É uma checagem parcial, não uma declaração de conformidade, e ainda falta testar com pessoas que usam tecnologias assistivas.", "en": "The criteria we checked (text contrast, information beyond colour, focus order and visibility) pass on this dashboard. This is a partial check, not a conformance claim, and testing with assistive technology users is still needed." }, "ok": true,
+        "fb": { "pt": "Isso. Você afirmou o que verificou, deixou claro o que não foi verificado e apontou o próximo passo.", "en": "Yes. You claimed what you checked, made clear what wasn't checked and pointed to the next step." } },
+      { "texto": { "pt": "O painel ficou acessível para pessoas com deficiência visual, porque simulamos tons de cinza.", "en": "The dashboard is now accessible to people with visual impairments, because we simulated greyscale." }, "ok": false, "parcial": true,
+        "fb": { "pt": "Simular tons de cinza ajuda a encontrar problemas, mas não representa a vivência real de quem tem deficiência visual. Isso só se confirma testando com essas pessoas.", "en": "Simulating greyscale helps find problems, but it doesn't represent the lived experience of people with visual impairments. That can only be confirmed by testing with them." } }
+    ],
+    "limites": { "pt": "O painel, os voluntários e os casos são fictícios. Checamos três critérios da WCAG 2.2 em uma tela; isso não é conformidade integral. Simulações de deficiência não substituem testes com pessoas reais, com consentimento e, quando apropriado, remuneração.", "en": "The dashboard, volunteers and cases are fictional. We checked three WCAG 2.2 criteria on one screen; that is not full conformance. Disability simulations don't replace testing with real people, with consent and, where appropriate, payment." }
+  },
+  "fecho": { "quem": "vera", "texto": { "pt": "Acessibilidade não é um selo que se cola no fim. É um jeito de olhar que entra em cada decisão, e que se confirma com as pessoas.", "en": "Accessibility isn't a seal you stick on at the end. It's a way of looking that goes into every decision, and gets confirmed with people." } }
+}

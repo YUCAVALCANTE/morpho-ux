@@ -1,0 +1,10 @@
+{
+  "morpho": { "nome": "Morpho", "papel": { "pt": "Mentora do estúdio", "en": "Studio mentor" },
+    "descricao": { "pt": "Borboleta azul, mentora do Atelier Iris. Sua metamorfose simboliza a evolução de uma solução por iterações, não uma transformação automática. Ela pergunta antes de decidir.", "en": "A blue butterfly, mentor of Atelier Iris. Her metamorphosis stands for a solution evolving through iterations, not an automatic transformation. She asks before deciding." } },
+  "luma": { "nome": "Luma", "papel": { "pt": "Pesquisadora", "en": "Researcher" },
+    "descricao": { "pt": "Uma mariposa-lua. Traz relatos, hipóteses e dados de pesquisa, e sempre lembra de onde cada número veio.", "en": "A luna moth. Brings accounts, hypotheses and research data, and always remembers where each number came from." } },
+  "nilo": { "nome": "Nilo", "papel": { "pt": "Arquiteto de informação", "en": "Information architect" },
+    "descricao": { "pt": "Uma libélula. Organiza fluxos, rótulos e estruturas. Gosta de perguntar: onde a pessoa procuraria isso?", "en": "A dragonfly. Organises flows, labels and structures. Likes to ask: where would someone look for this?" } },
+  "vera": { "nome": "Vera", "papel": { "pt": "Especialista em acessibilidade", "en": "Accessibility specialist" },
+    "descricao": { "pt": "Um vaga-lume. Mostra barreiras e estratégias de inclusão, e separa o que dá para verificar do que precisa ser testado com pessoas.", "en": "A firefly. Points out barriers and inclusion strategies, and separates what can be checked from what must be tested with people." } }
+}

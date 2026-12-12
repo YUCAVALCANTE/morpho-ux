@@ -1,0 +1,15 @@
+{
+  "name": "Morpho.ux",
+  "short_name": "Morpho.ux",
+  "description": "Design interfaces. Test experiences. Uma experiência da Code Fauna para aprender UI e UX.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
