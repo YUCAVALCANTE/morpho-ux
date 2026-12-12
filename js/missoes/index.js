@@ -9,5 +9,6 @@ import * as foco from './foco.js';
 import * as arvore from './arvore.js';
 import * as estrutura from './estrutura.js';
 import * as wireframe from './wireframe.js';
+import * as conceitos from './conceitos.js';
 
-export const TIPOS = { classificar, telas, evidencia, contraste, sinais, foco, arvore, estrutura, wireframe };
+export const TIPOS = { classificar, telas, evidencia, contraste, sinais, foco, arvore, estrutura, wireframe, conceitos };

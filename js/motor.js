@@ -5,6 +5,7 @@ import { t, tx } from './i18n.js';
 import { h, ic, fala, retorno, escolha, anunciar, som, limpar } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
+import { reverTermos } from './missoes/conceitos.js';
 
 export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false }) {
     const passos = [];
@@ -193,6 +194,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     const palco = h('div', { class: 'palco' });
     bancada.append(palco, ctx.area);
     ctx.palco = palco;
+    if (passo.def.tipo !== 'conceitos') { const rever = reverTermos(ctx); if (rever) bancada.querySelector('.etapa-cab').append(rever); }
     montarPistas(passo.def.pistas);
     const tipo = TIPOS[passo.def.tipo || def.tipo];
     if (!tipo) throw new Error(`tipo de etapa desconhecido: ${passo.def.tipo}`);

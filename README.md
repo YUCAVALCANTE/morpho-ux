@@ -23,6 +23,7 @@ São 12 módulos planejados em quatro atos (Discover, Define, Develop, Deliver).
 
 ## Como se joga
 
+- **Começa do zero.** Toda missão abre com "Antes de começar": cada termo explicado em linguagem simples, com um exemplo do dia a dia, antes de qualquer exercício. Os termos ficam em "Rever os termos" durante a missão.
 - **Modos do GDD em cada etapa:** Learn, Studio, Critique, Lab e Portfolio.
 - **Primeiro olhar, depois evidência.** Você registra um palpite antes de ver os dados e compara depois.
 - **O feedback separa regras verificáveis** (contraste, rótulos, foco) **de julgamentos de contexto** (clareza, adequação de um fluxo).

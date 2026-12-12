@@ -157,3 +157,14 @@ test('os números do módulo 04 batem entre etapas', () => {
   const est = m.etapas.find(x => x.tipo === 'estrutura');
   for (const it of est.itens.filter(i => est.pistas[1].pt.includes(i.nome.pt))) assert.ok(est.pistas[1].pt.includes(`${it.votos} de 12`));
 });
+
+test('todo termo cobrado no "classificar" foi explicado antes, em "Antes de começar"', () => {
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  for (const m of missoes) {
+    assert.equal(m.etapas[0].tipo, 'conceitos', `${m.id}: começa sem explicar os termos`);
+    const termos = m.etapas[0].cartoes.map(c => norm(c.termo.pt)).join(' | ');
+    for (const e of m.etapas.filter(x => x.tipo === 'classificar')) {
+      for (const c of e.categorias) assert.ok(termos.includes(norm(c.id)), `${m.id}: "${c.nome.pt}" é cobrado sem ter sido explicado`);
+    }
+  }
+});

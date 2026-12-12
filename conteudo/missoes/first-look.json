@@ -33,15 +33,15 @@
     {
       "quem": "luma",
       "texto": {
-        "pt": "Chegou um brief da Casa do Cidadão, um serviço que emite documentos. Muita gente começa o agendamento online e não termina. Eles testaram duas telas com dez pessoas cada.",
-        "en": "A brief came in from the Citizen's House, a service that issues documents. Many people start booking online and never finish. They tested two screens with ten people each."
+        "pt": "Chegou um brief, que é como a gente chama o pedido de um cliente. É da Casa do Cidadão, um serviço que emite documentos. Muita gente começa o agendamento online e não termina. Eles testaram duas telas com dez pessoas cada.",
+        "en": "A brief came in, which is what we call a client's request. It's from the Citizen's House, a service that issues documents. Many people start booking online and never finish. They tested two screens with ten people each."
       }
     },
     {
       "quem": "morpho",
       "texto": {
-        "pt": "Antes de olhar os números, vamos combinar o vocabulário. Depois você dá seu primeiro palpite e procura os problemas com os próprios olhos.",
-        "en": "Before looking at the numbers, let's agree on vocabulary. Then you'll make your first guess and look for problems with your own eyes."
+        "pt": "Antes de olhar os números, vou te apresentar as palavras que a gente usa aqui. Depois você dá seu primeiro palpite e procura os problemas com os próprios olhos.",
+        "en": "Before looking at the numbers, I'll introduce the words we use here. Then you'll make your first guess and look for problems with your own eyes."
       }
     }
   ],
@@ -51,6 +51,159 @@
   },
   "etapas": [
     {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Não tem resposta certa nem errada aqui; você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. There are no right or wrong answers here; you can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Você não precisa saber nada de design para começar. Vou te apresentar as palavras que a gente usa aqui, uma de cada vez, sempre com um exemplo.",
+          "en": "You don't need to know anything about design to start. I'll introduce the words we use here, one at a time, always with an example."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "UX: experiência do usuário",
+            "en": "UX: user experience"
+          },
+          "simples": {
+            "pt": "UX é como foi, para uma pessoa, tentar fazer alguma coisa com um produto ou serviço: se ela conseguiu, quanto esforço fez e como se sentiu, do começo ao fim.",
+            "en": "UX is what it was like, for a person, to try to do something with a product or service: whether they managed, how much effort it took and how they felt, from start to finish."
+          },
+          "diaADia": {
+            "pt": "Pedir comida por um app: achar o restaurante, pagar, acompanhar a entrega e receber o pedido certo. Tudo isso é a experiência.",
+            "en": "Ordering food through an app: finding the restaurant, paying, tracking the delivery and getting the right order. All of that is the experience."
+          },
+          "naMissao": {
+            "pt": "A Casa do Cidadão quer saber por que tanta gente começa a agendar online e desiste no meio.",
+            "en": "The Citizen's House wants to know why so many people start booking online and give up halfway."
+          }
+        },
+        {
+          "termo": {
+            "pt": "UI: interface do usuário",
+            "en": "UI: user interface"
+          },
+          "simples": {
+            "pt": "UI é a parte que a pessoa vê e toca: botões, cores, textos, ícones, campos. É uma peça importante da experiência, mas não é a experiência inteira.",
+            "en": "UI is the part people see and touch: buttons, colours, text, icons, fields. It's an important piece of the experience, but not the whole experience."
+          },
+          "diaADia": {
+            "pt": "No caixa eletrônico, a tela, as teclas e as mensagens são a interface.",
+            "en": "At a cash machine, the screen, the keys and the messages are the interface."
+          },
+          "naMissao": {
+            "pt": "Você vai comparar duas telas de agendamento: uma bem colorida e outra mais simples.",
+            "en": "You'll compare two booking screens: a colourful one and a plainer one."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Usabilidade",
+            "en": "Usability"
+          },
+          "simples": {
+            "pt": "Usabilidade é o quanto é fácil conseguir fazer a tarefa: sem errar, sem demorar e sem precisar pedir ajuda.",
+            "en": "Usability is how easy it is to get the task done: without mistakes, without taking ages and without needing help."
+          },
+          "diaADia": {
+            "pt": "Um controle remoto com 50 botões pode ser bonito, mas se você não acha o botão de volume, a usabilidade é ruim.",
+            "en": "A remote with 50 buttons may look nice, but if you can't find the volume button, its usability is poor."
+          },
+          "naMissao": {
+            "pt": "Medimos quantas das 10 pessoas conseguiram agendar sozinhas, e em quanto tempo.",
+            "en": "We measure how many of the 10 people managed to book on their own, and how long it took."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Utilidade",
+            "en": "Usefulness"
+          },
+          "simples": {
+            "pt": "Utilidade é se o produto oferece o que a pessoa realmente precisa. Uma tela pode ser fácil de usar e ainda assim não resolver o problema dela.",
+            "en": "Usefulness is whether the product offers what the person actually needs. A screen can be easy to use and still not solve their problem."
+          },
+          "diaADia": {
+            "pt": "Um app de ônibus lindo e fácil, mas que não mostra o horário do próximo ônibus, não é útil.",
+            "en": "A beautiful, easy bus app that doesn't show when the next bus comes isn't useful."
+          },
+          "naMissao": {
+            "pt": "Mostrar o horário de sábado é útil para quem só consegue ir no fim de semana.",
+            "en": "Showing Saturday slots is useful for people who can only go at the weekend."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Acessibilidade",
+            "en": "Accessibility"
+          },
+          "simples": {
+            "pt": "Acessibilidade é garantir que pessoas com deficiência, ou numa situação difícil, também consigam usar: quem não enxerga bem, quem não usa mouse, quem usa leitor de tela.",
+            "en": "Accessibility means making sure people with disabilities, or in a tough situation, can also use it: people who don't see well, who don't use a mouse, who use a screen reader."
+          },
+          "diaADia": {
+            "pt": "Uma rampa ao lado da escada ajuda quem usa cadeira de rodas, quem empurra carrinho de bebê e quem carrega mala.",
+            "en": "A ramp next to the stairs helps wheelchair users, people pushing prams and people carrying suitcases."
+          },
+          "naMissao": {
+            "pt": "Um horário que só muda de cor para dizer \"esgotado\" não funciona para quem não distingue bem as cores.",
+            "en": "A time slot that only changes colour to say \"sold out\" doesn't work for people who can't tell colours apart well."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Contexto de uso",
+            "en": "Context of use"
+          },
+          "simples": {
+            "pt": "Contexto é a situação real em que a pessoa usa o produto: onde ela está, com qual aparelho, com quanta pressa, em que condições.",
+            "en": "Context is the real situation in which someone uses the product: where they are, on which device, in how much of a hurry, under what conditions."
+          },
+          "diaADia": {
+            "pt": "Ler o celular dentro de casa é uma coisa; ler no sol, no ponto de ônibus, segurando uma sacola, é outra.",
+            "en": "Reading your phone at home is one thing; reading it in the sun, at a bus stop, holding a bag, is another."
+          },
+          "naMissao": {
+            "pt": "Muita gente agenda pelo celular, no ônibus, com uma mão só.",
+            "en": "Many people book on their phone, on the bus, one-handed."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Teste de usabilidade",
+            "en": "Usability test"
+          },
+          "simples": {
+            "pt": "É observar pessoas reais tentando fazer uma tarefa, sem ajudar, e anotar onde elas travam. O que as pessoas fazem vale mais do que a nossa opinião.",
+            "en": "It's watching real people try to do a task, without helping, and noting where they get stuck. What people do counts for more than our opinion."
+          },
+          "diaADia": {
+            "pt": "Entregar o controle remoto novo para seu avô e ver, calado, se ele consegue trocar de canal.",
+            "en": "Handing your grandfather the new remote and watching, quietly, whether he can change the channel."
+          },
+          "naMissao": {
+            "pt": "A Casa do Cidadão testou cada tela com 10 pessoas. Os dados são simulados, para treinar.",
+            "en": "The Citizen's House tested each screen with 10 people. The data is simulated, for practice."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Pronto: agora você tem o vocabulário básico. Na próxima etapa você vai usar essas palavras em frases de verdade.",
+        "en": "Done: you now have the basic vocabulary. In the next step you'll use these words in real sentences."
+      },
+      "pistas": []
+    },
+    {
       "id": "vocabulario",
       "tipo": "classificar",
       "modo": "learn",
@@ -59,8 +212,8 @@
         "en": "UI, UX and friends"
       },
       "instrucao": {
-        "pt": "Cada frase fala de um aspecto diferente da experiência. Escolha o aspecto de cada uma e verifique.",
-        "en": "Each sentence is about a different aspect of the experience. Pick the aspect for each one and check."
+        "pt": "Cada frase fala de um dos termos que você acabou de conhecer. Escolha o termo de cada uma e verifique. Se esquecer algum, abra \"Rever os termos\" logo acima.",
+        "en": "Each sentence is about one of the terms you just met. Pick the term for each one and check. If you forget one, open \"Review the terms\" just above."
       },
       "categorias": [
         {
