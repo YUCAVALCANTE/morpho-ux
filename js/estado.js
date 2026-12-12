@@ -125,3 +125,16 @@ export function nivel(id, def) {
   if (!m.transf || m.transf.demo || !m.portfolio || !m.portfolio.ok) return 2;
   return 3;
 }
+
+// Retomada: em que passo a pessoa parou dentro de uma missão, e o que as etapas guardaram
+// (memória da missão, como os wireframes montados). Assim quem sai no meio não recomeça do zero.
+export function salvarRetomada(id, passo, memoria) {
+  const m = missao(id);
+  try { m.retomada = { passo, memoria: JSON.parse(JSON.stringify(memoria || {})), em: Date.now() }; } catch { m.retomada = { passo, memoria: {}, em: Date.now() }; }
+  E.ultima = id;
+  salvar();
+}
+export function retomada(id) { return E.missoes[id]?.retomada || null; }
+export function limparRetomada(id) {
+  if (E.missoes[id]?.retomada) { delete E.missoes[id].retomada; salvar(); }
+}

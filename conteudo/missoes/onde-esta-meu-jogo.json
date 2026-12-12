@@ -3,7 +3,7 @@
   "modulo": 4,
   "titulo": { "pt": "Onde está o meu jogo?", "en": "Where is my game?" },
   "resumo": { "pt": "O app da Ludoteca Ipê empresta jogos de tabuleiro e oferece jogos educativos online. As pessoas até encontram jogos novos, mas quase ninguém consegue voltar ao que estava fazendo.", "en": "The Ipê Game Library app lends board games and offers educational games online. People manage to find new games, but almost nobody can get back to what they were doing." },
-  "duracao": 14,
+  "duracao": 16,
   "conceitos": ["arquitetura-informacao", "card-sorting", "teste-arvore", "rotulo-claro", "tarefa"],
   "simulado": true,
   "abertura": [
@@ -108,7 +108,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "teste-arvore",
+            "termo": {
             "pt": "Tarefa",
             "en": "Task"
           },
@@ -126,7 +127,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "teste-arvore",
+            "termo": {
             "pt": "Teste de árvore",
             "en": "Tree test"
           },
@@ -144,7 +146,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "nova-estrutura",
+            "termo": {
             "pt": "Card sorting",
             "en": "Card sorting"
           },
