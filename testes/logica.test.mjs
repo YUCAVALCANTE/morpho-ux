@@ -162,9 +162,23 @@ test('todo termo cobrado no "classificar" foi explicado antes, em "Antes de come
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   for (const m of missoes) {
     assert.equal(m.etapas[0].tipo, 'conceitos', `${m.id}: começa sem explicar os termos`);
-    const termos = m.etapas[0].cartoes.map(c => norm(c.termo.pt)).join(' | ');
+    const termos = m.etapas[0].cartoes.filter(c => !c.naEtapa).map(c => norm(c.termo.pt)).join(' | ');
     for (const e of m.etapas.filter(x => x.tipo === 'classificar')) {
       for (const c of e.categorias) assert.ok(termos.includes(norm(c.id)), `${m.id}: "${c.nome.pt}" é cobrado sem ter sido explicado`);
     }
   }
+});
+
+test('a duração anunciada cobre a leitura e as interações', () => {
+  const palavras = o => typeof o === 'string' ? 0 : Array.isArray(o) ? o.reduce((a, x) => a + palavras(x), 0)
+    : o && typeof o === 'object' ? (typeof o.pt === 'string' ? o.pt.split(/\s+/).length : Object.entries(o).filter(([k]) => k !== 'pistas').reduce((a, [, v]) => a + palavras(v), 0)) : 0;
+  for (const m of missoes) {
+    const leitura = palavras(m) / 200;                       // 200 palavras por minuto
+    const interacoes = (m.etapas.filter(e => e.tipo !== 'conceitos').length + 2) * 1.2; // + transferência e portfólio
+    assert.ok(m.duracao >= Math.round(leitura + interacoes), `${m.id}: anuncia ${m.duracao} min, mas leva uns ${Math.round(leitura + interacoes)}`);
+  }
+});
+
+test('contraste do "Termo novo" passa no AA', () => {
+  assert.ok(contraste('#0B6378', '#DDF1F6') >= 4.5);
 });

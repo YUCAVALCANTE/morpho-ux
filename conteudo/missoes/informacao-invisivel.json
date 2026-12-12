@@ -3,7 +3,7 @@
   "modulo": 9,
   "titulo": { "pt": "A informação invisível", "en": "The invisible information" },
   "resumo": { "pt": "O painel de pedidos da Cozinha Comunitária Ipê mostra entregas que deram certo e que falharam. Só que, para muita gente, essa diferença simplesmente não aparece.", "en": "The Ipê Community Kitchen order dashboard shows deliveries that succeeded and failed. But for many people, that difference simply doesn't show." },
-  "duracao": 12,
+  "duracao": 14,
   "conceitos": ["acessibilidade", "contraste", "so-cor", "foco", "rotulo", "conformidade"],
   "simulado": true,
   "abertura": [
@@ -28,8 +28,8 @@
       "fala": {
         "quem": "vera",
         "texto": {
-          "pt": "Eu sou a Vera e cuido de acessibilidade. Antes de mexer no painel, vou explicar as quatro ideias que a gente vai usar. Nenhuma precisa de conhecimento técnico.",
-          "en": "I'm Vera and I look after accessibility. Before we touch the dashboard, I'll explain the four ideas we'll use. None of them needs technical knowledge."
+          "pt": "Eu sou a Vera e cuido de acessibilidade. Antes de mexer no painel, vou explicar as ideias principais. As outras aparecem na hora em que a gente for usar. Nenhuma precisa de conhecimento técnico.",
+          "en": "I'm Vera and I look after accessibility. Before we touch the dashboard, I'll explain the main ideas. The others come up right when we need them. None of them needs technical knowledge."
         }
       },
       "cartoes": [
@@ -88,7 +88,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "alem-da-cor",
+            "termo": {
             "pt": "Informação além da cor",
             "en": "Information beyond colour"
           },
@@ -106,7 +107,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "foco",
+            "termo": {
             "pt": "Foco do teclado",
             "en": "Keyboard focus"
           },
@@ -125,8 +127,8 @@
         }
       ],
       "concluido": {
-        "pt": "Agora você conhece as quatro ideias. Vamos começar pelo que dá para medir: o contraste.",
-        "en": "Now you know the four ideas. Let's start with what we can measure: contrast."
+        "pt": "Agora você conhece as ideias principais. Vamos começar pelo que dá para medir: o contraste.",
+        "en": "Now you know the main ideas. Let's start with what we can measure: contrast."
       },
       "pistas": []
     },

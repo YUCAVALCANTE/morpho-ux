@@ -23,7 +23,8 @@ São 12 módulos planejados em quatro atos (Discover, Define, Develop, Deliver).
 
 ## Como se joga
 
-- **Começa do zero.** Toda missão abre com "Antes de começar": cada termo explicado em linguagem simples, com um exemplo do dia a dia, antes de qualquer exercício. Os termos ficam em "Rever os termos" durante a missão.
+- **Começa do zero.** Toda missão abre com "Antes de começar": os termos da primeira prática explicados em linguagem simples, com exemplo do dia a dia; os outros aparecem como "Termo novo" na hora em que são usados, e todos ficam em "Rever os termos".
+- **Pode parar quando quiser.** O progresso dentro da missão fica salvo a cada etapa e a Morpho oferece continuar de onde parou.
 - **Modos do GDD em cada etapa:** Learn, Studio, Critique, Lab e Portfolio.
 - **Primeiro olhar, depois evidência.** Você registra um palpite antes de ver os dados e compara depois.
 - **O feedback separa regras verificáveis** (contraste, rótulos, foco) **de julgamentos de contexto** (clareza, adequação de um fluxo).

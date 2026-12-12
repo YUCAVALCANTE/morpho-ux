@@ -90,8 +90,6 @@ def conferir_etapa(e, caminho):
     if tipo == "conceitos":
         if e.get("pistas"):
             erro(f"{caminho}: etapa de conceitos não tem pistas")
-        if len(e.get("cartoes", [])) < 3:
-            erro(f"{caminho}: apresente pelo menos 3 termos")
         for i, c in enumerate(e.get("cartoes", [])):
             for campo in ("termo", "simples", "diaADia"):
                 if campo not in c:
@@ -191,6 +189,14 @@ for mid, n in citadas.items():
     # Ninguém começa uma missão sem saber o que são os termos dela.
     if d["etapas"][0].get("tipo") != "conceitos":
         erro(f"{mid}: a primeira etapa deve ser \"Antes de começar\" (tipo conceitos)")
+    else:
+        ids_etapas = [e["id"] for e in d["etapas"][1:]]
+        iniciais = [c for c in d["etapas"][0].get("cartoes", []) if "naEtapa" not in c]
+        if len(iniciais) < 3:
+            erro(f"{mid}: \"Antes de começar\" precisa apresentar pelo menos 3 termos logo no início")
+        for c in d["etapas"][0].get("cartoes", []):
+            if "naEtapa" in c and c["naEtapa"] not in ids_etapas:
+                erro(f"{mid}: o termo {c['termo']['pt']} aponta para a etapa {c['naEtapa']}, que não existe")
     for i, e in enumerate(d["etapas"]):
         conferir_etapa(e, f"{mid}.etapas[{i}]")
     conferir_etapa(d["transferencia"], f"{mid}.transferencia")

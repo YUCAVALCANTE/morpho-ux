@@ -7,10 +7,11 @@ import { tx, L } from '../i18n.js';
 import { h, ic, som, limpar, anunciar } from '../ui.js';
 
 export function etapa(ctx, def) {
-  const cartoes = def.cartoes;
+  // Cartões com "naEtapa" não aparecem aqui: o motor os mostra na etapa em que o termo é usado.
+  const cartoes = def.cartoes.filter(c => !c.naEtapa);
   let i = 0;
   const vistos = new Set();
-  ctx.memoria.conceitos = cartoes;
+  ctx.memoria.conceitos = cartoes.slice();
 
   const palco = h('div', { class: 'conc-cartao', 'aria-live': 'polite' });
   const pontos = h('ol', { class: 'conc-pontos', 'aria-label': L('Termos', 'Terms') });
@@ -60,4 +61,19 @@ export function reverTermos(ctx) {
   return h('details', { class: 'conc-rever' },
     h('summary', {}, L('Rever os termos', 'Review the terms')),
     h('dl', {}, cartoes.map(c => [h('dt', {}, tx(c.termo)), h('dd', {}, tx(c.simples))])));
+}
+
+// "Termo novo": um termo apresentado na hora em que a etapa vai usá-lo (campo naEtapa do cartão).
+export function termosDaEtapa(ctx, missao, idEtapa) {
+  const primeira = missao.etapas?.[0];
+  if (primeira?.tipo !== 'conceitos') return null;
+  const novos = primeira.cartoes.filter(c => c.naEtapa === idEtapa);
+  if (!novos.length) return null;
+  ctx.memoria.conceitos = ctx.memoria.conceitos || primeira.cartoes.filter(c => !c.naEtapa);
+  for (const c of novos) if (!ctx.memoria.conceitos.includes(c) && !ctx.memoria.conceitos.some(x => tx(x.termo) === tx(c.termo))) ctx.memoria.conceitos.push(c);
+  return novos.map(c => h('aside', { class: 'termo-novo', 'aria-label': L('Termo novo', 'New term') },
+    h('p', { class: 'kicker' }, L('Termo novo', 'New term')),
+    h('h3', {}, tx(c.termo)),
+    h('p', {}, tx(c.simples)),
+    h('p', { class: 'small termo-novo-ex' }, h('span', {}, L('No dia a dia: ', 'In everyday life: ')), tx(c.diaADia))));
 }

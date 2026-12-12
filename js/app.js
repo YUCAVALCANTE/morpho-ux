@@ -133,9 +133,11 @@ function cartaoModulo(w, st) {
 function telaModulo(n) {
   const w = C.modulos.find(x => String(x.n) === String(n));
   if (!w) return navegar('estudio');
+  const jogavel = w.missoes.map(id => C.missoes[id]).find(Boolean);
+  if (jogavel) { location.replace(`#/missao/${jogavel.id}`); return; } // módulo jogável: a ficha "em construção" não se aplica
   const ato = C.atos.find(a => a.id === w.ato);
   pagina('estudio', h('article', { class: 'largura estreita ficha-modulo' },
-    h('a', { href: '#/estudio', class: 'link' }, ic('voltar'), t('voltarEstudio')),
+    h('a', { href: '#/estudio', class: 'btn fantasma mini' }, ic('voltar'), t('voltarEstudio')),
     h('p', { class: 'kicker' }, `${tx(ato.nome)} · ${t('modulo')} ${dois(w.n)}`),
     h('h1', { tabindex: '-1', lang: 'en' }, w.nome),
     h('p', { class: 'status-planejado' }, t('planejado')),
