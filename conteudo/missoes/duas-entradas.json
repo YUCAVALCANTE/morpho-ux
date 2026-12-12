@@ -1,0 +1,825 @@
+{
+  "id": "duas-entradas",
+  "modulo": 5,
+  "titulo": {
+    "pt": "Duas portas de entrada",
+    "en": "Two front doors"
+  },
+  "resumo": {
+    "pt": "A tela inicial da Ludoteca Ipê tenta servir todo mundo ao mesmo tempo e acaba não servindo ninguém. Quem volta para continuar um jogo e quem chega pela primeira vez precisam de coisas diferentes.",
+    "en": "The Ipê Game Library home screen tries to serve everyone at once and ends up serving no one. People coming back to continue a game and people arriving for the first time need different things."
+  },
+  "duracao": 15,
+  "conceitos": [
+    "wireframe",
+    "hierarquia-visual",
+    "gestalt",
+    "baixa-fidelidade",
+    "objetivo-usuario"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "A estrutura da Ludoteca ficou boa. Agora vem a tela inicial, e aqui mora uma armadilha: querer pôr tudo em destaque.",
+        "en": "The Game Library's structure is in good shape. Now comes the home screen, and there's a trap here: wanting to highlight everything."
+      }
+    },
+    {
+      "quem": "nilo",
+      "texto": {
+        "pt": "A home atual abre com uma faixa enorme de boas-vindas e os destaques da semana. \"Continuar jogando\" e \"Meus empréstimos\", as tarefas mais comuns, ficaram lá embaixo, pequenininhos.",
+        "en": "The current home opens with a huge welcome banner and this week's picks. \"Keep playing\" and \"My loans\", the most common tasks, ended up way down, tiny."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Você vai desenhar em baixa fidelidade: só caixas cinzentas, sem cor nem imagem. Assim a conversa fica na estrutura e na prioridade, não no gosto.",
+        "en": "You'll sketch in low fidelity: grey boxes only, no colour or images. That keeps the conversation on structure and priority, not on taste."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Como desenhar uma tela inicial que sirva a objetivos diferentes, e como comparar alternativas sem cair no \"qual é mais bonita\"?",
+    "en": "How do you sketch a home screen that serves different goals, and how do you compare alternatives without falling into \"which one is prettier\"?"
+  },
+  "etapas": [
+    {
+      "id": "principios",
+      "tipo": "classificar",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Como o olho lê uma tela",
+        "en": "How the eye reads a screen"
+      },
+      "instrucao": {
+        "pt": "Cada frase descreve um princípio de composição. Escolha qual.",
+        "en": "Each sentence describes a composition principle. Pick which one."
+      },
+      "categorias": [
+        {
+          "id": "proximidade",
+          "nome": {
+            "pt": "Proximidade",
+            "en": "Proximity"
+          }
+        },
+        {
+          "id": "semelhanca",
+          "nome": {
+            "pt": "Semelhança",
+            "en": "Similarity"
+          }
+        },
+        {
+          "id": "hierarquia",
+          "nome": {
+            "pt": "Hierarquia",
+            "en": "Hierarchy"
+          }
+        },
+        {
+          "id": "alinhamento",
+          "nome": {
+            "pt": "Alinhamento",
+            "en": "Alignment"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "O título \"Meus empréstimos\" fica colado à lista de empréstimos e afastado do bloco seguinte.",
+            "en": "The \"My loans\" heading sits right next to the loan list and away from the next block."
+          },
+          "certo": "proximidade",
+          "fb": {
+            "pt": "O que está perto parece pertencer junto. O espaço em branco separa grupos sem precisar de linhas.",
+            "en": "What's close together seems to belong together. White space separates groups without needing lines."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Todos os botões de ação têm a mesma forma, então dá para reconhecê-los de relance.",
+            "en": "All action buttons share the same shape, so you can recognise them at a glance."
+          },
+          "certo": "semelhanca",
+          "fb": {
+            "pt": "Elementos parecidos são lidos como da mesma família. Por isso consistência ajuda a aprender a tela.",
+            "en": "Similar elements are read as one family. That's why consistency helps people learn a screen."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O bloco mais importante para a tarefa é o maior e aparece primeiro.",
+            "en": "The block that matters most for the task is the largest and comes first."
+          },
+          "certo": "hierarquia",
+          "fb": {
+            "pt": "Tamanho e posição dizem o que é mais importante. Se tudo é grande, nada se destaca.",
+            "en": "Size and position say what matters most. If everything is big, nothing stands out."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Os títulos e os cartões começam todos na mesma margem esquerda.",
+            "en": "Headings and cards all start on the same left margin."
+          },
+          "certo": "alinhamento",
+          "fb": {
+            "pt": "Uma margem comum cria uma linha invisível que guia a leitura e deixa a tela calma.",
+            "en": "A shared margin creates an invisible line that guides reading and keeps the screen calm."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Proximidade agrupa, semelhança cria famílias, hierarquia diz o que vem primeiro e alinhamento guia o olho. Você vai usar os quatro agora.",
+        "en": "Proximity groups, similarity makes families, hierarchy says what comes first and alignment guides the eye. You'll use all four now."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte: a frase fala de distância, de aparência parecida, de importância ou de uma margem comum?",
+          "en": "Ask: is the sentence about distance, similar appearance, importance or a shared margin?"
+        },
+        {
+          "pt": "Exemplo: \"o maior e aparece primeiro\" fala de importância. Isso é hierarquia.",
+          "en": "Example: \"the largest and comes first\" is about importance. That's hierarchy."
+        },
+        {
+          "pt": "Título colado à lista: proximidade. Botões com a mesma forma: semelhança. Maior e primeiro: hierarquia. Mesma margem: alinhamento.",
+          "en": "Heading next to the list: proximity. Same-shape buttons: similarity. Largest and first: hierarchy. Same margin: alignment."
+        }
+      ]
+    },
+    {
+      "id": "wire-bento",
+      "tipo": "wireframe",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Porta 1: quem volta",
+        "en": "Door 1: coming back"
+      },
+      "instrucao": {
+        "pt": "Esta é a home atual. Ajuste os blocos para o Seu Bento: tire o que atrapalha, suba o que ele veio fazer e use o tamanho para dizer o que importa mais. Só um bloco pode ser grande.",
+        "en": "This is the current home. Adjust the blocks for Mr Bento: remove what gets in the way, move up what he came to do and use size to say what matters most. Only one block can be large."
+      },
+      "fala": {
+        "quem": "nilo",
+        "texto": {
+          "pt": "O Seu Bento joga com os netos toda tarde e sempre tem um jogo de tabuleiro emprestado. Ele abre o app para continuar de onde parou ou ver quando devolver.",
+          "en": "Mr Bento plays with his grandchildren every afternoon and always has a board game on loan. He opens the app to pick up where he left off or check when to return a game."
+        }
+      },
+      "persona": {
+        "nome": {
+          "pt": "Seu Bento",
+          "en": "Mr Bento"
+        },
+        "objetivo": {
+          "pt": "Volta todo dia. Quer continuar o jogo que pausou ontem e saber quando devolver o tabuleiro emprestado.",
+          "en": "Comes back every day. Wants to continue the game he paused yesterday and know when to return the borrowed board game."
+        }
+      },
+      "guardarComo": "wf-bento",
+      "blocos": [
+        {
+          "id": "busca",
+          "nome": {
+            "pt": "Busca",
+            "en": "Search"
+          }
+        },
+        {
+          "id": "continuar",
+          "nome": {
+            "pt": "Continuar jogando",
+            "en": "Keep playing"
+          }
+        },
+        {
+          "id": "emprestimos",
+          "nome": {
+            "pt": "Meus empréstimos",
+            "en": "My loans"
+          }
+        },
+        {
+          "id": "destaques",
+          "nome": {
+            "pt": "Destaques da semana",
+            "en": "This week's picks"
+          }
+        },
+        {
+          "id": "categorias",
+          "nome": {
+            "pt": "Categorias",
+            "en": "Categories"
+          }
+        },
+        {
+          "id": "oficinas",
+          "nome": {
+            "pt": "Próximas oficinas",
+            "en": "Upcoming workshops"
+          }
+        },
+        {
+          "id": "boasvindas",
+          "nome": {
+            "pt": "Boas-vindas",
+            "en": "Welcome"
+          }
+        },
+        {
+          "id": "ajuda",
+          "nome": {
+            "pt": "Ajuda",
+            "en": "Help"
+          }
+        }
+      ],
+      "inicial": [
+        {
+          "id": "boasvindas",
+          "tamanho": "grande"
+        },
+        {
+          "id": "destaques",
+          "tamanho": "grande"
+        },
+        {
+          "id": "oficinas",
+          "tamanho": "medio"
+        },
+        {
+          "id": "categorias",
+          "tamanho": "medio"
+        },
+        {
+          "id": "busca",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "continuar",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "emprestimos",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "ajuda",
+          "tamanho": "pequeno"
+        }
+      ],
+      "regras": {
+        "visiveis": [
+          "continuar",
+          "emprestimos"
+        ],
+        "ocultos": [
+          "boasvindas"
+        ],
+        "noTopo": {
+          "ids": [
+            "continuar",
+            "emprestimos"
+          ],
+          "n": 3
+        },
+        "grande": [
+          "continuar"
+        ],
+        "maxGrandes": 1
+      },
+      "fbs": {
+        "visivel:continuar": {
+          "pt": "\"Continuar jogando\" é a tarefa principal do Seu Bento e precisa estar na tela.",
+          "en": "\"Keep playing\" is Mr Bento's main task and must be on the screen."
+        },
+        "visivel:emprestimos": {
+          "pt": "Ele também precisa ver os empréstimos: põe \"Meus empréstimos\" de volta na tela.",
+          "en": "He also needs to see his loans: put \"My loans\" back on the screen."
+        },
+        "oculto:boasvindas": {
+          "pt": "A faixa de boas-vindas não ajuda quem volta todo dia: ela empurra as tarefas para baixo.",
+          "en": "The welcome banner doesn't help someone who comes back every day: it pushes the tasks down."
+        },
+        "topo:continuar": {
+          "pt": "\"Continuar jogando\" deve estar entre os três primeiros blocos.",
+          "en": "\"Keep playing\" should be among the first three blocks."
+        },
+        "topo:emprestimos": {
+          "pt": "\"Meus empréstimos\" deve estar entre os três primeiros blocos.",
+          "en": "\"My loans\" should be among the first three blocks."
+        },
+        "grande:continuar": {
+          "pt": "O bloco mais importante para ele, \"Continuar jogando\", deve ser o grande.",
+          "en": "The most important block for him, \"Keep playing\", should be the large one."
+        },
+        "maxGrandes": {
+          "pt": "Há mais de um bloco grande. Quando tudo é grande, nada se destaca: deixe só um.",
+          "en": "There's more than one large block. When everything is big, nothing stands out: keep just one."
+        }
+      },
+      "solucao": [
+        {
+          "id": "continuar",
+          "tamanho": "grande"
+        },
+        {
+          "id": "emprestimos",
+          "tamanho": "medio"
+        },
+        {
+          "id": "busca",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "destaques",
+          "tamanho": "medio"
+        },
+        {
+          "id": "categorias",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "oficinas",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "ajuda",
+          "tamanho": "pequeno"
+        }
+      ],
+      "concluido": {
+        "pt": "Agora a tela diz, de cima para baixo, o que o Seu Bento veio fazer. O resto continua lá, só que mais abaixo e menor.",
+        "en": "Now the screen says, top to bottom, what Mr Bento came to do. Everything else is still there, just lower and smaller."
+      },
+      "pistas": [
+        {
+          "pt": "O que o Seu Bento abre o app para fazer? Esses blocos estão no topo e com tamanho de destaque?",
+          "en": "What does Mr Bento open the app to do? Are those blocks at the top and highlighted by size?"
+        },
+        {
+          "pt": "Exemplo parcial: tire a faixa de Boas-vindas e diminua os Destaques da semana para médio.",
+          "en": "Partial example: remove the Welcome banner and shrink This week's picks to medium."
+        },
+        {
+          "pt": "Continuar jogando grande no topo, Meus empréstimos médio logo abaixo, depois Busca, Destaques e o resto pequenos; sem Boas-vindas.",
+          "en": "Keep playing large at the top, My loans medium just below, then Search, picks and the rest small; no Welcome."
+        }
+      ]
+    },
+    {
+      "id": "wire-caio",
+      "tipo": "wireframe",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Porta 2: quem chega",
+        "en": "Door 2: arriving"
+      },
+      "instrucao": {
+        "pt": "Mesma home atual, outra pessoa. Ajuste os blocos para o Caio, que nunca usou o app. Só um bloco pode ser grande.",
+        "en": "Same current home, a different person. Adjust the blocks for Caio, who has never used the app. Only one block can be large."
+      },
+      "fala": {
+        "quem": "nilo",
+        "texto": {
+          "pt": "O Caio tem 15 anos e baixou o app hoje porque a escola recomendou. Ele ainda não tem empréstimo nem jogo pausado.",
+          "en": "Caio is 15 and installed the app today because his school recommended it. He has no loans and no paused games yet."
+        }
+      },
+      "persona": {
+        "nome": {
+          "pt": "Caio",
+          "en": "Caio"
+        },
+        "objetivo": {
+          "pt": "Primeira visita. Quer descobrir que tipo de jogo existe e achar algo para jogar com os amigos.",
+          "en": "First visit. Wants to discover what kinds of games exist and find something to play with friends."
+        }
+      },
+      "guardarComo": "wf-caio",
+      "blocos": [
+        {
+          "id": "busca",
+          "nome": {
+            "pt": "Busca",
+            "en": "Search"
+          }
+        },
+        {
+          "id": "continuar",
+          "nome": {
+            "pt": "Continuar jogando",
+            "en": "Keep playing"
+          }
+        },
+        {
+          "id": "emprestimos",
+          "nome": {
+            "pt": "Meus empréstimos",
+            "en": "My loans"
+          }
+        },
+        {
+          "id": "destaques",
+          "nome": {
+            "pt": "Destaques da semana",
+            "en": "This week's picks"
+          }
+        },
+        {
+          "id": "categorias",
+          "nome": {
+            "pt": "Categorias",
+            "en": "Categories"
+          }
+        },
+        {
+          "id": "oficinas",
+          "nome": {
+            "pt": "Próximas oficinas",
+            "en": "Upcoming workshops"
+          }
+        },
+        {
+          "id": "boasvindas",
+          "nome": {
+            "pt": "Boas-vindas",
+            "en": "Welcome"
+          }
+        },
+        {
+          "id": "ajuda",
+          "nome": {
+            "pt": "Ajuda",
+            "en": "Help"
+          }
+        }
+      ],
+      "inicial": [
+        {
+          "id": "boasvindas",
+          "tamanho": "grande"
+        },
+        {
+          "id": "destaques",
+          "tamanho": "grande"
+        },
+        {
+          "id": "oficinas",
+          "tamanho": "medio"
+        },
+        {
+          "id": "categorias",
+          "tamanho": "medio"
+        },
+        {
+          "id": "busca",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "continuar",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "emprestimos",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "ajuda",
+          "tamanho": "pequeno"
+        }
+      ],
+      "regras": {
+        "visiveis": [
+          "busca",
+          "categorias"
+        ],
+        "ocultos": [
+          "continuar",
+          "emprestimos"
+        ],
+        "noTopo": {
+          "ids": [
+            "busca",
+            "categorias"
+          ],
+          "n": 3
+        },
+        "maxGrandes": 1
+      },
+      "fbs": {
+        "visivel:busca": {
+          "pt": "Quem chega pela primeira vez muitas vezes já sabe o que procura: a Busca precisa estar na tela.",
+          "en": "First-time visitors often already know what they want: Search must be on the screen."
+        },
+        "visivel:categorias": {
+          "pt": "As Categorias mostram ao Caio que tipos de jogo existem. Põe esse bloco de volta.",
+          "en": "Categories show Caio what kinds of games exist. Put that block back."
+        },
+        "oculto:continuar": {
+          "pt": "O Caio não tem jogo pausado: um bloco \"Continuar jogando\" vazio só ocupa espaço.",
+          "en": "Caio has no paused game: an empty \"Keep playing\" block just takes up space."
+        },
+        "oculto:emprestimos": {
+          "pt": "Ele ainda não tem empréstimos: \"Meus empréstimos\" vazio é ruído nesta tela.",
+          "en": "He has no loans yet: an empty \"My loans\" is noise on this screen."
+        },
+        "topo:busca": {
+          "pt": "A Busca deve estar entre os três primeiros blocos.",
+          "en": "Search should be among the first three blocks."
+        },
+        "topo:categorias": {
+          "pt": "As Categorias devem estar entre os três primeiros blocos.",
+          "en": "Categories should be among the first three blocks."
+        },
+        "maxGrandes": {
+          "pt": "Há mais de um bloco grande. Escolha o que mais ajuda o Caio a descobrir e deixe só esse grande.",
+          "en": "There's more than one large block. Choose the one that best helps Caio discover and keep only that one large."
+        }
+      },
+      "solucao": [
+        {
+          "id": "busca",
+          "tamanho": "medio"
+        },
+        {
+          "id": "categorias",
+          "tamanho": "grande"
+        },
+        {
+          "id": "destaques",
+          "tamanho": "medio"
+        },
+        {
+          "id": "boasvindas",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "oficinas",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "ajuda",
+          "tamanho": "pequeno"
+        }
+      ],
+      "concluido": {
+        "pt": "Para o Caio, a tela abre caminhos: buscar, explorar categorias e ver os destaques. Repare que nada do que era do Seu Bento faz sentido aqui.",
+        "en": "For Caio, the screen opens paths: search, explore categories and see the picks. Notice that nothing from Mr Bento's version makes sense here."
+      },
+      "pistas": [
+        {
+          "pt": "O que o Caio já tem no app? E o que ele precisa para descobrir jogos?",
+          "en": "What does Caio already have in the app? And what does he need to discover games?"
+        },
+        {
+          "pt": "Exemplo parcial: tire Continuar jogando e Meus empréstimos, que estariam vazios para ele.",
+          "en": "Partial example: remove Keep playing and My loans, which would be empty for him."
+        },
+        {
+          "pt": "Busca média no topo, Categorias grande logo abaixo, depois Destaques médio, e Boas-vindas, Oficinas e Ajuda pequenos.",
+          "en": "Search medium at the top, Categories large just below, then picks medium, and Welcome, Workshops and Help small."
+        }
+      ]
+    },
+    {
+      "id": "comparar",
+      "tipo": "evidencia",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Qual porta é a certa?",
+        "en": "Which door is right?"
+      },
+      "instrucao": {
+        "pt": "Aqui estão os dois wireframes que você montou, lado a lado. A Ludoteca pergunta qual deve virar a home. Escolha a resposta mais bem fundamentada.",
+        "en": "Here are the two wireframes you built, side by side. The Game Library asks which one should become the home. Pick the best-grounded answer."
+      },
+      "wireframes": [
+        {
+          "memoria": "wf-bento"
+        },
+        {
+          "memoria": "wf-caio"
+        }
+      ],
+      "pergunta": {
+        "pt": "O que você responde à Ludoteca?",
+        "en": "What do you tell the Game Library?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "A do Seu Bento, porque a maioria das pessoas que abre o app está voltando.",
+            "en": "Mr Bento's, because most people who open the app are coming back."
+          },
+          "ok": false,
+          "parcial": true,
+          "fb": {
+            "pt": "Quem volta é a maioria, mas quem chega pela primeira vez veria dois blocos vazios no topo. A pergunta não precisa ter um único vencedor.",
+            "en": "Returning people are the majority, but first-timers would see two empty blocks at the top. The question doesn't need a single winner."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A do Caio, porque é mais limpa e convidativa.",
+            "en": "Caio's, because it's cleaner and more inviting."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "\"Mais limpa\" é estética isolada. Para o Seu Bento, essa tela esconde exatamente o que ele veio fazer.",
+            "en": "\"Cleaner\" is aesthetics alone. For Mr Bento, this screen hides exactly what he came to do."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Cada uma serve um objetivo: mostrar Continuar jogando e Meus empréstimos no topo quando a pessoa tem algo em andamento, e Busca e Categorias quando não tem. Antes de desenhar a interface final, testar os dois wireframes com pessoas dos dois perfis.",
+            "en": "Each serves a goal: show Keep playing and My loans at the top when the person has something in progress, and Search and Categories when they don't. Before designing the final interface, test both wireframes with people from both profiles."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Você comparou pelo objetivo de cada pessoa, não pela aparência, e tratou os wireframes como hipóteses a testar.",
+            "en": "Yes. You compared by each person's goal, not by looks, and treated the wireframes as hypotheses to test."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Juntar os dois: todos os blocos na tela, cada um grande, para ninguém ficar sem nada.",
+            "en": "Merge both: every block on screen, each one large, so nobody misses out."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Foi assim que a home atual ficou confusa. Se tudo é grande, nada se destaca, e as tarefas de todo mundo ficam mais difíceis.",
+            "en": "That's how the current home got confusing. If everything is big, nothing stands out, and everyone's tasks get harder."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Duas alternativas não servem para escolher a mais bonita: servem para entender que objetivos a tela precisa atender.",
+        "en": "Two alternatives aren't for picking the prettiest: they help you understand which goals the screen must serve."
+      },
+      "pistas": [
+        {
+          "pt": "Pense em cada pessoa abrindo a tela da outra. O que daria errado?",
+          "en": "Picture each person opening the other's screen. What would go wrong?"
+        },
+        {
+          "pt": "Exemplo parcial: a escolha por estética (\"mais limpa\") não diz nada sobre a tarefa de ninguém.",
+          "en": "Partial example: choosing by aesthetics (\"cleaner\") says nothing about anyone's task."
+        },
+        {
+          "pt": "A resposta fundamentada é que cada versão serve um objetivo, mostrada conforme a pessoa tem algo em andamento ou não, e que os dois wireframes ainda precisam ser testados.",
+          "en": "The grounded answer is that each version serves a goal, shown depending on whether the person has something in progress, and that both wireframes still need testing."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o app do Posto Colmeia",
+      "en": "A new case: the Posto Colmeia app"
+    },
+    "fala": {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Lembra do Posto Colmeia? Agora eles querem um app. Algumas pessoas já têm consulta marcada; outras nunca agendaram nada. Como você começaria a tela inicial?",
+        "en": "Remember Posto Colmeia? Now they want an app. Some people already have an appointment; others have never booked anything. How would you start the home screen?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha o começo mais bem fundamentado.",
+      "en": "Pick the best-grounded starting point."
+    },
+    "pergunta": {
+      "pt": "Como você começaria a tela inicial do app?",
+      "en": "How would you start the app's home screen?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Uma grade com todos os serviços do posto, todos do mesmo tamanho, para ser justo com todos.",
+          "en": "A grid of every service, all the same size, to be fair to everyone."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Sem hierarquia, a pessoa precisa ler tudo para achar o que veio fazer. Igualdade visual não é o mesmo que ajudar.",
+          "en": "Without hierarchy, people must read everything to find what they came for. Visual equality isn't the same as helping."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Esboçar em baixa fidelidade duas versões: quem tem consulta marcada vê a próxima consulta no topo, com data, hora e como remarcar; quem não tem vê o agendamento em destaque. Depois testar com pessoas dos dois perfis.",
+          "en": "Sketch two low-fidelity versions: people with an appointment see the next one at the top, with date, time and how to reschedule; people without one see booking highlighted. Then test with people from both profiles."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Você partiu dos objetivos, usou a hierarquia para cada um e deixou o teste decidir.",
+          "en": "Yes. You started from goals, used hierarchy for each one and let testing decide."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Começar pela paleta de cores e pelos ícones da tela final, para o cliente aprovar logo.",
+          "en": "Start with the final screen's colours and icons, so the client approves quickly."
+        },
+        "ok": false,
+        "parcial": true,
+        "fb": {
+          "pt": "Visual importa, mas decidir cor antes de estrutura e prioridade leva a conversa para o gosto. O wireframe vem antes.",
+          "en": "Visuals matter, but choosing colour before structure and priority turns the conversation into taste. The wireframe comes first."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Pôr um carrossel de avisos grande no topo, igual para todo mundo.",
+          "en": "Put a large rotating notice banner at the top, the same for everyone."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "É o mesmo erro da faixa de boas-vindas: ocupa o lugar mais importante da tela com algo que não é a tarefa de ninguém.",
+          "en": "It's the same mistake as the welcome banner: it takes the screen's most important spot with something that isn't anyone's task."
+        }
+      }
+    ],
+    "concluido": {
+      "pt": "Você levou o raciocínio para um serviço de saúde: objetivos diferentes, hierarquia para cada um e teste antes da tela final.",
+      "en": "You took the reasoning to a health service: different goals, hierarchy for each and testing before the final screen."
+    },
+    "pistas": [
+      {
+        "pt": "Que dois tipos de pessoa abrem esse app? O que cada uma veio fazer?",
+        "en": "Which two kinds of people open this app? What did each come to do?"
+      },
+      {
+        "pt": "Exemplo parcial: escolher cores antes da estrutura pula a etapa do wireframe.",
+        "en": "Partial example: choosing colours before structure skips the wireframe step."
+      },
+      {
+        "pt": "O começo fundamentado é esboçar duas versões em baixa fidelidade, uma por objetivo, e testar com pessoas dos dois perfis.",
+        "en": "The grounded start is sketching two low-fidelity versions, one per goal, and testing with people from both profiles."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "Qual registro de decisão vai para o portfólio?",
+      "en": "Which decision record goes into the portfolio?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Home com duas versões por objetivo: quem tem algo em andamento vê Continuar jogando e Meus empréstimos no topo; quem chega pela primeira vez vê Busca e Categorias. São wireframes de baixa fidelidade, ou seja, hipóteses: o próximo passo é testá-los com pessoas dos dois perfis.",
+          "en": "Home with two versions by goal: people with something in progress see Keep playing and My loans at the top; first-time visitors see Search and Categories. These are low-fidelity wireframes, that is, hypotheses: the next step is testing them with people from both profiles."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Decisão, critério (o objetivo de cada pessoa), limite e próximo passo.",
+          "en": "Decision, criterion (each person's goal), limit and next step."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A versão do Seu Bento ficou melhor porque está mais limpa.",
+          "en": "Mr Bento's version is better because it's cleaner."
+        },
+        "ok": false,
+        "parcial": true,
+        "fb": {
+          "pt": "\"Mais limpa\" é estética isolada, e o registro esquece o Caio. O critério precisa ser o objetivo de quem usa.",
+          "en": "\"Cleaner\" is aesthetics alone, and the record forgets Caio. The criterion has to be the users' goal."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Os wireframes estão aprovados e podem ir direto para o desenvolvimento.",
+          "en": "The wireframes are approved and can go straight to development."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Nenhum wireframe foi testado ainda. Eles são hipóteses de estrutura e prioridade, não uma tela validada.",
+          "en": "No wireframe has been tested yet. They're hypotheses about structure and priority, not a validated screen."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "O Seu Bento, o Caio e os objetivos deles são simulados. Um wireframe mostra estrutura e prioridade, sem o visual final, e ainda não foi testado com pessoas.",
+      "en": "Mr Bento, Caio and their goals are simulated. A wireframe shows structure and priority, without the final visuals, and hasn't been tested with people yet."
+    }
+  },
+  "fecho": {
+    "quem": "morpho",
+    "texto": {
+      "pt": "Caixas cinzentas parecem pouco, mas foi nelas que você decidiu o que importa. A cor vem depois, para reforçar essa decisão.",
+      "en": "Grey boxes look like little, but that's where you decided what matters. Colour comes later, to reinforce that decision."
+    }
+  }
+}

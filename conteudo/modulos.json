@@ -22,11 +22,11 @@
       "competencia": { "pt": "Síntese, necessidades, personas baseadas em evidências, jornada e definição de problemas.", "en": "Synthesis, needs, evidence-based personas, journeys and problem definition." },
       "missao": { "pt": "Agrupar relatos em temas e mapear uma jornada de inscrição.", "en": "Group accounts into themes and map a sign-up journey." },
       "dominio": { "pt": "Formular um problema sem antecipar uma solução e apontar a origem de cada hipótese.", "en": "State a problem without jumping to a solution and point to where each hypothesis came from." } },
-    { "n": 4, "ato": "define", "nome": "Structure", "missoes": [],
+    { "n": 4, "ato": "define", "nome": "Structure", "missoes": ["onde-esta-meu-jogo"],
       "competencia": { "pt": "Arquitetura da informação, taxonomia, navegação, card sorting, fluxos e priorização.", "en": "Information architecture, taxonomy, navigation, card sorting, flows and prioritisation." },
       "missao": { "pt": "Reorganizar o catálogo de jogos para tarefas de descoberta e retomada.", "en": "Reorganise the game catalogue for discovery and resume tasks." },
       "dominio": { "pt": "Justificar categorias, caminhos alternativos e rótulos claros; testar a localização de conteúdo.", "en": "Justify categories, alternative paths and clear labels; test how content is found." } },
-    { "n": 5, "ato": "develop", "nome": "Sketch", "missoes": [],
+    { "n": 5, "ato": "develop", "nome": "Sketch", "missoes": ["duas-entradas"],
       "competencia": { "pt": "Wireframes, ideação, hierarquia, composição, Gestalt e design centrado em tarefas.", "en": "Wireframes, ideation, hierarchy, composition, Gestalt and task-centred design." },
       "missao": { "pt": "Criar duas alternativas para a tela inicial de um serviço com múltiplas necessidades.", "en": "Create two alternatives for the home screen of a service with multiple needs." },
       "dominio": { "pt": "Comparar as alternativas pelo objetivo do usuário, não pela estética isolada.", "en": "Compare the alternatives by the user's goal, not by aesthetics alone." } },
@@ -59,5 +59,5 @@
       "missao": { "pt": "Entregar uma experiência revisada com documentação de componentes, fluxo e critérios de aceitação.", "en": "Deliver a revised experience with component documentation, flow and acceptance criteria." },
       "dominio": { "pt": "Demonstrar ligação entre problema, evidência, decisão, protótipo e teste; declarar riscos e próximos passos.", "en": "Show the link between problem, evidence, decision, prototype and test; state risks and next steps." } }
   ],
-  "ordemSugerida": ["first-look", "informacao-invisivel"]
+  "ordemSugerida": ["first-look", "onde-esta-meu-jogo", "duas-entradas", "informacao-invisivel"]
 }

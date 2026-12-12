@@ -4,7 +4,7 @@ Meta do GDD: WCAG 2.2 AA, e "a interface do próprio jogo deve ser um exemplo de
 
 ## O que já está no protótipo
 
-- **Teclado em tudo, nada de arrastar.** Marcar partes de uma tela é um botão alternável por parte; reordenar o foco usa botões "mover para cima/baixo"; escolher cores é um grupo de rádio com setas.
+- **Teclado em tudo, nada de arrastar.** Marcar partes de uma tela é um botão alternável por parte; reordenar o foco e montar wireframes usa botões "mover para cima/baixo" e um grupo de rádio para o tamanho; o teste de árvore usa botões com `aria-expanded`; o card sorting usa um `select` nativo por cartão; escolher cores é um grupo de rádio com setas.
 - **Foco gerenciado.** Ao trocar de tela ou etapa, o foco vai para o título; ao concluir, para o botão de seguir; ao reordenar, permanece no item movido. Link "Pular para o conteúdo".
 - **Leitores de tela.** Região viva anuncia falas, feedback e mudanças (posição na ordem, razão de contraste). Botões usam `aria-pressed`, chaves usam `role="switch"`, a trilha de etapas usa `aria-current`.
 - **Toda maquete tem descrição em texto** ("Descrição em texto" abaixo de cada tela), para quem não enxerga a tela comparar as duas também. Na marcação, cada parte é um botão com nome.

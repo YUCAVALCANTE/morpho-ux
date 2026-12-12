@@ -35,6 +35,11 @@ Opções de escolha: `{ "texto": {}, "ok": true|false, "fb": {}, "parcial": true
 | `contraste` | escolher a cor do texto até a razão mínima (calculada de verdade) | `fundo`, `inicial`, `alvo`, `cores[{hex, nome}]` |
 | `sinais` | acrescentar informação além da cor, conferindo em tons de cinza | `opcoes[{id, nome}]`, `exige[]`, `proibe[]`, `fbs{semRotulo, soVibrante, piscar}` |
 | `foco` | reordenar a sequência de Tab e ligar o contorno de foco | `elementos[{id, nome}]`, `inicial[]`, `certa[]` |
+| `arvore` | teste de árvore: abrir as seções de um menu só com nomes e escolher onde a tarefa está; cada lugar visitado vira dado | `tarefa`, `alvo` (uma folha), `arvore[{id, nome, filhos}]`, `procuraram{id: n}`, `participantes`, `acharam` |
+| `estrutura` | pôr cada cartão numa seção usando o resultado de um card sorting, com prévia da navegação | `grupos[{id, nome}]`, `itens[{id, nome, aceitos[], votos, grupoVotado}]`, `fbItem` |
+| `wireframe` | montar uma tela em baixa fidelidade: blocos entram ou saem, sobem ou descem e têm tamanho P, M ou G | `persona{nome, objetivo}`, `blocos[{id, nome}]`, `inicial[]`, `solucao[]`, `regras{visiveis, ocultos, noTopo{ids, n}, grande, maxGrandes}`, `fbs{visivel:id, oculto:id, topo:id, grande:id, maxGrandes}`, `guardarComo` |
+
+Uma etapa `evidencia` pode ter `wireframes[{memoria}]` para mostrar, lado a lado, os wireframes que o jogador montou antes (guardados com `guardarComo`). Em `relatos`, o campo `tela` aceita texto simples ou `{pt, en}`.
 
 `natureza` de uma zona é `regra` (verificável, como contraste ou rótulo) ou `contexto` (julgamento que depende da situação). O feedback mostra essa etiqueta, como pede o GDD.
 
