@@ -1,6 +1,7 @@
 /* Páginas estáticas dos módulos (modulos/<endereco>/), geradas por ferramentas/gerar_seo.py.
    Usam as variáveis e os botões de estudio.css; aqui fica só o layout de leitura. */
 .pag-topo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 820px; margin: 0 auto; padding: 18px 20px; }
+.pag-topo .pag-marca { margin-right: auto; }
 .pag-marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--azul); text-decoration: none; }
 .pag { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 16px 20px 40px; }
 .pag-trilha { font-size: .9rem; color: var(--mute); margin-bottom: 1.4em; }

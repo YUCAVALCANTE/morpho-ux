@@ -262,6 +262,7 @@ def pagina(modulo, missao, pag, todos):
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="pag-topo">
+<a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span aria-hidden="true"> Code Fauna</span></a>
 <a class="pag-marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"> Morpho.ux</a>
 <a class="btn mini alt" href="{jogar}">Jogar este módulo</a>
 </header>
