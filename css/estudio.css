@@ -554,3 +554,32 @@ span.retrato { display: grid; place-items: center; background: var(--cor, var(--
 .conc-rever dd { margin: 0; color: var(--mute); font-size: .95rem; }
 .conc-cartao > * { position: relative; z-index: 1; }
 @media (max-width: 560px) { .conc-cartao::after { display: none; } .conc-cartao { padding: 20px 18px; } .conc-termo { max-width: 100%; } .conc-nav { justify-content: center; } .conc-pontos { order: -1; width: 100%; } }
+
+/* ---------- Hierarquia tipográfica (diagnóstico de dez/2026) ----------
+   O negrito estava em 24% a 47% do texto de cada tela, e quase todo rótulo era em maiúsculas espaçadas.
+   Regra agora: negrito (700+) só em títulos, no botão principal e na seleção; frases, opções e rótulos
+   em 500–600; no máximo um rótulo em maiúsculas por bloco (os títulos das caixas da lateral e os selos). */
+.cls-frase, .tarefa-texto { font-weight: 500; }
+.chip { font-weight: 500; }
+.chip[aria-pressed="true"] { font-weight: 600; }
+.mod-missao, .ficha dt, .ordem-nome, .est-nome, .amostra-nome, .aj-linha, .conceitos-res a, .link, .nav-link,
+.idioma button, .contador, .maquete-desc summary, .conc-rever summary, .conc-rever dt, .seg button, .arv-ramo,
+.alternar, .xp, .wf-tam-bt, .wf-celular figcaption, .est-grupo-nome, .wf-persona-nome { font-weight: 600; }
+.cartao-lateral.pergunta p { font-weight: 600; }
+.abertura .lead { font-weight: 600; }
+.btn.alt, .btn.fantasma { font-weight: 600; }
+.mod-nome { font-weight: 650; }
+.kicker, .conc-conta { font: 700 .82rem var(--sans); letter-spacing: .01em; text-transform: none; }
+.balao .quem { font: 600 .8rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--indigo-esc); }
+.mod-estado { font: 600 .8rem var(--sans); letter-spacing: 0; text-transform: none; }
+caption { font: 600 .85rem var(--sans); letter-spacing: 0; text-transform: none; }
+.relato-tela { font: 600 .78rem var(--sans); letter-spacing: 0; text-transform: none; }
+.cartao-lateral h2 { font-weight: 700; }
+.etiqueta { font-weight: 600; }
+/* rodapé: área de toque de pelo menos 24 px (WCAG 2.5.8) */
+.rodape a { display: inline-block; padding: 6px 2px; }
+.termo-novo { margin-top: 12px; background: var(--ciano-claro); border-left: 4px solid var(--ciano); border-radius: 14px; padding: 12px 16px; }
+.termo-novo h3 { margin: 0 0 4px; color: var(--azul-2); }
+.termo-novo p { margin: 0 0 4px; }
+.termo-novo .kicker { color: var(--ciano-txt); }
+.termo-novo-ex span { font-weight: 600; }

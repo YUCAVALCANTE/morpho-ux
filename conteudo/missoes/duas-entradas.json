@@ -9,7 +9,7 @@
     "pt": "A tela inicial da Ludoteca Ipê tenta servir todo mundo ao mesmo tempo e acaba não servindo ninguém. Quem volta para continuar um jogo e quem chega pela primeira vez precisam de coisas diferentes.",
     "en": "The Ipê Game Library home screen tries to serve everyone at once and ends up serving no one. People coming back to continue a game and people arriving for the first time need different things."
   },
-  "duracao": 15,
+  "duracao": 18,
   "conceitos": [
     "wireframe",
     "hierarquia-visual",
@@ -67,7 +67,8 @@
       },
       "cartoes": [
         {
-          "termo": {
+          "naEtapa": "wire-bento",
+            "termo": {
             "pt": "Wireframe",
             "en": "Wireframe"
           },
@@ -85,7 +86,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "wire-bento",
+            "termo": {
             "pt": "Baixa fidelidade",
             "en": "Low fidelity"
           },
@@ -155,7 +157,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "comparar",
+            "termo": {
             "pt": "Objetivo do usuário",
             "en": "User goal"
           },

@@ -5,7 +5,7 @@ import { t, tx } from './i18n.js';
 import { h, ic, fala, retorno, escolha, anunciar, som, limpar } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
-import { reverTermos } from './missoes/conceitos.js';
+import { reverTermos, termosDaEtapa } from './missoes/conceitos.js';
 
 export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false }) {
     const passos = [];
@@ -157,6 +157,8 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
 
   function avancar() {
     atual++;
+    const f = passos[atual]?.fase;
+    if (!apenasTransferencia && (f === 'etapa' || f === 'transf' || f === 'portfolio')) E.salvarRetomada(def.id, atual, memoria);
     mostrar();
     const alvo = bancada.querySelector('#titulo-etapa');
     alvo?.focus({ preventScroll: true });
@@ -166,6 +168,24 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   function faseAbertura() {
     montarPistas(null);
     bancada.append(cabecalhoEtapa(tx(def.titulo), tx(def.resumo), def.simulado ? t('simulado') : null));
+    const ret = !apenasTransferencia && E.retomada(def.id);
+    if (ret && ret.passo > 0 && ret.passo < passos.length - 1) {
+      const p = passos[ret.passo];
+      const nome = p.fase === 'portfolio' ? t('portfolio') : p.fase === 'transf' ? t('transferencia') : tx(p.def.titulo);
+      const n = contagem.indexOf(p) + 1;
+      const onde = n > 0 ? t('retomarOnde', { x: nome, a: n, b: contagem.length }) : t('retomarOndeSimples', { x: nome });
+      const seguir = h('button', { class: 'btn', onclick: () => {
+        Object.assign(memoria, ret.memoria || {});
+        atual = ret.passo - 1;
+        avancar();
+      } }, t('retomar'), ic('seta'));
+      const recomecar = h('button', { class: 'btn alt', onclick: () => { E.limparRetomada(def.id); limpar(bancada); faseAbertura(); } }, t('recomecar'));
+      bancada.append(h('div', { class: 'retomada' }, fala('morpho', onde, personagens)),
+        h('p', { class: 'small' }, t('retomarNota')),
+        h('div', { class: 'acoes' }, seguir, recomecar));
+      setTimeout(() => seguir.focus({ preventScroll: true }), 0);
+      return;
+    }
     const falas = h('div', { class: 'dialogo' });
     let i = 0;
     const btn = h('button', { class: 'btn' }, t('continuarBtn'), ic('seta'));
@@ -194,7 +214,13 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     const palco = h('div', { class: 'palco' });
     bancada.append(palco, ctx.area);
     ctx.palco = palco;
-    if (passo.def.tipo !== 'conceitos') { const rever = reverTermos(ctx); if (rever) bancada.querySelector('.etapa-cab').append(rever); }
+    if (passo.def.tipo !== 'conceitos') {
+      const novos = ehTransf ? null : termosDaEtapa(ctx, def, passo.def.id);
+      const rever = reverTermos(ctx);
+      const cab = bancada.querySelector('.etapa-cab');
+      if (novos) cab.append(...novos);
+      if (rever) cab.append(rever);
+    }
     montarPistas(passo.def.pistas);
     const tipo = TIPOS[passo.def.tipo || def.tipo];
     if (!tipo) throw new Error(`tipo de etapa desconhecido: ${passo.def.tipo}`);
@@ -232,7 +258,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     });
     const notas = h('textarea', { id: 'notas-missao', rows: 3, placeholder: t('notasPh') }, E.estado().notas[def.id] || '');
     notas.addEventListener('input', () => E.salvarNota(def.id, notas.value));
-    const fim = h('div', { class: 'acoes', hidden: true }, h('button', { class: 'btn', onclick: () => { E.concluirMissao(def.id); som('fim'); avancar(); } }, t('concluirMissao'), ic('ok')));
+    const fim = h('div', { class: 'acoes', hidden: true }, h('button', { class: 'btn', onclick: () => { E.concluirMissao(def.id); E.limparRetomada(def.id); som('fim'); avancar(); } }, t('concluirMissao'), ic('ok')));
     bancada.append(
       h('section', { class: 'nota-portfolio' }, h('h3', {}, tx(c.pergunta)), esc.el),
       h('section', { class: 'nota-portfolio limites' }, h('h3', {}, t('limites')), h('p', {}, tx(c.limites))),

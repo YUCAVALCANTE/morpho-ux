@@ -9,7 +9,7 @@
     "pt": "A Casa do Cidadão testou duas telas para agendar atendimento. Uma encanta à primeira vista; a outra é discreta. Qual delas ajuda as pessoas a agendar?",
     "en": "The Citizen's House tested two screens for booking an appointment. One is striking at first sight; the other is plain. Which one helps people book?"
   },
-  "duracao": 10,
+  "duracao": 18,
   "conceitos": [
     "ui",
     "ux",
@@ -179,7 +179,8 @@
           }
         },
         {
-          "termo": {
+          "naEtapa": "evidencias",
+            "termo": {
             "pt": "Teste de usabilidade",
             "en": "Usability test"
           },

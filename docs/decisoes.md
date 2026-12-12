@@ -40,3 +40,12 @@ Os títulos das missões ("Bonita não é o mesmo que fácil", "Onde está o meu
 Na primeira versão, as missões abriam pedindo para classificar frases em "UI", "usabilidade", "rotulagem", "proximidade" etc. sem ter explicado essas palavras: o jogo começava avançado demais para quem nunca estudou UX (observação do usuário em dezembro de 2026). Agora toda missão começa com a etapa **Antes de começar** (modo Learn): cada termo aparece sozinho, com uma definição em linguagem simples, um exemplo do dia a dia (comprar comida por app, supermercado, semáforo) e um exemplo da própria missão. Só depois vem a prática. Os termos continuam acessíveis em "Rever os termos" em todas as etapas seguintes.
 
 O teste `todo termo cobrado no "classificar" foi explicado antes` e a checagem de conteúdo impedem que uma missão nova volte a cobrar um termo sem apresentá-lo.
+
+## 7. Menos atrito para quem está começando (diagnóstico de dezembro de 2026)
+
+Um diagnóstico do curso apontou três motivos de desistência. As correções foram estas:
+
+- **Continuar de onde parou.** O progresso dentro da missão (a etapa e o que as etapas guardaram, como os wireframes montados) fica salvo a cada etapa. Ao voltar, a Morpho oferece "Continuar de onde parei" ou "Recomeçar a missão".
+- **Menos leitura antes de agir.** "Antes de começar" mostra só os termos que a primeira prática cobra (de 3 a 6). Os outros aparecem como "Termo novo" na etapa em que são usados (campo `naEtapa` do cartão).
+- **Durações honestas.** As durações foram recalculadas por leitura (200 palavras por minuto) mais interação. Um teste impede que a duração anunciada fique abaixo disso.
+- **Hierarquia tipográfica.** O negrito, que ocupava de 24% a 47% do texto das telas, caiu para 6% a 19%: fica só em títulos, no botão principal e na seleção. Os rótulos em maiúsculas espaçadas viraram caixa normal, exceto os títulos das caixas laterais e os selos.
