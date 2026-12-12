@@ -25,6 +25,7 @@ São 12 módulos planejados em quatro atos (Discover, Define, Develop, Deliver).
 
 - **Começa do zero.** Toda missão abre com "Antes de começar": os termos da primeira prática explicados em linguagem simples, com exemplo do dia a dia; os outros aparecem como "Termo novo" na hora em que são usados, e todos ficam em "Rever os termos".
 - **Pode parar quando quiser.** O progresso dentro da missão fica salvo a cada etapa e a Morpho oferece continuar de onde parou.
+- **Conta opcional e certificado.** Sem conta, tudo funciona e o progresso fica no navegador. Com a conta da Code Fauna (Google, GitHub ou Microsoft), o progresso vai para a nuvem e, ao concluir as missões, você emite um certificado com código e QR code, que qualquer pessoa confere em [yucavalcante.com/code-fauna/validar/](https://yucavalcante.com/code-fauna/validar/). Detalhes em [docs/certificado.md](docs/certificado.md).
 - **Modos do GDD em cada etapa:** Learn, Studio, Critique, Lab e Portfolio.
 - **Primeiro olhar, depois evidência.** Você registra um palpite antes de ver os dados e compara depois.
 - **O feedback separa regras verificáveis** (contraste, rótulos, foco) **de julgamentos de contexto** (clareza, adequação de um fluxo).

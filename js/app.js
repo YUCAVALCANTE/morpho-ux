@@ -3,6 +3,8 @@ import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
 import { h, ic, anunciar, limpar, fala } from './ui.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
+import * as Conta from './conta.js';
+import { telaCertificado, situacaoCurso } from './certificado.js';
 
 const C = { modulos: [], atos: [], ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
 const app = document.getElementById('app');
@@ -48,6 +50,7 @@ function topo(ativa) {
       h('span', { class: 'xp', title: t('xpNota') }, `${st.xp} ${t('xp')}`),
       h('div', { class: 'idioma', role: 'group', 'aria-label': t('idioma') },
         ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), lang: l === 'pt' ? 'pt-BR' : 'en', onclick: () => trocarLang(l) }, l.toUpperCase()))),
+      Conta.botaoConta(),
       h('button', { class: 'icbtn', 'aria-label': t('ajustes'), onclick: abrirAjustes }, ic('ajustes'))));
 }
 
@@ -98,7 +101,7 @@ function telaEstudio() {
   const prox = proximaMissao();
   const destaque = prox
     ? h('a', { class: 'btn grande', href: `#/missao/${prox.id}` }, t('continuar', { m: tx(prox.titulo) }), ic('seta'))
-    : h('p', { class: 'tudo-feito' }, t('tudoFeito'));
+    : h('div', {}, h('p', { class: 'tudo-feito' }, t('tudoFeito')), h('a', { class: 'btn grande', href: '#/certificado' }, t('meuCertificado'), ic('seta')));
   const secoes = C.atos.map(ato => h('section', { class: `ato ato-${ato.id}`, 'aria-labelledby': `ato-${ato.id}` },
     h('div', { class: 'ato-cab' },
       h('h2', { id: `ato-${ato.id}` }, tx(ato.nome)),
@@ -167,6 +170,9 @@ function telaPortfolio() {
   pagina('portfolio', h('div', { class: 'largura estreita portfolio-geral' },
     h('h1', { tabindex: '-1' }, t('portfolioTitulo')),
     h('p', {}, t('portfolioGeralIntro')),
+    h('aside', { class: 'cert-convite' },
+      h('p', {}, situacaoCurso(C).completo ? t('certCardTx') : t('certProgresso', { a: situacaoCurso(C).feitas.length, b: situacaoCurso(C).missoes.length }) + '. ' + t('certCardTx')),
+      h('a', { class: 'btn alt mini', href: '#/certificado' }, t('meuCertificado'))),
     feitas.length ? h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', onclick: () => exportarPortfolio(feitas) }, ic('baixar'), t('exportar'))) : null,
     entradas.length ? entradas : h('p', { class: 'vazio' }, t('portfolioVazio'))));
 }
@@ -268,6 +274,11 @@ function rotear() {
   if (rota === 'portfolio') return telaPortfolio();
   if (rota === 'biblioteca') return telaBiblioteca(arg);
   if (rota === 'sobre') return telaSobre();
+  if (rota === 'certificado') {
+    document.title = `${t('certificado')} · Morpho.ux`;
+    pagina('portfolio');
+    return telaCertificado(app.querySelector('main'), C, { aoMudarConta: rotear });
+  }
   if (rota === 'missao' && C.missoes[arg]) {
     E.estado().viuAbertura = true; E.salvar();
     const i = C.ordem.indexOf(arg);
@@ -302,6 +313,16 @@ async function iniciar() {
   window.addEventListener('hashchange', () => { rotear(); depoisDeRotear(); });
   document.querySelector('.pular')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('conteudo')?.focus(); });
   rotear();
+  // Conta opcional: só conecta se já houver sessão. Ao entrar ou sair, redesenha a tela,
+  // menos no meio de uma missão (ali só troca o botão da conta, para não perder a etapa).
+  Conta.iniciarConta(() => {
+    const voltar = Conta.usuario() && Conta.telaDepoisDoLogin();
+    if (voltar && voltar !== location.hash) { location.hash = voltar; return; }
+    if (location.hash.startsWith('#/missao/')) {
+      app.querySelector('.conta-btn')?.replaceWith(Conta.botaoConta());
+      app.querySelector('.topo .xp')?.replaceChildren(`${E.estado().xp} ${t('xp')}`);
+    } else rotear();
+  });
 }
 
 iniciar();

@@ -182,3 +182,39 @@ test('a duração anunciada cobre a leitura e as interações', () => {
 test('contraste do "Termo novo" passa no AA', () => {
   assert.ok(contraste('#0B6378', '#DDF1F6') >= 4.5);
 });
+
+test('certificado: o mínimo no banco é o número de missões jogáveis', () => {
+  const mod = ler('conteudo/modulos.json');
+  const jogaveis = new Set(mod.modulos.flatMap(m => m.missoes));
+  const sql = readFileSync(new URL('../supabase/esquema.sql', import.meta.url), 'utf8');
+  const linha = sql.match(/\('ux',\s*'MUX'.*?'concluida',\s*(\d+)\)/);
+  assert.ok(linha, 'regra do certificado não encontrada em supabase/esquema.sql');
+  assert.equal(Number(linha[1]), jogaveis.size, 'suba o mínimo do certificado junto com as missões novas');
+});
+
+test('progresso de dois aparelhos se junta sem perder nada', async () => {
+  const E = await import('../js/estado.js');
+  E.carregar();
+  E.registrarEtapa('first-look', 'antes');
+  E.registrarEtapa('first-look', 'vocabulario', { demo: true });
+  E.concluirMissao('informacao-invisivel');
+  E.salvarNota('first-look', 'nota curta');
+  const nuvem = {
+    missoes: {
+      'first-look': { etapas: { vocabulario: { ok: true, demo: false, em: 1 }, palpite: { ok: true, em: 2 } }, transf: null, portfolio: null, erros: [], previsoes: ['A'], concluida: false, xp: 20 },
+      'duas-entradas': { etapas: { antes: { ok: true, em: 3 } }, transf: null, portfolio: null, erros: [], previsoes: [], concluida: true, concluidaEm: 5, xp: 10 },
+    },
+    notas: { 'first-look': 'nota bem mais longa da nuvem' },
+  };
+  E.juntarProgresso(nuvem);
+  const st = E.estado();
+  assert.deepEqual(Object.keys(st.missoes['first-look'].etapas).sort(), ['antes', 'palpite', 'vocabulario']);
+  assert.equal(st.missoes['first-look'].etapas.vocabulario.demo, false, 'fica o melhor resultado (sem demonstração)');
+  assert.equal(st.missoes['duas-entradas'].concluida, true);
+  assert.equal(st.missoes['informacao-invisivel'].concluida, true);
+  assert.equal(st.notas['first-look'], 'nota bem mais longa da nuvem');
+  assert.equal(st.xp, Object.values(st.missoes).reduce((s, m) => s + m.xp, 0));
+  assert.equal(st.missoes['first-look'].xp, 30);
+  const p = E.progresso();
+  assert.ok(!('ajustes' in p) && !('lang' in p), 'idioma e ajustes não vão para a nuvem');
+});
