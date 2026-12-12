@@ -29,7 +29,7 @@ A rubrica de 0 a 3 do GDD (ausente, inicial, adequado, transferível) foi pensad
 
 ## 4. Personagens e arte
 
-A Morpho, o Atelier Iris e a paleta seguem o estudo visual aprovado pelo usuário em dezembro de 2026 (paleta suavizada, dentro do AA, sem alto contraste agressivo; fonte Plus Jakarta Sans, OFL, servida pelo próprio repositório). O GDD não define a aparência de Luma, Nilo e Vera; o protótipo propõe Luma como mariposa-lua, Nilo como libélula e Vera como vaga-lume, **ainda sujeitos a aprovação**. Se um retrato faltar, o jogo mostra um monograma na paleta.
+A Morpho, o Atelier Iris e a paleta seguem o estudo visual aprovado pelo usuário em dezembro de 2026 (paleta suavizada, dentro do AA, sem alto contraste agressivo; fonte Plus Jakarta Sans, OFL, servida pelo próprio repositório). O GDD não define a aparência de Luma, Nilo e Vera; o protótipo propôs Luma como mariposa-lua, Nilo como libélula e Vera como vaga-lume, e o usuário aprovou essas espécies em dezembro de 2026. Se um retrato faltar, o jogo mostra um monograma na paleta.
 
 ## 5. Nomes das missões
 

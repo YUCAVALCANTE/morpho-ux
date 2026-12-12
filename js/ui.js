@@ -95,7 +95,7 @@ export function ic(nome, cls = 'ic') {
   return s('svg', { class: cls, viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s('path', { d: IC[nome] || '' }));
 }
 
-// Retratos dos personagens: monogramas provisórios, até a arte do estudo visual ser aprovada.
+// Retratos dos personagens: ilustrações do estudo visual aprovado; se um arquivo faltar, monograma na paleta.
 const CORES_RETRATO = { morpho: '#5145A8', luma: '#0E6F86', nilo: '#18304E', vera: '#7A3E8E' };
 const IMG_RETRATO = { morpho: 'img/morpho-rosto.svg', luma: 'img/luma.svg', nilo: 'img/nilo.svg', vera: 'img/vera.svg' };
 function monograma(quem, personagens) {
