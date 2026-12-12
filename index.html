@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morpho.ux · Design interfaces. Test experiences.</title>
-<meta name="description" content="Experiência grátis e open source da Code Fauna para aprender UI e UX sem programar: investigue necessidades, critique interfaces, teste protótipos e justifique decisões, em português e inglês.">
+<title>Curso de UI e UX grátis, sem programar · Morpho.ux</title>
+<meta name="description" content="Curso de UI e UX grátis, do zero e sem programar: aprenda pesquisa, arquitetura da informação, wireframe e acessibilidade em missões curtas.">
 <meta name="theme-color" content="#FAF9F5">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone-512.png">
@@ -12,15 +12,176 @@
 <link rel="canonical" href="https://yucavalcante.com/morpho-ux/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morpho.ux">
-<meta property="og:title" content="Morpho.ux: design interfaces, test experiences">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Curso de UI e UX grátis, do zero e sem programar · Morpho.ux">
 <meta property="og:description" content="Um estúdio de design onde você investiga necessidades, critica interfaces, testa protótipos e justifica cada decisão com evidências.">
 <meta property="og:url" content="https://yucavalcante.com/morpho-ux/">
+<meta property="og:image" content="https://yucavalcante.com/morpho-ux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morpho, a borboleta azul mentora do curso, ao lado do título Curso de UI e UX grátis">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estudio.css">
+<style>/* Resumo para buscadores, visível até o jogo abrir (o app troca o conteúdo de #app). */
+.seo-capa{max-width:760px;margin:0 auto;padding:56px 22px 72px}.seo-capa h1{margin-bottom:.5em}.seo-capa h2{font-size:1.1rem;margin:1.6em 0 .5em}
+.seo-capa ul{padding-left:1.1em;margin:0}.seo-capa li{margin:.25em 0;color:var(--mute)}.seo-capa li a{font-weight:600}
+.seo-marca{color:var(--indigo);font-weight:700;margin-bottom:.6em}.seo-botao{display:inline-block;margin-top:1.4em;padding:.7em 1.3em;border-radius:14px;background:var(--indigo);color:#fff;font-weight:700;text-decoration:none}</style>
+<!-- seo:dados -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Morpho.ux: curso de UI e UX grátis",
+ "description": "Curso de UI e UX grátis, do zero e sem programar: aprenda pesquisa, arquitetura da informação, wireframe e acessibilidade em missões curtas.",
+ "url": "https://yucavalcante.com/morpho-ux/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "UI versus UX, utilidade, usabilidade, acessibilidade e contexto de uso.",
+  "Pesquisa com usuários: objetivos, entrevistas, observação, questionários, ética e vieses.",
+  "Síntese, necessidades, personas baseadas em evidências, jornada e definição de problemas.",
+  "Arquitetura da informação, taxonomia, navegação, card sorting, fluxos e priorização.",
+  "Wireframes, ideação, hierarquia, composição, Gestalt e design centrado em tarefas.",
+  "Tipografia, cor, espaçamento, grids, iconografia e responsividade.",
+  "Design systems, tokens, estados, variantes, padrões e documentação.",
+  "Prototipagem, microinterações, feedback, formulários, UX writing e prevenção de erros.",
+  "Acessibilidade digital, WCAG 2.2, contraste, foco, teclado, rótulos e alternativas.",
+  "Avaliação heurística, carga cognitiva, consistência, visibilidade do estado e recuperação de erros.",
+  "Testes de usabilidade, tarefas, métricas, observação, hipóteses e interpretação.",
+  "Iteração, handoff conceitual, comunicação de decisões, ética e portfólio."
+ ],
+ "image": "https://yucavalcante.com/morpho-ux/img/og.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT1H6M"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 01 · First Look",
+   "description": "UI versus UX, utilidade, usabilidade, acessibilidade e contexto de uso."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 02 · Listen",
+   "description": "Pesquisa com usuários: objetivos, entrevistas, observação, questionários, ética e vieses."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 03 · Map",
+   "description": "Síntese, necessidades, personas baseadas em evidências, jornada e definição de problemas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 04 · Structure",
+   "description": "Arquitetura da informação, taxonomia, navegação, card sorting, fluxos e priorização."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 05 · Sketch",
+   "description": "Wireframes, ideação, hierarquia, composição, Gestalt e design centrado em tarefas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 06 · Visual Language",
+   "description": "Tipografia, cor, espaçamento, grids, iconografia e responsividade."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 07 · Components",
+   "description": "Design systems, tokens, estados, variantes, padrões e documentação."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 08 · Interact",
+   "description": "Prototipagem, microinterações, feedback, formulários, UX writing e prevenção de erros."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 09 · Include",
+   "description": "Acessibilidade digital, WCAG 2.2, contraste, foco, teclado, rótulos e alternativas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 10 · Critique",
+   "description": "Avaliação heurística, carga cognitiva, consistência, visibilidade do estado e recuperação de erros."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 11 · Test",
+   "description": "Testes de usabilidade, tarefas, métricas, observação, hipóteses e interpretação."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Módulo 12 · Deliver",
+   "description": "Iteração, handoff conceitual, comunicação de decisões, ética e portfólio."
+  }
+ ]
+}
+</script>
+<!-- /seo:dados -->
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo · Skip to content</a>
-<div id="app"><p class="carregando">Abrindo o estúdio…</p></div>
+<div id="app">
+<!-- seo:texto -->
+<main class="seo-capa" id="conteudo">
+<p class="seo-marca">Morpho.ux · Code Fauna Studio</p>
+<h1>Curso de UI e UX grátis, do zero e sem programar</h1>
+<p>O Morpho.ux é um estúdio de design onde você aprende UX e UI resolvendo casos: investiga o que as pessoas precisam, organiza a informação, desenha wireframes, testa protótipos e confere a acessibilidade. Cada termo é explicado antes de ser usado, as missões são curtas e você pode parar e voltar quando quiser. É gratuito, open source e funciona em português e inglês.</p>
+<p lang="en">Free UI and UX course from scratch, no coding: a design studio where you learn by solving real-looking cases.</p>
+<h2>Ato I · Discover</h2>
+<ul>
+<li><a href="modulos/diferenca-entre-ui-e-ux/">Módulo 01 · First Look: Bonita não é o mesmo que fácil</a> · UI versus UX, utilidade, usabilidade, acessibilidade e contexto de uso.</li>
+<li>Módulo 02 · Listen (em breve) · Pesquisa com usuários: objetivos, entrevistas, observação, questionários, ética e vieses.</li>
+</ul>
+<h2>Ato II · Define</h2>
+<ul>
+<li>Módulo 03 · Map (em breve) · Síntese, necessidades, personas baseadas em evidências, jornada e definição de problemas.</li>
+<li><a href="modulos/arquitetura-da-informacao/">Módulo 04 · Structure: Onde está o meu jogo?</a> · Arquitetura da informação, taxonomia, navegação, card sorting, fluxos e priorização.</li>
+</ul>
+<h2>Ato III · Develop</h2>
+<ul>
+<li><a href="modulos/wireframe/">Módulo 05 · Sketch: Duas portas de entrada</a> · Wireframes, ideação, hierarquia, composição, Gestalt e design centrado em tarefas.</li>
+<li>Módulo 06 · Visual Language (em breve) · Tipografia, cor, espaçamento, grids, iconografia e responsividade.</li>
+<li>Módulo 07 · Components (em breve) · Design systems, tokens, estados, variantes, padrões e documentação.</li>
+<li>Módulo 08 · Interact (em breve) · Prototipagem, microinterações, feedback, formulários, UX writing e prevenção de erros.</li>
+</ul>
+<h2>Ato IV · Deliver</h2>
+<ul>
+<li><a href="modulos/acessibilidade-digital/">Módulo 09 · Include: A informação invisível</a> · Acessibilidade digital, WCAG 2.2, contraste, foco, teclado, rótulos e alternativas.</li>
+<li>Módulo 10 · Critique (em breve) · Avaliação heurística, carga cognitiva, consistência, visibilidade do estado e recuperação de erros.</li>
+<li>Módulo 11 · Test (em breve) · Testes de usabilidade, tarefas, métricas, observação, hipóteses e interpretação.</li>
+<li>Módulo 12 · Deliver (em breve) · Iteração, handoff conceitual, comunicação de decisões, ética e portfólio.</li>
+</ul>
+<p><a class="seo-botao" href="#/inicio">Começar o curso</a></p>
+</main>
+<!-- /seo:texto -->
+</div>
 <div id="anuncio" class="sr" aria-live="polite"></div>
 <noscript><p class="carregando">O Morpho.ux precisa de JavaScript. · Morpho.ux needs JavaScript.</p></noscript>
 <script type="module" src="js/app.js"></script>
