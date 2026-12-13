@@ -5,7 +5,7 @@
 .pag-marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--azul); text-decoration: none; }
 .pag { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 16px 20px 40px; }
 .pag-trilha { font-size: .9rem; color: var(--mute); margin-bottom: 1.4em; }
-.pag-trilha a { color: var(--indigo); }
+.pag-trilha a { color: var(--indigo); display: inline-flex; align-items: center; min-height: 24px; }
 .pag h1 { margin-bottom: .45em; }
 .pag-lead { font-size: 1.12rem; color: var(--azul); max-width: 62ch; }
 .pag-meta { color: var(--mute); font-size: .95rem; margin-bottom: 1.3em; }
