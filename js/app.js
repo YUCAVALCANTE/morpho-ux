@@ -284,6 +284,7 @@ function rotear() {
   }
   if (rota === 'missao' && C.missoes[arg]) {
     E.estado().viuAbertura = true; E.salvar();
+    globalThis.CodeFaunaMedicao?.evento('morpho-ux', 'licao_inicio', arg); // contagem de visitas da Code Fauna
     const i = C.ordem.indexOf(arg);
     const prox = C.ordem.slice(i + 1).map(id => C.missoes[id]).find(m => m && !E.estado().missoes[m.id]?.concluida);
     limpar(app).append(topo('missao'), h('main', { id: 'conteudo', tabindex: '-1' }));

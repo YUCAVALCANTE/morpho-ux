@@ -258,6 +258,7 @@ def pagina(modulo, missao, pag, todos):
 <link rel="stylesheet" href="../../css/estudio.css">
 <link rel="stylesheet" href="../../css/paginas.css">
 {jsonld(dados)}
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
