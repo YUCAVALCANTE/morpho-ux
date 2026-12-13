@@ -66,6 +66,7 @@ for (const [modo, opts] of MODOS) {
   await p.locator('[data-lang=en], button:has-text("English")').first().click().catch(() => {});
   await p.waitForTimeout(300); await auditar(p, 'estúdio em inglês');
   await p.goto(BASE + 'modulos/wireframe/'); await p.waitForTimeout(400); await auditar(p, 'página de módulo (modulos/wireframe/)');
+  await p.goto(BASE + 'ementa/'); await p.waitForTimeout(400); await auditar(p, 'ementa (ementa/)');
 }
 await b.close();
 console.log(problemas ? `\n${problemas} problema(s) de acessibilidade.` : '\nNenhum problema encontrado.');
