@@ -126,6 +126,8 @@ export function retorno(tipo, titulo, texto) {
   const box = h('div', { class: `retorno ${cls}`, role: tipo === 'info' ? 'status' : 'alert' },
     titulo ? h('strong', {}, titulo) : null,
     texto ? h('p', {}, texto) : null);
+  // A Morpho (js/atelier.js) reage ao retorno: comemora o acerto, inclina a cabeça no erro.
+  document.dispatchEvent(new CustomEvent('morpho:reagir', { detail: tipo }));
   return box;
 }
 

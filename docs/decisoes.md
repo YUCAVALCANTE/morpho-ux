@@ -49,3 +49,13 @@ Um diagnóstico do curso apontou três motivos de desistência. As correções f
 - **Menos leitura antes de agir.** "Antes de começar" mostra só os termos que a primeira prática cobra (de 3 a 6). Os outros aparecem como "Termo novo" na etapa em que são usados (campo `naEtapa` do cartão).
 - **Durações honestas.** As durações foram recalculadas por leitura (200 palavras por minuto) mais interação. Um teste impede que a duração anunciada fique abaixo disso.
 - **Hierarquia tipográfica.** O negrito, que ocupava de 24% a 47% do texto das telas, caiu para 6% a 19%: fica só em títulos, no botão principal e na seleção. Os rótulos em maiúsculas espaçadas viraram caixa normal, exceto os títulos das caixas laterais e os selos.
+
+## 8. O Atelier Iris como lugar (redesenho de dez/2026)
+
+A auditoria visual da Code Fauna reprovou as telas internas: só a abertura tinha identidade e o resto eram cartões brancos. Régua adotada: cada tela precisa parecer um lugar do estúdio, não um formulário.
+
+- **Estúdio:** é o prédio do Atelier Iris (a mesma ilustração do estudo visual), com seis salas. Os módulos são estações dentro de cada sala: Recepção (01), Sala de pesquisa (02, 03), Sala de arquitetura (04), Oficina de protótipos (05, 12), Sala de interface (06, 07, 08) e Laboratório de testes (09, 10, 11). Os atos do Double Diamond continuam escritos em cada estação.
+- **Missão:** acontece numa prancheta. A folha fica presa por um clipe, ao lado há uma barra de ferramentas de designer (só desenho), a pergunta do brief vai num post-it, as pistas numa ficha e o registro num caderno. A janela da sala aparece no topo.
+- **Progresso:** é mostrado como objetos de designer: amostras de cor por missão, fichas de cor na régua das etapas e alfinetes nas estações.
+- **Morpho:** voa pela página e pousa na sala da próxima missão, no título da etapa e na faixa de cada tela. Comemora acertos, inclina a cabeça nos erros e festeja no resultado. É decorativa (`aria-hidden`), porque o retorno em texto continua sendo a fonte da informação. Com "reduzir movimento", fica parada.
+- **Código e acessibilidade:** tudo está em `css/atelier.css` e `js/atelier.js`. Os recortes das salas saem do mesmo `img/atelier-iris.svg`. A auditoria de acessibilidade do CI continua sem problemas.
