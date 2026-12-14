@@ -5,6 +5,7 @@ import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import * as Conta from './conta.js';
 import { telaCertificado, situacaoCurso } from './certificado.js';
+import { SALAS, predio, cartaoSala, pousar, faixaSala, salaDoModulo, janelaSala } from './atelier.js';
 
 const C = { modulos: [], atos: [], ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
 const app = document.getElementById('app');
@@ -71,6 +72,8 @@ function rodape() {
 
 function pagina(ativa, ...conteudo) {
   limpar(app).append(topo(ativa), h('main', { id: 'conteudo', tabindex: '-1' }, ...conteudo), rodape());
+  // A Morpho pousa na faixa ilustrada da sala (o estúdio e a missão escolhem outro lugar).
+  requestAnimationFrame(() => pousar(app.querySelector('.faixa-sala')));
 }
 
 // ---------- telas ----------
@@ -102,21 +105,36 @@ function proximaMissao() {
 function telaEstudio() {
   const st = E.estado();
   const prox = proximaMissao();
+  const jogaveis = C.ordem.map(id => C.missoes[id]).filter(Boolean);
+  const feitas = jogaveis.filter(m => st.missoes[m.id]?.concluida);
   const destaque = prox
     ? h('a', { class: 'btn grande', href: `#/missao/${prox.id}` }, t('continuar', { m: tx(prox.titulo) }), ic('seta'))
     : h('div', {}, h('p', { class: 'tudo-feito' }, t('tudoFeito')), h('a', { class: 'btn grande', href: '#/certificado' }, t('meuCertificado'), ic('seta')));
-  const secoes = C.atos.map(ato => h('section', { class: `ato ato-${ato.id}`, 'aria-labelledby': `ato-${ato.id}` },
-    h('div', { class: 'ato-cab' },
-      h('h2', { id: `ato-${ato.id}` }, tx(ato.nome)),
-      h('p', {}, tx(ato.resumo))),
-    h('ol', { class: 'modulos' }, C.modulos.filter(w => w.ato === ato.id).map(w => cartaoModulo(w, st)))));
+  // A mesa do designer: o brief da Morpho num post-it e o progresso como amostras de cor.
+  const amostras = h('div', { class: 'paleta' },
+    h('p', { class: 'paleta-rot' }, t('swatchTx', { a: feitas.length, b: jogaveis.length })),
+    h('ol', { class: 'paleta-lista' }, jogaveis.map(m => {
+      const ok = !!st.missoes[m.id]?.concluida;
+      return h('li', { class: `paleta-chip${ok ? ' cheia' : ''}` },
+        h('span', { class: 'paleta-cor', 'aria-hidden': 'true' }),
+        h('span', { class: 'paleta-nome' }, `${dois(m.modulo)}`, h('span', { class: 'sr' }, ` · ${tx(m.titulo)}${ok ? ` (${t('concluida')})` : ''}`)));
+    })));
   pagina('estudio',
-    h('div', { class: 'estudio-cab largura' },
-      h('div', {}, h('h1', { tabindex: '-1' }, t('estudioTitulo')), h('p', {}, t('estudioIntro'))),
-      h('div', { class: 'estudio-morpho' }, fala('morpho', prox
-        ? { pt: `Tem um brief esperando por você: "${prox.titulo.pt}". Antes de decidir, o que você precisaria saber?`, en: `There's a brief waiting for you: "${prox.titulo.en}". Before deciding, what would you need to know?` }
-        : { pt: 'Você concluiu os briefs do protótipo. Os próximos módulos estão em construção.', en: 'You have completed the prototype briefs. The next modules are under construction.' }, C.personagens), destaque)),
-    h('div', { class: 'largura' }, secoes));
+    h('div', { class: 'atelier largura' },
+      h('div', { class: 'atelier-cab' },
+        h('div', { class: 'atelier-titulo' },
+          h('p', { class: 'kicker' }, 'Code Fauna · Studio Experiences'),
+          h('h1', { tabindex: '-1' }, t('estudioTitulo')),
+          h('p', {}, t('estudioIntro'))),
+        h('div', { class: 'mesa', 'aria-label': t('mesaTitulo'), role: 'group' },
+          h('div', { class: 'postit' }, fala('morpho', prox
+            ? { pt: `Tem um brief esperando por você: "${prox.titulo.pt}". Antes de decidir, o que você precisaria saber?`, en: `There's a brief waiting for you: "${prox.titulo.en}". Before deciding, what would you need to know?` }
+            : { pt: 'Você concluiu os briefs do protótipo. Os próximos módulos estão em construção.', en: 'You have completed the prototype briefs. The next modules are under construction.' }, C.personagens)),
+          destaque, amostras)),
+      predio(C, st, prox),
+      h('div', { class: 'salas-cab' }, h('h2', {}, t('salasTitulo')), h('p', {}, t('salasIntro'))),
+      h('div', { class: 'salas' }, SALAS.map(sala => cartaoSala(sala, C, st, prox, cartaoModulo)))));
+  requestAnimationFrame(() => pousar([app.querySelector('.pino.aqui'), app.querySelector('.voce-aqui'), app.querySelector('.mesa .postit')].find(el => el && el.getClientRects().length)));
 }
 
 function cartaoModulo(w, st) {
@@ -130,6 +148,7 @@ function cartaoModulo(w, st) {
       h('span', { class: 'mod-num', 'aria-hidden': 'true' }, dois(w.n)),
       h('span', { class: 'mod-corpo' },
         h('span', { class: 'mod-nome', lang: 'en' }, h('span', { class: 'sr' }, `${t('modulo')} ${w.n}: `), w.nome),
+        h('span', { class: `mod-ato ato-${w.ato}` }, tx(C.atos.find(a => a.id === w.ato)?.nome || '')),
         h('span', { class: 'mod-comp' }, tx(w.competencia)),
         m ? h('span', { class: 'mod-missao' }, `${tx(m.titulo)} · ${t('minutos', { n: m.duracao })}`) : null),
       h('span', { class: 'mod-estado' }, estadoTxt,
@@ -144,6 +163,7 @@ function telaModulo(n) {
   const ato = C.atos.find(a => a.id === w.ato);
   pagina('estudio', h('article', { class: 'largura estreita ficha-modulo' },
     h('a', { href: '#/estudio', class: 'btn fantasma mini' }, ic('voltar'), t('voltarEstudio')),
+    salaDoModulo(w.n) ? faixaSala(salaDoModulo(w.n).id, L(`${tx(salaDoModulo(w.n).nome)} · estação em obras`, `${tx(salaDoModulo(w.n).nome)} · workstation under construction`)) : null,
     h('p', { class: 'kicker' }, `${tx(ato.nome)} · ${t('modulo')} ${dois(w.n)}`),
     h('h1', { tabindex: '-1', lang: 'en' }, w.nome),
     h('p', { class: 'status-planejado' }, t('planejado')),
@@ -171,6 +191,7 @@ function telaPortfolio() {
       h('h3', {}, t('suasNotas')), h('p', { class: 'notas' }, st.notas[m.id] || t('semNotas')));
   });
   pagina('portfolio', h('div', { class: 'largura estreita portfolio-geral' },
+    faixaSala('prototipos', L('Arquivo de projetos · Oficina de protótipos', 'Project archive · Prototype workshop')),
     h('h1', { tabindex: '-1' }, t('portfolioTitulo')),
     h('p', {}, t('portfolioGeralIntro')),
     h('aside', { class: 'cert-convite' },
@@ -215,12 +236,13 @@ function telaBiblioteca(foco) {
   }
   busca.addEventListener('input', render);
   render();
-  pagina('biblioteca', h('div', { class: 'largura biblioteca' }, h('h1', { tabindex: '-1' }, t('bibTitulo')), h('p', {}, t('bibIntro')), busca, lista));
+  pagina('biblioteca', h('div', { class: 'largura biblioteca' }, faixaSala('recepcao', L('A estante de conceitos · Recepção', 'The concept shelf · Reception')), h('h1', { tabindex: '-1' }, t('bibTitulo')), h('p', {}, t('bibIntro')), busca, lista));
   if (foco) setTimeout(() => { const el = document.getElementById(`c-${foco}`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); el.classList.add('destacado'); } }, 50);
 }
 
 function telaSobre() {
   pagina('sobre', h('article', { class: 'largura estreita sobre' },
+    faixaSala('pesquisa', L('A equipe do Atelier Iris', 'The Atelier Iris team')),
     h('h1', { tabindex: '-1' }, t('sobreTitulo')),
     h('p', {}, t('sobre1')), h('p', {}, t('sobre2')), h('p', {}, t('sobre3')), h('p', {}, t('sobre4')),
     h('h2', {}, t('personagens')),
@@ -269,6 +291,8 @@ function navegar(r) { location.hash = `#/${r}`; }
 function rotear() {
   const [rota, arg, extra] = location.hash.replace(/^#\/?/, '').split('/');
   document.querySelectorAll('dialog').forEach(d => d.remove());
+  pousar(null);
+  document.body.classList.toggle('na-abertura', !rota && !E.estado().viuAbertura || rota === 'inicio');
   document.title = L('Curso de UI e UX grátis, sem programar · Morpho.ux', 'Free UI and UX course, no coding · Morpho.ux');
   if (!rota) return E.estado().viuAbertura ? telaEstudio() : telaAbertura();
   if (rota === 'inicio') return telaAbertura();

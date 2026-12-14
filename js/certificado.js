@@ -12,6 +12,7 @@ import { t, tx, L, getLang } from './i18n.js';
 import { h, ic, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import * as Conta from './conta.js';
+import { faixaSala } from './atelier.js';
 
 export const JOGO = 'ux';
 const HUB = ['/code-fauna/js/vendor/qrcode.js', '/code-fauna/js/certificado.js'];
@@ -66,6 +67,7 @@ export function telaCertificado(main, C, { aoMudarConta } = {}) {
   const corpo = h('div', { class: 'cert-corpo' });
   limpar(main).append(h('div', { class: 'largura estreita pagina-cert' },
     h('a', { href: '#/portfolio', class: 'btn fantasma mini nao-imprimir' }, ic('voltar'), t('portfolio')),
+    h('div', { class: 'nao-imprimir' }, faixaSala('testes', L('Selo de qualidade · Laboratório de testes', 'Quality seal · Testing lab'))),
     h('h1', { tabindex: '-1' }, t('certTitulo')),
     h('p', { class: 'nao-imprimir' }, t('certIntro')),
     h('section', { class: 'cert-progresso nao-imprimir', 'aria-label': t('certProgresso', { a: sit.feitas.length, b: sit.missoes.length }) },

@@ -6,6 +6,7 @@ import { h, ic, fala, retorno, escolha, anunciar, som, limpar } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 import { reverTermos, termosDaEtapa } from './missoes/conceitos.js';
+import { salaDoModulo, janelaSala, pousar, reagir } from './atelier.js';
 
 export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false }) {
     const passos = [];
@@ -28,10 +29,13 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   const contagem = passos.filter(p => p.fase === 'etapa' || p.fase === 'transf');
   contagem.forEach((p, i) => progresso.append(h('li', { 'data-i': i }, h('span', { class: 'sr' }, p.fase === 'transf' ? t('transferencia') : tx(p.def.titulo)))));
 
+  // A missão acontece numa sala do Atelier: a janela dela aparece no topo, como a porta por onde se entrou.
+  const sala = salaDoModulo(def.modulo);
   const topo = h('header', { class: 'missao-topo' },
     h('button', { class: 'btn fantasma mini', onclick: aoSair }, ic('voltar'), t('voltarEstudio')),
     h('div', { class: 'missao-titulo' },
-      h('p', { class: 'kicker' }, `${t('modulo')} ${String(def.modulo).padStart(2, '0')}`),
+      sala ? janelaSala(sala, 'mini') : null,
+      h('p', { class: 'kicker' }, `${t('modulo')} ${String(def.modulo).padStart(2, '0')}${sala ? ` · ${tx(sala.nome)}` : ''}`),
       h('h1', { id: 'titulo-missao', tabindex: '-1' }, tx(def.titulo))),
     progresso);
 
@@ -43,7 +47,11 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     h('section', { class: 'cartao-lateral' }, h('h2', {}, ic('luz'), t('pistas')), caixaPistas),
     h('section', { class: 'cartao-lateral' }, h('h2', {}, t('registro')), listaRegistro));
 
-  limpar(raiz).append(h('div', { class: 'missao' }, topo, h('div', { class: 'missao-corpo' }, bancada, lateral)));
+  // Barra de ferramentas de designer ao lado da folha: só desenho (as ações estão na própria etapa).
+  const ferramentas = h('div', { class: 'ferramentas', 'aria-hidden': 'true' },
+    ['M5 3l14 9-6 1.5L9.5 20z', 'M4 4h16v16H4z M4 9h16', 'M6 5h12 M12 5v14', 'M4 20l4-1 11-11-3-3L5 16z', 'M4 5h16v11H9l-5 4z', 'M12 3a9 9 0 1 0 9 9c0-1.5-1.2-2-2.4-2H16a2 2 0 0 1-1.6-3.2c.6-.8.2-2.2-.8-2.6A9 9 0 0 0 12 3z']
+      .map(d => h('span', { html: `<svg viewBox="0 0 24 24" class="ic"><path d="${d}"/></svg>` })));
+  limpar(raiz).append(h('div', { class: 'missao' }, topo, h('div', { class: 'missao-corpo prancheta' }, ferramentas, h('div', { class: 'folha-presa' }, bancada), lateral)));
 
   function atualizarXp() {
     const el = document.querySelector('.topo .xp');
@@ -149,9 +157,11 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     const passo = passos[atual];
     limpar(bancada);
     marcarTrilha();
+    requestAnimationFrame(() => pousar(bancada.querySelector('#titulo-etapa') || bancada));
     if (passo.fase === 'abertura') return faseAbertura();
     if (passo.fase === 'etapa' || passo.fase === 'transf') return faseEtapa(passo);
     if (passo.fase === 'portfolio') return fasePortfolio();
+    setTimeout(() => reagir('fim'), 900);
     return faseResultado();
   }
 
