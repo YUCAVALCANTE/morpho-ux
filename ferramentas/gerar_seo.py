@@ -258,10 +258,12 @@ def pagina(modulo, missao, pag, todos):
 <link rel="stylesheet" href="../../css/estudio.css">
 <link rel="stylesheet" href="../../css/paginas.css">
 {jsonld(dados)}
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="pag-topo">
+<a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span aria-hidden="true"> Code Fauna</span></a>
 <a class="pag-marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"> Morpho.ux</a>
 <a class="btn mini alt" href="{jogar}">Jogar este módulo</a>
 </header>
@@ -306,6 +308,7 @@ def pagina(modulo, missao, pag, todos):
 <footer class="pag-rodape">
 <p>Morpho.ux faz parte da <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a>, jogos gratuitos e open source para aprender tecnologia.
 Código sob AGPL-3.0, conteúdo sob CC BY-NC-SA 4.0. <a href="https://github.com/YUCAVALCANTE/morpho-ux">Código no GitHub</a>.</p>
+<p><a href="https://yucavalcante.com/code-fauna/privacidade/">Privacidade</a> · <a href="https://yucavalcante.com/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>
 </html>

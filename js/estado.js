@@ -161,6 +161,8 @@ export function registrarPortfolio(id, { escolha, ok, primeira }) {
 
 export function concluirMissao(id) {
   const m = missao(id);
+  // contagem de visitas da Code Fauna (GoatCounter): conta a primeira conclusão, só com o id da missão
+  if (!m.concluida) globalThis.CodeFaunaMedicao?.evento('morpho-ux', 'licao_fim', id);
   m.concluida = true;
   m.concluidaEm = m.concluidaEm || Date.now();
   salvar();

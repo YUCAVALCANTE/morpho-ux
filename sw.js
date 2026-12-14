@@ -1,12 +1,13 @@
 // Deixa o Morpho.ux jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
 // As fontes ficam no próprio repositório (fontes/), então tudo vem da mesma origem.
-const VERSAO = 'morpho-ux-v8';
+const VERSAO = 'morpho-ux-v10';
 const BASICO = [
   "./",
   "index.html",
   "css/estudio.css",
   "css/paginas.css",
+  "css/atelier.css",
   "js/app.js",
   "js/i18n.js",
   "js/estado.js",
@@ -27,6 +28,7 @@ const BASICO = [
   "js/missoes/conceitos.js",
   "js/conta.js",
   "js/certificado.js",
+  "js/atelier.js",
   "conteudo/modulos.json",
   "conteudo/personagens.json",
   "conteudo/biblioteca.json",
