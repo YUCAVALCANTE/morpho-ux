@@ -21,7 +21,9 @@ async function auditar(p, nome) {
   const v = await p.evaluate(async tags => (await axe.run(document, { runOnly: { type: 'tag', values: tags } })).violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`), TAGS);
   const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const pequenos = await p.evaluate(() => [...document.querySelectorAll('button,a,summary,input,select,[role=button],[role=tab]')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && (r.width < 24 || r.height < 24) && !e.closest('p, li, td, dd, figcaption') && !(e.tagName === 'INPUT' && e.closest('label')); }).map(e => (e.textContent || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30)));
-  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
+  // A página corta o que passa da borda (overflow-x: clip), então a rolagem não acusa texto cortado: confere os textos e botões um a um.
+  const cortados = await p.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main a, main button')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > document.documentElement.clientWidth + 1 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[aria-hidden=true], .visualmente-oculto') && ![...function* (x) { while ((x = x.parentElement)) yield x; }(e)].some(x => ['auto', 'scroll'].includes(getComputedStyle(x).overflowX)); }).map(e => (e.textContent || e.tagName).trim().slice(0, 40)));
+  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...cortados.map(x => `texto cortado na borda da tela: ${x}`), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`); erros.forEach(e => console.log('    ' + e));
 }
