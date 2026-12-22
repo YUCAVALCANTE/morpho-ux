@@ -1,0 +1,805 @@
+{
+  "id": "o-teste-que-contradiz",
+  "modulo": 11,
+  "titulo": {
+    "pt": "O teste que contradiz a hipótese",
+    "en": "The test that contradicts the hypothesis"
+  },
+  "resumo": {
+    "pt": "A diretora da Escola Aberta Jatobá tinha certeza: uma inscrição de página única seria muito melhor. A Luma testou as duas versões com dez pessoas cada. Os números chegaram, e não dizem exatamente o que se esperava.",
+    "en": "Escola Aberta Jatobá's director was sure: a single-page sign-up would be much better. Luma tested both versions with ten people each. The numbers are in, and they don't say quite what was expected."
+  },
+  "duracao": 16,
+  "conceitos": [
+    "teste-usabilidade",
+    "taxa-conclusao",
+    "erro-recuperavel",
+    "hipotese-testavel",
+    "amostra"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "luma",
+      "texto": {
+        "pt": "Testamos dois protótipos. O A é a inscrição em etapas, já com as mensagens novas. O B é a página única que a diretora pediu.",
+        "en": "We tested two prototypes. A is the step-by-step sign-up, with the new messages. B is the single page the director asked for."
+      }
+    },
+    {
+      "quem": "luma",
+      "texto": {
+        "pt": "No B, nove de dez concluíram. No A, oito. A diretora já quer anunciar que o B venceu.",
+        "en": "On B, nine out of ten finished. On A, eight. The director already wants to announce B won."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Um a mais em dez é pouco para dizer que um é melhor. Vamos calcular direito, ler os relatos e decidir o que dá para afirmar, e o que testar a seguir.",
+        "en": "One more out of ten is too little to say one is better. Let's calculate properly, read the accounts and decide what we can claim, and what to test next."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "O que os resultados permitem afirmar sobre os dois protótipos, e qual deve ser o próximo teste?",
+    "en": "What do the results allow us to claim about the two prototypes, and what should the next test be?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "luma",
+        "texto": {
+          "pt": "Hoje é dia de números, mas nada de fórmula difícil: divisão e bom senso. Antes, os termos.",
+          "en": "Today is about numbers, but nothing difficult: division and common sense. First, the terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Teste de usabilidade",
+            "en": "Usability test"
+          },
+          "simples": {
+            "pt": "Observar pessoas tentando cumprir tarefas reais num protótipo, medindo se conseguem, quanto tempo levam e onde erram. A equipe observa e não ajuda.",
+            "en": "Watching people try to complete real tasks in a prototype, measuring whether they succeed, how long they take and where they slip. The team watches and doesn't help."
+          },
+          "diaADia": {
+            "pt": "Entregar uma receita para alguém cozinhar e só observar onde a pessoa hesita.",
+            "en": "Handing someone a recipe to cook and only watching where they hesitate."
+          },
+          "naMissao": {
+            "pt": "Dez pessoas por protótipo, com a mesma tarefa: se inscrever na turma de sábado.",
+            "en": "Ten people per prototype, with the same task: sign up for the Saturday class."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Taxa de conclusão",
+            "en": "Completion rate"
+          },
+          "simples": {
+            "pt": "A parte das pessoas que concluiu a tarefa: quem concluiu dividido por quem tentou, geralmente em porcentagem.",
+            "en": "The share of people who completed the task: those who finished divided by those who tried, usually as a percentage."
+          },
+          "diaADia": {
+            "pt": "Se 3 de 4 amigos chegaram à festa sem se perder, a taxa é 75%.",
+            "en": "If 3 of 4 friends reached the party without getting lost, the rate is 75%."
+          },
+          "naMissao": {
+            "pt": "8 de 10 no protótipo A.",
+            "en": "8 of 10 on prototype A."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Erro recuperável",
+            "en": "Recoverable error"
+          },
+          "simples": {
+            "pt": "Um deslize que a própria pessoa percebe e corrige sem perder a tarefa.",
+            "en": "A slip the person notices and fixes without losing the task."
+          },
+          "diaADia": {
+            "pt": "Errar a senha, ver o aviso e digitar de novo.",
+            "en": "Getting the password wrong, seeing the notice and typing it again."
+          },
+          "naMissao": {
+            "pt": "No B, a página longa fez muita gente voltar para corrigir campos.",
+            "en": "On B, the long page made many people go back to fix fields."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Erro que bloqueia",
+            "en": "Blocking error"
+          },
+          "simples": {
+            "pt": "Um erro que faz a pessoa desistir, pedir ajuda ou terminar com o resultado errado.",
+            "en": "An error that makes the person give up, ask for help or finish with the wrong result."
+          },
+          "diaADia": {
+            "pt": "Pegar o ônibus errado e só perceber no ponto final.",
+            "en": "Taking the wrong bus and only noticing at the last stop."
+          },
+          "naMissao": {
+            "pt": "Inscrever-se na turma errada sem perceber.",
+            "en": "Signing up for the wrong class without noticing."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Amostra pequena e incerteza",
+            "en": "Small sample and uncertainty"
+          },
+          "simples": {
+            "pt": "Com poucas pessoas, uma ou duas a mais ou a menos mudam muito a porcentagem. Por isso, diferenças pequenas podem ser só acaso, e não provam que um é melhor.",
+            "en": "With few people, one or two more or fewer change the percentage a lot. So small differences may be just chance, and don't prove one is better."
+          },
+          "diaADia": {
+            "pt": "Jogar uma moeda dez vezes e tirar seis caras não prova que a moeda é viciada.",
+            "en": "Flipping a coin ten times and getting six heads doesn't prove it's rigged."
+          },
+          "naMissao": {
+            "pt": "9 de 10 contra 8 de 10 é uma pessoa de diferença.",
+            "en": "9 of 10 against 8 of 10 is a one-person difference."
+          }
+        },
+        {
+          "naEtapa": "proxima",
+          "termo": {
+            "pt": "Hipótese testável",
+            "en": "Testable hypothesis"
+          },
+          "simples": {
+            "pt": "Uma afirmação que um teste pode confirmar ou derrubar: o que mudar, para quem, e o que medir.",
+            "en": "A claim a test can confirm or overturn: what to change, for whom, and what to measure."
+          },
+          "diaADia": {
+            "pt": "\"Regar duas vezes por semana faz a planta dar mais folhas em um mês\" dá para conferir.",
+            "en": "\"Watering twice a week gives the plant more leaves in a month\" can be checked."
+          },
+          "naMissao": {
+            "pt": "Vamos escolher a próxima hipótese da Jatobá.",
+            "en": "We'll pick Jatobá's next hypothesis."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos aos números.",
+        "en": "Now you know the terms. On to the numbers."
+      },
+      "pistas": []
+    },
+    {
+      "id": "calculo",
+      "tipo": "metricas",
+      "modo": "lab",
+      "titulo": {
+        "pt": "Fazer as contas",
+        "en": "Doing the sums"
+      },
+      "instrucao": {
+        "pt": "Use os registros para calcular cada número. Escreva só o número; a vírgula vale como separador decimal.",
+        "en": "Use the records to calculate each number. Write just the number; a comma or a point both work as the decimal separator."
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Indicador",
+            "en": "Measure"
+          },
+          {
+            "pt": "A · em etapas",
+            "en": "A · steps"
+          },
+          {
+            "pt": "B · página única",
+            "en": "B · single page"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "Concluíram a inscrição",
+              "en": "Completed sign-up"
+            },
+            "8 / 10",
+            "9 / 10"
+          ],
+          [
+            {
+              "pt": "Erros recuperáveis (total)",
+              "en": "Recoverable errors (total)"
+            },
+            "6",
+            "13"
+          ],
+          [
+            {
+              "pt": "Erros que bloquearam",
+              "en": "Blocking errors"
+            },
+            "2",
+            "1"
+          ],
+          [
+            {
+              "pt": "Tempo mediano de quem concluiu",
+              "en": "Median time of those who finished"
+            },
+            "3 min 40 s",
+            "3 min 10 s"
+          ]
+        ]
+      },
+      "pergunta": {
+        "pt": "Calcule:",
+        "en": "Calculate:"
+      },
+      "campos": [
+        {
+          "id": "taxaA",
+          "rotulo": {
+            "pt": "Taxa de conclusão do A",
+            "en": "Completion rate of A"
+          },
+          "sufixo": "%",
+          "certo": 80,
+          "tolerancia": 0.5,
+          "dica": {
+            "pt": "Quem concluiu dividido por quem tentou, vezes 100.",
+            "en": "Those who finished divided by those who tried, times 100."
+          },
+          "fb": {
+            "pt": "8 de 10 concluíram: 8 ÷ 10 = 0,8, ou seja, 80%.",
+            "en": "8 of 10 finished: 8 ÷ 10 = 0.8, that is, 80%."
+          }
+        },
+        {
+          "id": "taxaB",
+          "rotulo": {
+            "pt": "Taxa de conclusão do B",
+            "en": "Completion rate of B"
+          },
+          "sufixo": "%",
+          "certo": 90,
+          "tolerancia": 0.5,
+          "dica": {
+            "pt": "A mesma conta, com os números do B.",
+            "en": "The same sum, with B's numbers."
+          },
+          "fb": {
+            "pt": "9 de 10: 90%.",
+            "en": "9 of 10: 90%."
+          }
+        },
+        {
+          "id": "dif",
+          "rotulo": {
+            "pt": "Diferença entre as taxas, em pontos percentuais",
+            "en": "Difference between the rates, in percentage points"
+          },
+          "certo": 10,
+          "tolerancia": 0.5,
+          "dica": {
+            "pt": "Uma taxa menos a outra.",
+            "en": "One rate minus the other."
+          },
+          "fb": {
+            "pt": "90 − 80 = 10 pontos percentuais. Em pessoas, é uma só.",
+            "en": "90 − 80 = 10 percentage points. In people, it's just one."
+          }
+        },
+        {
+          "id": "errA",
+          "rotulo": {
+            "pt": "Erros recuperáveis por participante no A",
+            "en": "Recoverable errors per participant on A"
+          },
+          "certo": 0.6,
+          "tolerancia": 0.05,
+          "dica": {
+            "pt": "Total de erros recuperáveis dividido pelas 10 pessoas.",
+            "en": "Total recoverable errors divided by the 10 people."
+          },
+          "fb": {
+            "pt": "6 ÷ 10 = 0,6 erro por pessoa.",
+            "en": "6 ÷ 10 = 0.6 errors per person."
+          }
+        },
+        {
+          "id": "errB",
+          "rotulo": {
+            "pt": "Erros recuperáveis por participante no B",
+            "en": "Recoverable errors per participant on B"
+          },
+          "certo": 1.3,
+          "tolerancia": 0.05,
+          "dica": {
+            "pt": "A mesma conta, com os números do B.",
+            "en": "The same sum, with B's numbers."
+          },
+          "fb": {
+            "pt": "13 ÷ 10 = 1,3 erro por pessoa: mais que o dobro do A.",
+            "en": "13 ÷ 10 = 1.3 errors per person: more than double A."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "O B tem uma pessoa a mais concluindo e é meio minuto mais rápido, mas tem mais que o dobro de erros recuperáveis. Os números não apontam todos para o mesmo lado.",
+        "en": "B has one more person finishing and is half a minute faster, but has more than double the recoverable errors. The numbers don't all point the same way."
+      },
+      "pistas": [
+        {
+          "pt": "Taxa é parte dividido pelo todo. Erros por participante é o total dividido por 10.",
+          "en": "A rate is part divided by whole. Errors per participant is the total divided by 10."
+        },
+        {
+          "pt": "Exemplo parcial: a taxa do A é 80%, porque 8 ÷ 10 = 0,8.",
+          "en": "Partial example: A's rate is 80%, because 8 ÷ 10 = 0.8."
+        },
+        {
+          "pt": "A: 80%. B: 90%. Diferença: 10. Erros por pessoa: A 0,6 e B 1,3.",
+          "en": "A: 80%. B: 90%. Difference: 10. Errors per person: A 0.6 and B 1.3."
+        }
+      ]
+    },
+    {
+      "id": "erros",
+      "tipo": "classificar",
+      "modo": "lab",
+      "titulo": {
+        "pt": "Que tipo de erro foi esse?",
+        "en": "What kind of error was that?"
+      },
+      "instrucao": {
+        "pt": "A Luma anotou erros observados nos dois protótipos. Classifique cada um.",
+        "en": "Luma noted errors observed on both prototypes. Classify each one."
+      },
+      "categorias": [
+        {
+          "id": "recuperavel",
+          "nome": {
+            "pt": "Erro recuperável",
+            "en": "Recoverable error"
+          }
+        },
+        {
+          "id": "bloqueia",
+          "nome": {
+            "pt": "Erro que bloqueia",
+            "en": "Blocking error"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "B: esqueceu o DDD, viu a mensagem no campo e corrigiu.",
+            "en": "B: forgot the area code, saw the field message and fixed it."
+          },
+          "certo": "recuperavel",
+          "fb": {
+            "pt": "Percebeu e corrigiu sozinho, sem perder a tarefa.",
+            "en": "Noticed and fixed it alone, without losing the task."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A: não achou a turma de sábado e pediu ajuda.",
+            "en": "A: couldn't find the Saturday class and asked for help."
+          },
+          "certo": "bloqueia",
+          "fb": {
+            "pt": "Precisou de ajuda para seguir: bloqueou.",
+            "en": "Needed help to continue: blocked."
+          }
+        },
+        {
+          "texto": {
+            "pt": "B: rolou até o fim, viu que faltava a data de nascimento e subiu para preencher.",
+            "en": "B: scrolled to the end, saw the date of birth was missing and went back up to fill it in."
+          },
+          "certo": "recuperavel",
+          "fb": {
+            "pt": "Deu trabalho, mas concluiu. É esse tipo que se acumula na página única.",
+            "en": "It took effort, but they finished. This is the kind that piles up on the single page."
+          }
+        },
+        {
+          "texto": {
+            "pt": "B: terminou inscrita na turma errada sem perceber.",
+            "en": "B: ended up signed up for the wrong class without noticing."
+          },
+          "certo": "bloqueia",
+          "fb": {
+            "pt": "Concluiu, mas com o resultado errado. Conta como erro grave, mesmo entrando na taxa de conclusão.",
+            "en": "Finished, but with the wrong result. It counts as serious, even though it's in the completion rate."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A: tocou em \"Voltar\" sem querer e retomou do mesmo ponto.",
+            "en": "A: tapped \"Back\" by accident and resumed from the same point."
+          },
+          "certo": "recuperavel",
+          "fb": {
+            "pt": "O fluxo deixou voltar sem perder nada.",
+            "en": "The flow allowed going back without losing anything."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Repare na pessoa do B que se inscreveu na turma errada: ela conta como \"concluiu\" na taxa de 90%. Taxa de conclusão sozinha esconde isso.",
+        "en": "Notice the person on B who signed up for the wrong class: they count as \"finished\" in the 90% rate. Completion rate alone hides that."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte: a pessoa conseguiu continuar sozinha e chegar ao resultado certo?",
+          "en": "Ask: could the person continue alone and reach the right result?"
+        },
+        {
+          "pt": "Exemplo parcial: corrigir o DDD é recuperável; pedir ajuda bloqueia.",
+          "en": "Partial example: fixing the area code is recoverable; asking for help is blocking."
+        },
+        {
+          "pt": "Recuperáveis: o DDD, a data de nascimento e o \"Voltar\". Bloqueiam: pedir ajuda e a turma errada.",
+          "en": "Recoverable: area code, date of birth and \"Back\". Blocking: asking for help and the wrong class."
+        }
+      ]
+    },
+    {
+      "id": "leitura",
+      "tipo": "evidencia",
+      "modo": "lab",
+      "titulo": {
+        "pt": "O que dá para afirmar",
+        "en": "What we can claim"
+      },
+      "instrucao": {
+        "pt": "Leia os relatos e escolha o que a equipe pode afirmar para a diretora.",
+        "en": "Read the accounts and pick what the team can tell the director."
+      },
+      "relatos": [
+        {
+          "id": "a",
+          "tela": {
+            "pt": "A",
+            "en": "A"
+          },
+          "texto": {
+            "pt": "\"Gostei de ver em que passo eu estava.\"",
+            "en": "\"I liked seeing which step I was on.\""
+          }
+        },
+        {
+          "id": "b",
+          "tela": {
+            "pt": "B",
+            "en": "B"
+          },
+          "texto": {
+            "pt": "\"É rápido, mas fiquei subindo e descendo para achar o que faltava.\"",
+            "en": "\"It's quick, but I kept scrolling up and down to find what was missing.\""
+          }
+        },
+        {
+          "id": "b",
+          "tela": {
+            "pt": "B",
+            "en": "B"
+          },
+          "texto": {
+            "pt": "\"Não tenho certeza se escolhi a turma certa.\"",
+            "en": "\"I'm not sure I chose the right class.\""
+          }
+        }
+      ],
+      "pergunta": {
+        "pt": "O que a equipe pode afirmar?",
+        "en": "What can the team claim?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "O B é melhor: 90% contra 80%.",
+            "en": "B is better: 90% against 80%."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "É uma pessoa de diferença em dez. Com amostra tão pequena, isso pode ser acaso. E o B tem mais que o dobro de erros recuperáveis e uma inscrição na turma errada.",
+            "en": "It's a one-person difference in ten. With such a small sample, that may be chance. And B has more than double the recoverable errors and one wrong-class sign-up."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A diferença de conclusão (uma pessoa em dez) não prova que um é superior. O B parece mais rápido, mas gera mais erros recuperáveis e houve uma inscrição na turma errada. Precisamos de um teste que mire esses erros antes de decidir.",
+            "en": "The completion difference (one person in ten) doesn't prove either is superior. B seems faster, but causes more recoverable errors and there was one wrong-class sign-up. We need a test targeting those errors before deciding."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Você usou todos os números, respeitou o limite da amostra e transformou a dúvida em próximo passo.",
+            "en": "Yes. You used all the numbers, respected the sample's limit and turned the doubt into a next step."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O teste não serviu para nada, porque deu quase empate.",
+            "en": "The test was useless, because it was almost a tie."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "O teste mostrou muito: onde cada versão faz as pessoas errarem. Só não mostrou um vencedor.",
+            "en": "The test showed a lot: where each version makes people slip. It just didn't show a winner."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Um bom relatório de teste não escolhe automaticamente a maior taxa. Ele diz o que os dados mostram, o que não mostram e o que testar em seguida.",
+        "en": "A good test report doesn't automatically pick the highest rate. It says what the data shows, what it doesn't and what to test next."
+      },
+      "pistas": [
+        {
+          "pt": "Quantas pessoas de diferença há entre 8 de 10 e 9 de 10?",
+          "en": "How many people apart are 8 of 10 and 9 of 10?"
+        },
+        {
+          "pt": "Exemplo parcial: a boa afirmação cita a diferença pequena e os erros do B.",
+          "en": "Partial example: the good claim mentions the small difference and B's errors."
+        },
+        {
+          "pt": "É a afirmação que diz que a diferença não prova superioridade e propõe um teste focado nos erros.",
+          "en": "It's the claim that says the difference doesn't prove superiority and proposes a test focused on the errors."
+        }
+      ]
+    },
+    {
+      "id": "proxima",
+      "tipo": "evidencia",
+      "modo": "studio",
+      "titulo": {
+        "pt": "A próxima hipótese",
+        "en": "The next hypothesis"
+      },
+      "instrucao": {
+        "pt": "Escolha a próxima hipótese que a equipe vai testar.",
+        "en": "Pick the next hypothesis the team will test."
+      },
+      "pergunta": {
+        "pt": "Qual hipótese é testável e responde ao que o teste mostrou?",
+        "en": "Which hypothesis is testable and answers what the test showed?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "A página única é mais moderna e as pessoas vão preferir.",
+            "en": "The single page is more modern and people will prefer it."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "\"Moderna\" e \"preferir\" não dizem o que medir, nem respondem aos erros observados.",
+            "en": "\"Modern\" and \"prefer\" don't say what to measure, nor address the errors observed."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Na página única, agrupar os campos em três blocos com títulos e mostrar um resumo da turma antes de confirmar vai reduzir os erros recuperáveis por participante e eliminar inscrições na turma errada, sem reduzir a taxa de conclusão. Testar com 10 pessoas que usam celular.",
+            "en": "On the single page, grouping fields into three titled blocks and showing a class summary before confirming will reduce recoverable errors per participant and eliminate wrong-class sign-ups, without lowering completion. Test with 10 phone users."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Diz o que muda, para quem e o que medir, e cada parte responde a um problema observado.",
+            "en": "Yes. It says what changes, for whom and what to measure, and each part answers an observed problem."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Testar de novo as mesmas duas versões até alguma ganhar.",
+            "en": "Test the same two versions again until one wins."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Repetir até dar o resultado desejado não é teste, é procurar confirmação. E não ataca os erros encontrados.",
+            "en": "Repeating until you get the desired result isn't testing, it's seeking confirmation. And it doesn't tackle the errors found."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "A próxima rodada vai mirar exatamente o que este teste revelou. É assim que a metamorfose acontece: em iterações, não num salto.",
+        "en": "The next round will target exactly what this test revealed. That's how metamorphosis happens: in iterations, not in one leap."
+      },
+      "pistas": [
+        {
+          "pt": "Uma hipótese testável diz o que muda, para quem e o que medir.",
+          "en": "A testable hypothesis says what changes, for whom and what to measure."
+        },
+        {
+          "pt": "Exemplo parcial: a boa hipótese mira os erros recuperáveis e a turma errada.",
+          "en": "Partial example: the good hypothesis targets the recoverable errors and the wrong class."
+        },
+        {
+          "pt": "É a hipótese dos três blocos com resumo antes de confirmar, testada com 10 pessoas no celular.",
+          "en": "It's the hypothesis about three blocks with a summary before confirming, tested with 10 phone users."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o novo cardápio",
+      "en": "A new case: the new menu"
+    },
+    "fala": {
+      "quem": "luma",
+      "texto": {
+        "pt": "O restaurante popular testou dois cardápios com seis pessoas cada. No novo, 5 de 6 fizeram o pedido; no antigo, 4 de 6. O dono quer trocar amanhã. O que você diz?",
+        "en": "The community restaurant tested two menus with six people each. On the new one, 5 of 6 placed an order; on the old, 4 of 6. The owner wants to switch tomorrow. What do you say?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha a resposta.",
+      "en": "Pick the answer."
+    },
+    "tabela": {
+      "cabecalho": [
+        {
+          "pt": "Indicador",
+          "en": "Measure"
+        },
+        {
+          "pt": "Antigo",
+          "en": "Old"
+        },
+        {
+          "pt": "Novo",
+          "en": "New"
+        }
+      ],
+      "linhas": [
+        [
+          {
+            "pt": "Fizeram o pedido",
+            "en": "Placed an order"
+          },
+          "4 / 6",
+          "5 / 6"
+        ],
+        [
+          {
+            "pt": "Pediram ajuda ao atendente",
+            "en": "Asked staff for help"
+          },
+          "1",
+          "3"
+        ]
+      ]
+    },
+    "pergunta": {
+      "pt": "O que você diz ao dono?",
+      "en": "What do you tell the owner?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Troque: o novo teve 83% contra 67%.",
+          "en": "Switch: the new one got 83% against 67%."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "São 16 pontos, mas é uma pessoa em seis. E o novo fez três pessoas pedirem ajuda.",
+          "en": "That's 16 points, but it's one person in six. And the new one made three people ask for help."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A diferença é de uma pessoa em seis, e o novo gerou mais pedidos de ajuda. Antes de trocar, vale entender onde as pessoas pediram ajuda e testar de novo essa parte.",
+          "en": "The difference is one person in six, and the new one caused more requests for help. Before switching, it's worth understanding where people asked for help and testing that part again."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Você não se deixou levar pela porcentagem e olhou o indicador que aponta problema.",
+          "en": "Yes. You weren't carried away by the percentage and looked at the measure that signals a problem."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Não troque, porque testes com seis pessoas não valem nada.",
+          "en": "Don't switch, because six-person tests are worthless."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Seis pessoas já mostram onde há dificuldade. O cuidado é não declarar vencedor, não descartar o teste.",
+          "en": "Six people already show where there's difficulty. The care is not to declare a winner, not to discard the test."
+        },
+        "parcial": true
+      }
+    ],
+    "concluido": {
+      "pt": "Mesmo raciocínio, outro serviço: diferenças pequenas em amostras pequenas pedem cautela, e os erros mostram o caminho.",
+      "en": "Same reasoning, another service: small differences in small samples call for caution, and the errors show the way."
+    },
+    "pistas": [
+      {
+        "pt": "Quantas pessoas de diferença há? E o que diz a linha dos pedidos de ajuda?",
+        "en": "How many people apart are they? And what does the help-requests row say?"
+      },
+      {
+        "pt": "Exemplo parcial: a boa resposta lembra que é uma pessoa em seis.",
+        "en": "Partial example: the good answer recalls it's one person in six."
+      },
+      {
+        "pt": "É a resposta que propõe entender os pedidos de ajuda e testar de novo.",
+        "en": "It's the answer that proposes understanding the help requests and testing again."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que vai no relatório do teste?",
+      "en": "What goes into the test report?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "O protótipo B venceu com 90%.",
+          "en": "Prototype B won with 90%."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "A diferença não sustenta \"venceu\", e o relatório esconderia os erros do B.",
+          "en": "The difference doesn't support \"won\", and the report would hide B's errors."
+        }
+      },
+      {
+        "texto": {
+          "pt": "As métricas (80% e 90%; 0,6 e 1,3 erros recuperáveis por pessoa; bloqueios), os relatos, o limite da amostra de dez pessoas por versão, a conclusão de que a diferença não prova superioridade e a próxima hipótese a testar.",
+          "en": "The metrics (80% and 90%; 0.6 and 1.3 recoverable errors per person; blocks), the accounts, the ten-per-version sample limit, the conclusion that the difference doesn't prove superiority and the next hypothesis to test."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Quem ler pode refazer as contas, entender a dúvida e acompanhar a próxima rodada.",
+          "en": "Yes. Readers can redo the sums, understand the doubt and follow the next round."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Os dois protótipos são iguais.",
+          "en": "Both prototypes are the same."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Eles diferem em erros e em tempo. \"Não provar diferença na conclusão\" não é o mesmo que \"são iguais\".",
+          "en": "They differ in errors and time. \"Not proving a difference in completion\" isn't the same as \"they're equal\"."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "A Escola Aberta Jatobá, os participantes e os registros são fictícios e simulados. Com dez pessoas por versão, os números servem para achar problemas e orientar o próximo teste, não para medir com precisão o comportamento de todo o público.",
+      "en": "Escola Aberta Jatobá, participants and records are fictional and simulated. With ten people per version, the numbers help find problems and guide the next test, not precisely measure the whole audience's behaviour."
+    }
+  },
+  "fecho": {
+    "quem": "luma",
+    "texto": {
+      "pt": "Teste bom não é o que confirma a nossa ideia. É o que nos ensina algo que a gente não sabia.",
+      "en": "A good test isn't one that confirms our idea. It's one that teaches us something we didn't know."
+    }
+  }
+}

@@ -56,6 +56,60 @@ PAGINAS = {
         "h1": "Acessibilidade digital e WCAG, na prática",
         "busca": "acessibilidade digital",
     },
+    "perguntas-que-nao-empurram": {
+        "endereco": "pesquisa-com-usuarios",
+        "titulo": "Pesquisa com usuários e entrevistas: exercício grátis",
+        "h1": "Pesquisa com usuários e entrevistas, na prática",
+        "busca": "pesquisa com usuários",
+    },
+    "inscricao-que-ninguem-termina": {
+        "endereco": "jornada-do-usuario",
+        "titulo": "Jornada do usuário e definição do problema: exercício grátis",
+        "h1": "Jornada do usuário e definição do problema, na prática",
+        "busca": "jornada do usuário",
+    },
+    "da-tela-grande-para-o-bolso": {
+        "endereco": "design-responsivo",
+        "titulo": "Design responsivo, tipografia e reflow: exercício grátis",
+        "h1": "Design responsivo e tipografia, na prática",
+        "busca": "design responsivo",
+    },
+    "um-botao-tres-jeitos": {
+        "endereco": "design-system",
+        "titulo": "Design system e estados de componentes: exercício grátis",
+        "h1": "Design system e estados de componentes, na prática",
+        "busca": "design system",
+    },
+    "entrar-errar-e-voltar": {
+        "endereco": "prototipagem-e-ux-writing",
+        "titulo": "Prototipagem e UX writing: exercício grátis",
+        "h1": "Prototipagem e mensagens de erro, na prática",
+        "busca": "prototipagem",
+    },
+    "o-painel-que-ninguem-entende": {
+        "endereco": "avaliacao-heuristica",
+        "titulo": "Avaliação heurística de Nielsen: exercício grátis",
+        "h1": "Avaliação heurística, na prática",
+        "busca": "avaliação heurística",
+    },
+    "o-teste-que-contradiz": {
+        "endereco": "teste-de-usabilidade",
+        "titulo": "Teste de usabilidade e métricas: exercício grátis",
+        "h1": "Teste de usabilidade e métricas, na prática",
+        "busca": "teste de usabilidade",
+    },
+    "entrega-que-se-explica": {
+        "endereco": "handoff-de-design",
+        "titulo": "Handoff de design e critérios de aceitação: exercício grátis",
+        "h1": "Handoff de design e critérios de aceitação, na prática",
+        "busca": "handoff de design",
+    },
+    "servico-para-todos": {
+        "endereco": "projeto-final-de-ux",
+        "titulo": "Projeto final de UX com rubrica: guia grátis",
+        "h1": "Projeto final de UX para o portfólio",
+        "busca": "projeto de UX para portfólio",
+    },
 }
 
 AUTOR = {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"}

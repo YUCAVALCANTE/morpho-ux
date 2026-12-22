@@ -13,7 +13,7 @@ export function etapa(ctx, def) {
     if (cels.length) blocos.push(h('div', { class: 'telas-lado wf-comparar' }, cels));
   }
   if (def.tabela) {
-    blocos.push(h('div', { class: 'evid-tabela' },
+    blocos.push(h('div', { class: 'evid-tabela', tabindex: '0', role: 'region', 'aria-label': L('Tabela (role para o lado se precisar)', 'Table (scroll sideways if needed)') },
       tabela(def.tabela.cabecalho.map(tx), def.tabela.linhas.map(l => l.map(tx)), L('Registros dos testes (dados simulados)', 'Test records (simulated data)'))));
   }
   if (def.relatos?.length) {

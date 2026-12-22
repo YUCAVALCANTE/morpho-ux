@@ -41,7 +41,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
 
   const bancada = h('section', { class: 'bancada', 'aria-labelledby': 'titulo-etapa' });
   const caixaPistas = h('div', { class: 'pistas' });
-  const listaRegistro = h('ol', { class: 'registro-lista' }, h('li', { class: 'vazio' }, t('registroVazio')));
+  const listaRegistro = h('ol', { class: 'registro-lista', tabindex: '0', 'aria-label': t('registro') }, h('li', { class: 'vazio' }, t('registroVazio')));
   const lateral = h('aside', { class: 'lateral', 'aria-label': t('pergunta') },
     h('section', { class: 'cartao-lateral pergunta' }, h('h2', {}, t('pergunta')), h('p', {}, tx(def.pergunta))),
     h('section', { class: 'cartao-lateral' }, h('h2', {}, ic('luz'), t('pistas')), caixaPistas),

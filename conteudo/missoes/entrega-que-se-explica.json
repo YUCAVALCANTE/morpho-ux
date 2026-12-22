@@ -1,0 +1,714 @@
+{
+  "id": "entrega-que-se-explica",
+  "modulo": 12,
+  "titulo": {
+    "pt": "A entrega que se explica",
+    "en": "A delivery that explains itself"
+  },
+  "resumo": {
+    "pt": "A inscrição da Escola Aberta Jatobá passou por pesquisa, síntese, protótipo e teste. Agora a equipe de desenvolvimento vai construir. A entrega precisa explicar cada decisão, dizer quando algo está pronto e assumir o que ainda é risco.",
+    "en": "Escola Aberta Jatobá's sign-up went through research, synthesis, prototype and test. Now the development team will build it. The delivery must explain each decision, say when something is done and own what is still a risk."
+  },
+  "duracao": 15,
+  "conceitos": [
+    "iteracao",
+    "handoff",
+    "criterio-aceitacao",
+    "rastreabilidade"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Chegamos ao fim de uma volta inteira com a Jatobá. A equipe de desenvolvimento entra amanhã e não participou de nada até aqui.",
+        "en": "We've reached the end of a full loop with Jatobá. The development team starts tomorrow and wasn't part of anything so far."
+      }
+    },
+    {
+      "quem": "nilo",
+      "texto": {
+        "pt": "Se a gente mandar só as telas, eles vão ter que adivinhar o porquê de cada coisa. E o que não tem porquê costuma ser a primeira coisa a ser cortada.",
+        "en": "If we send only the screens, they'll have to guess the why of everything. And what has no why tends to be the first thing cut."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Vamos montar uma entrega que se explica: do problema ao teste, com critérios claros e os riscos à vista.",
+        "en": "Let's build a delivery that explains itself: from problem to test, with clear criteria and the risks in view."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Como entregar a inscrição revisada para que quem vai construir entenda cada decisão, saiba quando está pronto e conheça os riscos?",
+    "en": "How do we deliver the revised sign-up so the builders understand each decision, know when it's done and know the risks?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Entregar também é design: quem recebe é uma pessoa usuária do nosso trabalho. Primeiro, os termos.",
+          "en": "Delivering is design too: whoever receives it is a user of our work. First, the terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Iteração",
+            "en": "Iteration"
+          },
+          "simples": {
+            "pt": "Cada volta do ciclo de propor, testar e revisar. Uma solução melhora em iterações, não num salto só.",
+            "en": "Each loop of proposing, testing and revising. A solution improves in iterations, not in one leap."
+          },
+          "diaADia": {
+            "pt": "Uma receita que melhora a cada vez que você cozinha e anota o que mudar.",
+            "en": "A recipe that improves each time you cook it and note what to change."
+          },
+          "naMissao": {
+            "pt": "A inscrição está na segunda iteração: testada, revisada e pronta para construir.",
+            "en": "The sign-up is on its second iteration: tested, revised and ready to build."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Handoff",
+            "en": "Handoff"
+          },
+          "simples": {
+            "pt": "A passagem do projeto para quem vai construir, com fluxo, componentes, critérios e decisões explicadas.",
+            "en": "Passing the project to the builders, with flow, components, criteria and decisions explained."
+          },
+          "diaADia": {
+            "pt": "Na troca de turno do hospital, a enfermeira conta ao colega o que aconteceu com cada paciente.",
+            "en": "At a hospital shift change, the nurse tells a colleague what happened with each patient."
+          },
+          "naMissao": {
+            "pt": "Vamos preparar o handoff da inscrição.",
+            "en": "We'll prepare the sign-up handoff."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Rastreabilidade",
+            "en": "Traceability"
+          },
+          "simples": {
+            "pt": "Poder seguir cada decisão de volta até o problema e a evidência, e para a frente até o teste que a conferiu.",
+            "en": "Being able to follow each decision back to the problem and evidence, and forward to the test that checked it."
+          },
+          "diaADia": {
+            "pt": "A nota fiscal liga o produto à loja, à data e ao preço.",
+            "en": "A receipt links the product to the shop, the date and the price."
+          },
+          "naMissao": {
+            "pt": "Problema → evidência → decisão → protótipo → teste.",
+            "en": "Problem → evidence → decision → prototype → test."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Critério de aceitação verificável",
+            "en": "Checkable acceptance criterion"
+          },
+          "simples": {
+            "pt": "Uma condição que diz quando uma parte está pronta e que qualquer pessoa consegue conferir: passou ou não passou.",
+            "en": "A condition that says when a part is done and that anyone can check: pass or fail."
+          },
+          "diaADia": {
+            "pt": "\"O bolo está pronto quando o palito sai limpo.\"",
+            "en": "\"The cake is done when the skewer comes out clean.\""
+          },
+          "naMissao": {
+            "pt": "\"Ao confirmar, a tela mostra o nome da turma, o dia e o horário.\"",
+            "en": "\"On confirming, the screen shows the class name, day and time.\""
+          }
+        },
+        {
+          "termo": {
+            "pt": "Critério vago",
+            "en": "Vague criterion"
+          },
+          "simples": {
+            "pt": "Uma frase que parece um critério, mas não dá para conferir, porque depende de opinião: \"intuitivo\", \"bonito\", \"rápido\".",
+            "en": "A sentence that looks like a criterion but can't be checked, because it depends on opinion: \"intuitive\", \"pretty\", \"fast\"."
+          },
+          "diaADia": {
+            "pt": "\"O bolo tem que ficar gostoso\": cada um acha uma coisa.",
+            "en": "\"The cake must be tasty\": everyone thinks something different."
+          },
+          "naMissao": {
+            "pt": "\"A inscrição deve ser intuitiva.\"",
+            "en": "\"Sign-up should be intuitive.\""
+          }
+        },
+        {
+          "naEtapa": "riscos",
+          "termo": {
+            "pt": "Risco",
+            "en": "Risk"
+          },
+          "simples": {
+            "pt": "Algo que pode dar errado ou que ainda não sabemos, dito com franqueza, com o que fazer a respeito.",
+            "en": "Something that might go wrong or that we don't know yet, stated frankly, with what to do about it."
+          },
+          "diaADia": {
+            "pt": "A previsão diz 40% de chance de chuva: você leva o guarda-chuva.",
+            "en": "The forecast says 40% chance of rain: you take the umbrella."
+          },
+          "naMissao": {
+            "pt": "A versão nova ainda não foi testada com leitor de tela.",
+            "en": "The new version hasn't been tested with a screen reader yet."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos montar a linha que liga tudo.",
+        "en": "Now you know the terms. Let's build the line that connects everything."
+      },
+      "pistas": []
+    },
+    {
+      "id": "cadeia",
+      "tipo": "ordenar",
+      "modo": "studio",
+      "visual": "cadeia",
+      "titulo": {
+        "pt": "Do problema ao teste",
+        "en": "From problem to test"
+      },
+      "instrucao": {
+        "pt": "Estes são os elos da principal decisão da inscrição. Ponha na ordem em que um leva ao outro.",
+        "en": "These are the links of the sign-up's main decision. Put them in the order in which each leads to the next."
+      },
+      "rotuloPrevia": {
+        "pt": "A linha da decisão",
+        "en": "The decision line"
+      },
+      "itens": [
+        {
+          "id": "problema",
+          "nivel": 1,
+          "nome": {
+            "pt": "Problema",
+            "en": "Problem"
+          },
+          "desc": {
+            "pt": "Quem se inscreve não tem certeza de quando terminou; só 33 de 100 concluem.",
+            "en": "People signing up aren't sure when they're done; only 33 of 100 finish."
+          },
+          "fb": {
+            "pt": "Tudo começa no problema.",
+            "en": "Everything starts with the problem."
+          }
+        },
+        {
+          "id": "evidencia",
+          "nivel": 2,
+          "nome": {
+            "pt": "Evidência",
+            "en": "Evidence"
+          },
+          "desc": {
+            "pt": "Relatos da Bia e do Caio; registro de abandono por etapa.",
+            "en": "Bia's and Caio's accounts; drop-off record per stage."
+          },
+          "fb": {
+            "pt": "A evidência sustenta o problema e vem antes da decisão.",
+            "en": "Evidence supports the problem and comes before the decision."
+          }
+        },
+        {
+          "id": "decisao",
+          "nivel": 3,
+          "nome": {
+            "pt": "Decisão",
+            "en": "Decision"
+          },
+          "desc": {
+            "pt": "Tela final que diz com todas as letras: inscrição confirmada, com turma, dia e horário.",
+            "en": "A final screen that says plainly: sign-up confirmed, with class, day and time."
+          },
+          "fb": {
+            "pt": "A decisão responde à evidência.",
+            "en": "The decision answers the evidence."
+          }
+        },
+        {
+          "id": "prototipo",
+          "nivel": 4,
+          "nome": {
+            "pt": "Protótipo",
+            "en": "Prototype"
+          },
+          "desc": {
+            "pt": "Fluxo clicável com a tela de confirmação e os desvios.",
+            "en": "Clickable flow with the confirmation screen and the detours."
+          },
+          "fb": {
+            "pt": "O protótipo materializa a decisão para poder testá-la.",
+            "en": "The prototype materialises the decision so it can be tested."
+          }
+        },
+        {
+          "id": "teste",
+          "nivel": 5,
+          "nome": {
+            "pt": "Teste",
+            "en": "Test"
+          },
+          "desc": {
+            "pt": "10 pessoas por versão; ninguém do A ficou em dúvida se terminou.",
+            "en": "10 people per version; nobody on A was unsure whether they'd finished."
+          },
+          "fb": {
+            "pt": "O teste confere o protótipo.",
+            "en": "The test checks the prototype."
+          }
+        },
+        {
+          "id": "proximo",
+          "nivel": 6,
+          "nome": {
+            "pt": "Próximo passo",
+            "en": "Next step"
+          },
+          "desc": {
+            "pt": "Testar com leitor de tela e com quem está sem e-mail.",
+            "en": "Test with a screen reader and with people without email."
+          },
+          "fb": {
+            "pt": "O próximo passo vem do que o teste ainda não cobriu.",
+            "en": "The next step comes from what the test didn't cover yet."
+          }
+        }
+      ],
+      "inicial": [
+        "decisao",
+        "problema",
+        "teste",
+        "evidencia",
+        "proximo",
+        "prototipo"
+      ],
+      "concluido": {
+        "pt": "Com essa linha, qualquer pessoa entende por que a tela de confirmação existe. Se alguém propuser tirá-la, a conversa começa pela evidência, não pelo gosto.",
+        "en": "With this line, anyone understands why the confirmation screen exists. If someone proposes removing it, the conversation starts from the evidence, not taste."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte para cada elo: ele depende de qual outro para existir?",
+          "en": "Ask of each link: which other one does it depend on to exist?"
+        },
+        {
+          "pt": "Exemplo parcial: começa no problema e na evidência; termina no teste e no próximo passo.",
+          "en": "Partial example: it starts with the problem and the evidence; it ends with the test and the next step."
+        },
+        {
+          "pt": "Problema, evidência, decisão, protótipo, teste, próximo passo.",
+          "en": "Problem, evidence, decision, prototype, test, next step."
+        }
+      ]
+    },
+    {
+      "id": "criterios",
+      "tipo": "classificar",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Quando está pronto?",
+        "en": "When is it done?"
+      },
+      "instrucao": {
+        "pt": "Estas frases foram propostas como critérios de aceitação. Separe as que dá para verificar das vagas.",
+        "en": "These sentences were proposed as acceptance criteria. Separate the checkable ones from the vague ones."
+      },
+      "categorias": [
+        {
+          "id": "verificavel",
+          "nome": {
+            "pt": "Verificável",
+            "en": "Checkable"
+          }
+        },
+        {
+          "id": "vago",
+          "nome": {
+            "pt": "Vago",
+            "en": "Vague"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "Ao confirmar, a tela mostra o nome da turma, o dia e o horário.",
+            "en": "On confirming, the screen shows the class name, day and time."
+          },
+          "certo": "verificavel",
+          "fb": {
+            "pt": "Dá para olhar a tela e conferir os três itens.",
+            "en": "You can look at the screen and check all three items."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A inscrição deve ser intuitiva.",
+            "en": "Sign-up should be intuitive."
+          },
+          "certo": "vago",
+          "fb": {
+            "pt": "\"Intuitiva\" para quem? Melhor: \"8 de 10 participantes concluem sem ajuda\".",
+            "en": "\"Intuitive\" for whom? Better: \"8 of 10 participants finish without help\"."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Todos os campos têm rótulo visível e mensagem de erro que diz como corrigir.",
+            "en": "Every field has a visible label and an error message that says how to fix it."
+          },
+          "certo": "verificavel",
+          "fb": {
+            "pt": "Dá para percorrer campo por campo e conferir.",
+            "en": "You can go field by field and check."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O botão \"Confirmar inscrição\" mostra \"Enviando…\" e não aceita um segundo toque enquanto espera.",
+            "en": "The \"Confirm sign-up\" button shows \"Sending…\" and ignores a second tap while waiting."
+          },
+          "certo": "verificavel",
+          "fb": {
+            "pt": "Um teste simples confirma o estado de carregando.",
+            "en": "A simple test confirms the loading state."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O visual deve ser moderno e agradável.",
+            "en": "The look should be modern and pleasant."
+          },
+          "certo": "vago",
+          "fb": {
+            "pt": "Depende de gosto. Não diz quando está pronto.",
+            "en": "It depends on taste. It doesn't say when it's done."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Dá para completar a inscrição inteira só com o teclado, com o foco sempre visível.",
+            "en": "The whole sign-up can be completed with the keyboard only, with focus always visible."
+          },
+          "certo": "verificavel",
+          "fb": {
+            "pt": "Qualquer pessoa da equipe consegue testar com a tecla Tab.",
+            "en": "Anyone on the team can test it with the Tab key."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Critérios verificáveis encerram discussões: passou ou não passou. Os vagos podem virar verificáveis, como \"8 de 10 concluem sem ajuda\".",
+        "en": "Checkable criteria settle discussions: pass or fail. Vague ones can become checkable, such as \"8 of 10 finish without help\"."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte: duas pessoas diferentes chegariam à mesma resposta ao conferir?",
+          "en": "Ask: would two different people reach the same answer when checking?"
+        },
+        {
+          "pt": "Exemplo parcial: \"mostra turma, dia e horário\" é verificável; \"intuitiva\" é vago.",
+          "en": "Partial example: \"shows class, day and time\" is checkable; \"intuitive\" is vague."
+        },
+        {
+          "pt": "Vagos: \"intuitiva\" e \"moderno e agradável\". Os outros quatro são verificáveis.",
+          "en": "Vague: \"intuitive\" and \"modern and pleasant\". The other four are checkable."
+        }
+      ]
+    },
+    {
+      "id": "documentacao",
+      "tipo": "evidencia",
+      "modo": "studio",
+      "titulo": {
+        "pt": "A ficha do componente",
+        "en": "The component sheet"
+      },
+      "instrucao": {
+        "pt": "Escolha a ficha que pode ir no handoff do botão \"Confirmar inscrição\".",
+        "en": "Pick the sheet that can go into the handoff for the \"Confirm sign-up\" button."
+      },
+      "pergunta": {
+        "pt": "Qual ficha está completa?",
+        "en": "Which sheet is complete?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "\"Botão índigo, 48 px de altura.\"",
+            "en": "\"Indigo button, 48 px tall.\""
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Diz como ele parece, mas não quando usar, nem os estados, nem o que ele faz.",
+            "en": "It says how it looks, but not when to use it, its states or what it does."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Uso: ação principal, uma por tela. Variante: principal. Estados: normal, foco (contorno visível), carregando ('Enviando…', ignora segundo toque). Texto: verbo + objeto. Leva para: 'Inscrição confirmada'. Por quê: relatos de quem não sabia se tinha terminado.\"",
+            "en": "\"Use: main action, one per screen. Variant: primary. States: default, focus (visible outline), loading ('Sending…', ignores a second tap). Text: verb + object. Leads to: 'Sign-up confirmed'. Why: accounts from people who didn't know if they'd finished.\""
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Uso, variante, estados, texto, destino e o porquê, ligado à evidência.",
+            "en": "Yes. Use, variant, states, text, destination and the why, linked to the evidence."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Ver o protótipo.\"",
+            "en": "\"See the prototype.\""
+          },
+          "ok": false,
+          "fb": {
+            "pt": "O protótipo mostra o caminho feliz, mas não explica estados nem decisões. Quem constrói fica adivinhando.",
+            "en": "The prototype shows the happy path, but doesn't explain states or decisions. Builders are left guessing."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Uma ficha assim responde antes que perguntem. E cada \"por quê\" protege a decisão de ser cortada sem conversa.",
+        "en": "A sheet like this answers before anyone asks. And each \"why\" protects the decision from being cut without discussion."
+      },
+      "pistas": [
+        {
+          "pt": "O que quem vai construir precisaria perguntar se a ficha não dissesse?",
+          "en": "What would the builders need to ask if the sheet didn't say?"
+        },
+        {
+          "pt": "Exemplo parcial: a ficha completa tem estados e o porquê.",
+          "en": "Partial example: the complete sheet has states and the why."
+        },
+        {
+          "pt": "É a ficha longa, com uso, variante, estados, texto, destino e o porquê.",
+          "en": "It's the long sheet, with use, variant, states, text, destination and the why."
+        }
+      ]
+    },
+    {
+      "id": "riscos",
+      "tipo": "evidencia",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Os riscos à vista",
+        "en": "Risks in view"
+      },
+      "instrucao": {
+        "pt": "Escolha como declarar os riscos no fim da entrega.",
+        "en": "Pick how to state the risks at the end of the delivery."
+      },
+      "pergunta": {
+        "pt": "Qual declaração de riscos é honesta e útil?",
+        "en": "Which risk statement is honest and useful?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "Não há riscos: a solução foi testada.",
+            "en": "There are no risks: the solution was tested."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Foi testada com dez pessoas por versão, sem leitor de tela e sem quem está sem e-mail. Esconder isso não elimina o risco.",
+            "en": "It was tested with ten people per version, without a screen reader and without people lacking email. Hiding that doesn't remove the risk."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Riscos: (1) não testamos com leitor de tela, então pode haver barreiras; próximo passo: teste com 3 pessoas que usam leitor, com consentimento e remuneração. (2) A confirmação por SMS depende de um serviço novo; se falhar, o atendimento presencial segue disponível. (3) A amostra foi pequena; vamos acompanhar a taxa de conclusão no primeiro mês.",
+            "en": "Risks: (1) we didn't test with a screen reader, so there may be barriers; next step: test with 3 screen reader users, with consent and payment. (2) SMS confirmation relies on a new service; if it fails, in-person help remains available. (3) The sample was small; we'll monitor the completion rate in the first month."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Cada risco vem com o que se sabe, o que pode acontecer e o que fazer.",
+            "en": "Yes. Each risk comes with what is known, what might happen and what to do."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Pode ser que algo dê errado.",
+            "en": "Something might go wrong."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Verdade, mas não ajuda ninguém a se preparar. Risco útil é específico e tem um plano.",
+            "en": "True, but it helps no one prepare. A useful risk is specific and has a plan."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Declarar riscos não enfraquece o trabalho; mostra que você sabe onde ele termina.",
+        "en": "Stating risks doesn't weaken the work; it shows you know where it ends."
+      },
+      "pistas": [
+        {
+          "pt": "Lembre do que o teste da Jatobá não cobriu.",
+          "en": "Remember what Jatobá's test didn't cover."
+        },
+        {
+          "pt": "Exemplo parcial: um risco útil diz o que fazer, como testar com leitor de tela.",
+          "en": "Partial example: a useful risk says what to do, such as testing with a screen reader."
+        },
+        {
+          "pt": "É a declaração com três riscos numerados, cada um com um plano.",
+          "en": "It's the statement with three numbered risks, each with a plan."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o painel do Jacarandá",
+      "en": "A new case: the Jacarandá board"
+    },
+    "fala": {
+      "quem": "vera",
+      "texto": {
+        "pt": "O Transporte Jacarandá aprovou trocar os códigos das linhas por destinos. Como você escreveria o critério de aceitação dessa mudança?",
+        "en": "Jacarandá Transit approved replacing line codes with destinations. How would you write the acceptance criterion for this change?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha o critério.",
+      "en": "Pick the criterion."
+    },
+    "pergunta": {
+      "pt": "Qual critério de aceitação você escreveria?",
+      "en": "Which acceptance criterion would you write?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "As linhas devem ficar mais claras.",
+          "en": "Lines should be clearer."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Vago: mais claras para quem, e como conferir?",
+          "en": "Vague: clearer for whom, and how to check?"
+        }
+      },
+      {
+        "texto": {
+          "pt": "Cada linha mostra o destino por extenso ao lado do código, com texto de pelo menos 16 px e contraste de pelo menos 4,5:1.",
+          "en": "Each line shows its destination in full next to the code, with text of at least 16 px and contrast of at least 4.5:1."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Dá para conferir linha por linha, e ainda protege a leitura.",
+          "en": "Yes. It can be checked line by line, and it protects readability too."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Os passageiros devem gostar da mudança.",
+          "en": "Passengers should like the change."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Gostar é importante, mas não diz quando a tela está pronta. Isso se mede depois, num teste.",
+          "en": "Liking it matters, but it doesn't say when the screen is done. That's measured later, in a test."
+        },
+        "parcial": true
+      }
+    ],
+    "concluido": {
+      "pt": "Você levou a ideia de critério verificável para outro projeto.",
+      "en": "You took the idea of a checkable criterion to another project."
+    },
+    "pistas": [
+      {
+        "pt": "Qual opção duas pessoas confeririam e chegariam à mesma resposta?",
+        "en": "Which option would two people check and reach the same answer?"
+      },
+      {
+        "pt": "Exemplo parcial: o bom critério tem números e um item concreto na tela.",
+        "en": "Partial example: the good criterion has numbers and a concrete on-screen item."
+      },
+      {
+        "pt": "É o critério do destino por extenso, 16 px e 4,5:1.",
+        "en": "It's the criterion about the full destination, 16 px and 4.5:1."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que compõe a entrega da Jatobá?",
+      "en": "What makes up Jatobá's delivery?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "As telas finais em alta resolução.",
+          "en": "The final screens in high resolution."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Sem fluxo, estados, critérios e porquês, quem constrói vai adivinhar, e as decisões se perdem.",
+          "en": "Without flow, states, criteria and whys, builders will guess, and decisions get lost."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A linha problema, evidência, decisão, protótipo e teste; o fluxo com desvios; as fichas dos componentes com estados; critérios de aceitação verificáveis; e os riscos com próximos passos.",
+          "en": "The problem, evidence, decision, prototype and test line; the flow with detours; component sheets with states; checkable acceptance criteria; and risks with next steps."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Uma entrega que se explica e que pode ser conferida.",
+          "en": "Yes. A delivery that explains itself and can be checked."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Um resumo dizendo que a inscrição nova resolve o abandono.",
+          "en": "A summary saying the new sign-up solves drop-off."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "O teste não provou isso. A entrega precisa dizer o que foi verificado e o que ainda é risco.",
+          "en": "The test didn't prove that. The delivery must say what was checked and what is still a risk."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "A Escola Aberta Jatobá e toda a sua história são fictícias. Uma entrega real também passa por conversas com quem constrói, revisão de acessibilidade completa e acompanhamento depois do lançamento.",
+      "en": "Escola Aberta Jatobá and its whole story are fictional. A real delivery also involves conversations with the builders, a full accessibility review and monitoring after launch."
+    }
+  },
+  "fecho": {
+    "quem": "morpho",
+    "texto": {
+      "pt": "Uma decisão que se explica sobrevive à troca de equipe. As outras viram mistério, e mistério vira retrabalho.",
+      "en": "A decision that explains itself survives a team change. The others become mysteries, and mysteries become rework."
+    }
+  }
+}

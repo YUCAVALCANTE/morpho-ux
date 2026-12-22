@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { contraste, razaoExibida, passaContraste, avaliarClassificacao, avaliarMarcacao, avaliarSinais, avaliarFoco, mover, caminhoAte, avaliarEstrutura, avaliarWireframe } from '../js/logica.js';
+import { contraste, razaoExibida, passaContraste, avaliarClassificacao, avaliarMarcacao, avaliarSinais, avaliarFoco, mover, caminhoAte, avaliarEstrutura, avaliarWireframe, avaliarOrdem, avaliarEstados, lerNumero, avaliarMetricas, pontuacaoRubrica, avaliarRubrica } from '../js/logica.js';
 
 const ler = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const missoes = readdirSync(new URL('../conteudo/missoes/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => ler(`conteudo/missoes/${f}`));
@@ -94,7 +94,7 @@ test('cada missão começa sem estar resolvida e as demonstrações resolvem', (
         const votado = Object.fromEntries(e.itens.map(i => [i.id, i.grupoVotado]));
         assert.equal(avaliarEstrutura(e.itens, votado).ok, true, onde);
         assert.equal(avaliarEstrutura(e.itens, {}).ok, false, onde);
-        for (const it of e.itens) assert.ok(it.votos > 0 && it.votos <= 12, `${onde}/${it.id}: votos`);
+        for (const it of e.itens.filter(i => i.votos != null)) assert.ok(it.votos > 0 && it.votos <= (e.participantes || 12), `${onde}/${it.id}: votos`);
       }
       if (e.tipo === 'wireframe') {
         assert.equal(avaliarWireframe(e.solucao, e.regras).ok, true, `${onde}: a solução da demonstração não passa`);
@@ -102,6 +102,48 @@ test('cada missão começa sem estar resolvida e as demonstrações resolvem', (
         const todosGrandes = e.blocos.map(b => ({ id: b.id, tamanho: 'grande' }));
         assert.equal(avaliarWireframe(todosGrandes, e.regras).ok, false, `${onde}: tudo na tela e grande não pode passar`);
         for (const f of avaliarWireframe(e.inicial, e.regras).falhas) assert.ok(e.fbs[f], `${onde}: falta retorno para ${f}`);
+      }
+      if (e.tipo === 'ordenar') {
+        const certa = e.itens.slice().sort((a, b) => a.nivel - b.nivel).map(i => i.id);
+        assert.equal(avaliarOrdem(e.itens, certa).ok, true, onde);
+        assert.equal(avaliarOrdem(e.itens, e.inicial).ok, false, `${onde}: a ordem inicial já está certa`);
+        assert.deepEqual([...e.inicial].sort(), e.itens.map(i => i.id).sort(), onde);
+        for (const id of avaliarOrdem(e.itens, e.inicial).foraDoLugar) assert.ok(e.itens.find(i => i.id === id).fb, `${onde}: falta fb de ${id}`);
+      }
+      if (e.tipo === 'estados') {
+        const exigidos = Object.fromEntries(e.componentes.map(c => [c.id, Object.keys(c.estados).filter(k => c.estados[k] === 'exige')]));
+        const tudo = Object.fromEntries(e.componentes.map(c => [c.id, Object.keys(c.estados)]));
+        assert.equal(avaliarEstados(e.componentes, exigidos).ok, true, onde);
+        assert.equal(avaliarEstados(e.componentes, e.inicial || {}).ok, false, `${onde}: já começa resolvida`);
+        assert.equal(avaliarEstados(e.componentes, tudo).ok, false, `${onde}: marcar tudo não pode passar`);
+        for (const c of e.componentes) {
+          assert.deepEqual(Object.keys(c.estados).sort(), e.estados.map(x => x.id).sort(), `${onde}/${c.id}: estados`);
+          for (const [k, r] of Object.entries(c.estados)) if (r !== 'opcional') assert.ok(c.fbs?.[k] || e.fbPadrao, `${onde}/${c.id}: falta fb de ${k}`);
+        }
+      }
+      if (e.tipo === 'fluxo') {
+        const telas = new Set(e.telas.map(t => t.id));
+        assert.ok(telas.has(e.inicio), onde);
+        const acoes = e.telas.flatMap(t => t.acoes.map(a => ({ id: `${t.id}.${a.id}`, aceitos: a.aceitos, fb: a.fb })));
+        for (const a of acoes) { assert.ok(a.aceitos.length && a.aceitos.every(x => telas.has(x)), `${onde}/${a.id}: destino inexistente`); assert.ok(a.fb, `${onde}/${a.id}: falta fb`); }
+        assert.equal(avaliarEstrutura(acoes, Object.fromEntries(acoes.map(a => [a.id, a.aceitos[0]]))).ok, true, onde);
+        assert.equal(avaliarEstrutura(acoes, {}).ok, false, onde);
+        // toda tela é alcançável a partir do início com a solução
+        const alc = new Set([e.inicio]); let mudou = true;
+        while (mudou) { mudou = false; for (const t of e.telas) if (alc.has(t.id)) for (const a of t.acoes) for (const d of a.aceitos) if (!alc.has(d)) { alc.add(d); mudou = true; } }
+        assert.equal(alc.size, telas.size, `${onde}: há tela que nunca é alcançada`);
+      }
+      if (e.tipo === 'metricas') {
+        const certas = Object.fromEntries(e.campos.map(c => [c.id, String(c.certo).replace('.', ',')]));
+        assert.equal(avaliarMetricas(e.campos, certas).ok, true, onde);
+        assert.equal(avaliarMetricas(e.campos, {}).ok, false, onde);
+        for (const c of e.campos) assert.ok(c.fb && c.dica, `${onde}/${c.id}: falta fb ou dica`);
+      }
+      if (e.tipo === 'rubrica') {
+        assert.equal(e.dimensoes.reduce((a, d) => a + d.peso, 0), 100, `${onde}: pesos devem somar 100`);
+        assert.equal(avaliarRubrica(e.dimensoes, e.dimensoes.map(d => d.referencia)).ok, true, onde);
+        assert.equal(avaliarRubrica(e.dimensoes, e.dimensoes.map(() => null)).ok, false, onde);
+        assert.equal(e.niveis.length, 4, onde);
       }
     }
   }
@@ -145,6 +187,28 @@ test('árvore, estrutura e wireframe: regras básicas', () => {
   assert.deepEqual(avaliarWireframe([{ id: 'b', tamanho: 'grande' }, { id: 'a', tamanho: 'grande' }, { id: 'z', tamanho: 'pequeno' }], regras).falhas,
     ['oculto:z', 'topo:a', 'maxGrandes']);
   assert.deepEqual(avaliarWireframe([], regras).falhas, ['visivel:a']);
+});
+
+test('ordenar, estados, métricas e rubrica: regras básicas', () => {
+  const itens = [{ id: 'a', nivel: 1 }, { id: 'b', nivel: 2 }, { id: 'c', nivel: 2 }, { id: 'd', nivel: 3 }];
+  assert.equal(avaliarOrdem(itens, ['a', 'c', 'b', 'd']).ok, true, 'empate pode trocar de lugar');
+  assert.deepEqual(avaliarOrdem(itens, ['b', 'a', 'c', 'd']).foraDoLugar, ['b']);
+  assert.equal(avaliarOrdem(itens, ['a', 'b', 'd']).ok, false);
+  const comps = [{ id: 'bt', estados: { normal: 'exige', erro: 'nao', carregando: 'opcional' } }];
+  assert.equal(avaliarEstados(comps, { bt: ['normal'] }).ok, true);
+  assert.equal(avaliarEstados(comps, { bt: ['normal', 'carregando'] }).ok, true);
+  assert.deepEqual(avaliarEstados(comps, { bt: ['erro'] }), { ok: false, faltam: ['bt:normal'], sobram: ['bt:erro'] });
+  assert.equal(lerNumero('80%'), 80);
+  assert.equal(lerNumero(' 0,8 '), 0.8);
+  assert.equal(lerNumero('oito'), null);
+  assert.equal(avaliarMetricas([{ id: 'x', certo: 80, tolerancia: 0.5 }], { x: '80,4' }).ok, true);
+  assert.deepEqual(avaliarMetricas([{ id: 'x', certo: 80 }, { id: 'y', certo: 1 }], { x: '79' }), { ok: false, vazios: ['y'], erros: ['x'] });
+  const dims = [{ peso: 20, referencia: 3 }, { peso: 20, referencia: 2 }, { peso: 25, referencia: 2 }, { peso: 25, referencia: 3 }, { peso: 10, referencia: 1 }];
+  assert.equal(pontuacaoRubrica(dims, [3, 3, 3, 3, 3]), 100);
+  assert.equal(pontuacaoRubrica(dims, [0, 0, 0, 0, 0]), 0);
+  assert.equal(pontuacaoRubrica(dims, dims.map(d => d.referencia)), 78.3);
+  assert.equal(avaliarRubrica(dims, [2, 3, 1, 2, 2]).ok, true, 'a até um nível da referência passa');
+  assert.deepEqual(avaliarRubrica(dims, [0, 2, 2, 3, 1]).longe, [0]);
 });
 
 test('os números do módulo 04 batem entre etapas', () => {

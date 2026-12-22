@@ -1,0 +1,907 @@
+{
+  "id": "entrar-errar-e-voltar",
+  "modulo": 8,
+  "titulo": {
+    "pt": "Entrar, errar e voltar",
+    "en": "Sign in, slip up and come back"
+  },
+  "resumo": {
+    "pt": "A Escola Aberta Jatobá vai testar uma inscrição nova. Antes de programar qualquer coisa, a equipe quer um protótipo em que dá para completar, cancelar e recuperar o acesso, com mensagens que ajudam em vez de culpar.",
+    "en": "Escola Aberta Jatobá is going to test a new sign-up. Before coding anything, the team wants a prototype where you can complete, cancel and recover access, with messages that help instead of blaming."
+  },
+  "duracao": 15,
+  "conceitos": [
+    "prototipo",
+    "fluxo",
+    "mensagem-acionavel",
+    "prevencao-erros"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "nilo",
+      "texto": {
+        "pt": "A síntese da Jatobá mostrou que as pessoas se perdem entre criar a conta e saber se terminaram. Agora vamos prototipar a inscrição nova.",
+        "en": "Jatobá's synthesis showed people get lost between creating an account and knowing they're done. Now we'll prototype the new sign-up."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Protótipo bom não mostra só o caminho feliz. Mostra o que acontece quando o e-mail já existe, quando a pessoa esquece a senha e quando quer desistir.",
+        "en": "A good prototype doesn't show only the happy path. It shows what happens when the email already exists, when someone forgets the password and when they want to quit."
+      }
+    },
+    {
+      "quem": "vera",
+      "texto": {
+        "pt": "E as mensagens contam muito. \"Erro 0x32\" não ajuda ninguém. \"Você digitou errado\" ainda culpa a pessoa.",
+        "en": "And the messages matter a lot. \"Error 0x32\" helps nobody. \"You typed it wrong\" still blames the person."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Como prototipar a inscrição para que dê para completar, cancelar e recuperar o acesso, com mensagens que ajudam?",
+    "en": "How do we prototype the sign-up so people can complete, cancel and recover access, with messages that help?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "nilo",
+        "texto": {
+          "pt": "Hoje a gente liga telas e escreve mensagens. Antes, os termos.",
+          "en": "Today we link screens and write messages. First, the terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Protótipo",
+            "en": "Prototype"
+          },
+          "simples": {
+            "pt": "Uma versão de teste da interface, em que dá para clicar e seguir um caminho, sem estar pronta de verdade. Serve para descobrir problemas antes de construir.",
+            "en": "A test version of the interface, where you can click and follow a path, without it being really finished. It's for finding problems before building."
+          },
+          "diaADia": {
+            "pt": "A maquete de um prédio: dá para ver os andares e as portas antes de levantar uma parede.",
+            "en": "A building model: you can see the floors and doors before raising a wall."
+          },
+          "naMissao": {
+            "pt": "As telas da inscrição vão ser ligadas para a gente testar no celular ao lado.",
+            "en": "The sign-up screens will be linked so we can test them on the phone alongside."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Fluxo",
+            "en": "Flow"
+          },
+          "simples": {
+            "pt": "O caminho entre telas para completar uma tarefa, incluindo os desvios: erro, cancelamento e recuperação. Toda tela precisa de uma saída.",
+            "en": "The path between screens to complete a task, including the detours: error, cancelling and recovery. Every screen needs a way out."
+          },
+          "diaADia": {
+            "pt": "No metrô, além do caminho até o destino, há placas de \"saída\" e de \"baldeação\" em toda estação.",
+            "en": "On the metro, besides the route to your destination, there are \"exit\" and \"transfer\" signs at every station."
+          },
+          "naMissao": {
+            "pt": "Criar conta → e-mail já cadastrado → entrar ou recuperar acesso.",
+            "en": "Create account → email already registered → sign in or recover access."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Mensagem acionável",
+            "en": "Actionable message"
+          },
+          "simples": {
+            "pt": "Diz o que aconteceu e o que a pessoa pode fazer agora, em palavras do dia a dia.",
+            "en": "It says what happened and what the person can do now, in everyday words."
+          },
+          "diaADia": {
+            "pt": "\"Pista molhada, reduza a velocidade\" é melhor que \"Atenção\".",
+            "en": "\"Wet road, slow down\" is better than \"Caution\"."
+          },
+          "naMissao": {
+            "pt": "\"Esse e-mail já tem conta. Entre ou recupere o acesso.\"",
+            "en": "\"This email already has an account. Sign in or recover access.\""
+          }
+        },
+        {
+          "termo": {
+            "pt": "Mensagem que culpa",
+            "en": "Blaming message"
+          },
+          "simples": {
+            "pt": "Põe a culpa na pessoa (\"você errou\", \"dados inválidos\") em vez de ajudar a resolver. Mesmo quando a pessoa digitou errado, a mensagem pode ser gentil.",
+            "en": "It blames the person (\"you got it wrong\", \"invalid data\") instead of helping to fix it. Even when the person mistyped, the message can be kind."
+          },
+          "diaADia": {
+            "pt": "\"Você estacionou errado\" versus \"Esta vaga é só para carga; há vagas livres na rua de trás\".",
+            "en": "\"You parked wrong\" versus \"This space is for loading only; there are free spaces on the next street\"."
+          },
+          "naMissao": {
+            "pt": "\"Você digitou a senha errada de novo.\"",
+            "en": "\"You typed the wrong password again.\""
+          }
+        },
+        {
+          "termo": {
+            "pt": "Mensagem vaga",
+            "en": "Vague message"
+          },
+          "simples": {
+            "pt": "Não diz o que aconteceu nem o que fazer. Costuma ser um código técnico ou um \"algo deu errado\".",
+            "en": "It says neither what happened nor what to do. It's often a technical code or a \"something went wrong\"."
+          },
+          "diaADia": {
+            "pt": "A luz do painel do carro acende e não diz qual é o problema.",
+            "en": "The car's dashboard light comes on and doesn't say what's wrong."
+          },
+          "naMissao": {
+            "pt": "\"Erro 0x32.\"",
+            "en": "\"Error 0x32.\""
+          }
+        },
+        {
+          "naEtapa": "prevenir",
+          "termo": {
+            "pt": "Prevenção de erros",
+            "en": "Error prevention"
+          },
+          "simples": {
+            "pt": "Desenhar a tela para que o erro nem aconteça, ou seja percebido antes de causar problema.",
+            "en": "Designing the screen so the error doesn't happen, or is noticed before it causes trouble."
+          },
+          "diaADia": {
+            "pt": "A tomada com formato que só deixa o plugue entrar do jeito certo.",
+            "en": "A socket shaped so the plug only goes in the right way."
+          },
+          "naMissao": {
+            "pt": "Mostrar o e-mail digitado e perguntar se está certo antes de enviar o link.",
+            "en": "Showing the typed email and asking if it's right before sending the link."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos ligar as telas.",
+        "en": "Now you know the terms. Let's link the screens."
+      },
+      "pistas": []
+    },
+    {
+      "id": "prototipo",
+      "tipo": "fluxo",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Liga as telas",
+        "en": "Link the screens"
+      },
+      "instrucao": {
+        "pt": "Escolha para onde leva cada ação. Teste no celular ao lado: dá para completar a inscrição, desistir e recuperar o acesso? Nenhuma tela pode virar um beco sem saída.",
+        "en": "Choose where each action leads. Test on the phone alongside: can you complete sign-up, quit and recover access? No screen may become a dead end."
+      },
+      "fala": {
+        "quem": "nilo",
+        "texto": {
+          "pt": "Algumas ligações já vieram do protótipo antigo. Confira se fazem sentido.",
+          "en": "Some links came from the old prototype. Check whether they make sense."
+        }
+      },
+      "inicio": "curso",
+      "telas": [
+        {
+          "id": "curso",
+          "nome": {
+            "pt": "Curso: Fotografia com celular",
+            "en": "Course: Phone photography"
+          },
+          "desc": {
+            "pt": "Página do curso, com datas e vagas.",
+            "en": "Course page, with dates and places."
+          },
+          "acoes": [
+            {
+              "id": "inscrever",
+              "nome": {
+                "pt": "Inscrever-se",
+                "en": "Sign up"
+              },
+              "aceitos": [
+                "conta"
+              ],
+              "fb": {
+                "pt": "Quem quer se inscrever precisa criar a conta.",
+                "en": "Someone who wants to sign up needs to create an account."
+              },
+              "inicial": "conta"
+            }
+          ]
+        },
+        {
+          "id": "conta",
+          "nome": {
+            "pt": "Criar conta",
+            "en": "Create account"
+          },
+          "desc": {
+            "pt": "Nome, e-mail e senha. A pessoa pode já ter conta sem lembrar.",
+            "en": "Name, email and password. The person may already have an account without remembering."
+          },
+          "acoes": [
+            {
+              "id": "enviar",
+              "nome": {
+                "pt": "Criar conta (dados certos)",
+                "en": "Create account (valid details)"
+              },
+              "aceitos": [
+                "turma"
+              ],
+              "fb": {
+                "pt": "Com a conta criada, o próximo passo é escolher a turma, não voltar ao curso.",
+                "en": "With the account created, the next step is choosing a class, not going back to the course."
+              }
+            },
+            {
+              "id": "existe",
+              "nome": {
+                "pt": "Criar conta (e-mail já cadastrado)",
+                "en": "Create account (email already registered)"
+              },
+              "aceitos": [
+                "ja-existe"
+              ],
+              "fb": {
+                "pt": "Quando o e-mail já existe, a pessoa precisa saber disso e ter opções, não ver uma tela genérica de erro.",
+                "en": "When the email already exists, the person needs to know and have options, not see a generic error screen."
+              },
+              "inicial": "curso"
+            },
+            {
+              "id": "cancelar",
+              "nome": {
+                "pt": "Cancelar",
+                "en": "Cancel"
+              },
+              "aceitos": [
+                "curso"
+              ],
+              "fb": {
+                "pt": "Cancelar devolve a pessoa ao curso, sem perder nada.",
+                "en": "Cancelling takes the person back to the course, losing nothing."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ja-existe",
+          "nome": {
+            "pt": "Esse e-mail já tem conta",
+            "en": "This email already has an account"
+          },
+          "desc": {
+            "pt": "Mensagem: \"Esse e-mail já tem conta. Entre ou recupere o acesso.\"",
+            "en": "Message: \"This email already has an account. Sign in or recover access.\""
+          },
+          "acoes": [
+            {
+              "id": "entrar",
+              "nome": {
+                "pt": "Entrar com este e-mail",
+                "en": "Sign in with this email"
+              },
+              "aceitos": [
+                "entrar"
+              ],
+              "fb": {
+                "pt": "A mensagem oferece entrar: precisa levar à tela de entrar.",
+                "en": "The message offers to sign in: it must lead to the sign-in screen."
+              }
+            },
+            {
+              "id": "recuperar",
+              "nome": {
+                "pt": "Recuperar acesso",
+                "en": "Recover access"
+              },
+              "aceitos": [
+                "recuperar"
+              ],
+              "fb": {
+                "pt": "Quem não lembra a senha precisa chegar à recuperação.",
+                "en": "Someone who doesn't remember the password must reach recovery."
+              }
+            },
+            {
+              "id": "outro",
+              "nome": {
+                "pt": "Usar outro e-mail",
+                "en": "Use another email"
+              },
+              "aceitos": [
+                "conta"
+              ],
+              "fb": {
+                "pt": "Usar outro e-mail é voltar ao cadastro, com os dados já preenchidos.",
+                "en": "Using another email means going back to sign-up, with the details already filled in."
+              }
+            }
+          ]
+        },
+        {
+          "id": "entrar",
+          "nome": {
+            "pt": "Entrar",
+            "en": "Sign in"
+          },
+          "desc": {
+            "pt": "E-mail e senha.",
+            "en": "Email and password."
+          },
+          "acoes": [
+            {
+              "id": "ok",
+              "nome": {
+                "pt": "Entrar",
+                "en": "Sign in"
+              },
+              "aceitos": [
+                "turma"
+              ],
+              "fb": {
+                "pt": "Depois de entrar, a pessoa continua de onde parou: escolher a turma.",
+                "en": "After signing in, the person continues where they left off: choosing a class."
+              }
+            },
+            {
+              "id": "esqueci",
+              "nome": {
+                "pt": "Esqueci a senha",
+                "en": "Forgot password"
+              },
+              "aceitos": [
+                "recuperar"
+              ],
+              "fb": {
+                "pt": "\"Esqueci a senha\" leva à recuperação de acesso.",
+                "en": "\"Forgot password\" leads to access recovery."
+              },
+              "inicial": "entrar"
+            },
+            {
+              "id": "voltar",
+              "nome": {
+                "pt": "Voltar",
+                "en": "Back"
+              },
+              "aceitos": [
+                "ja-existe",
+                "curso"
+              ],
+              "fb": {
+                "pt": "Voltar leva à tela anterior ou ao curso, nunca para a frente.",
+                "en": "Back goes to the previous screen or the course, never forward."
+              }
+            }
+          ]
+        },
+        {
+          "id": "recuperar",
+          "nome": {
+            "pt": "Recuperar acesso",
+            "en": "Recover access"
+          },
+          "desc": {
+            "pt": "Pede o e-mail e mostra: \"Vamos enviar o link para ana@exemplo.org. Está certo?\"",
+            "en": "Asks for the email and shows: \"We'll send the link to ana@example.org. Is that right?\""
+          },
+          "acoes": [
+            {
+              "id": "enviar",
+              "nome": {
+                "pt": "Enviar link",
+                "en": "Send link"
+              },
+              "aceitos": [
+                "link"
+              ],
+              "fb": {
+                "pt": "Enviar o link leva à tela que confirma o envio.",
+                "en": "Sending the link leads to the screen confirming it was sent."
+              }
+            },
+            {
+              "id": "voltar",
+              "nome": {
+                "pt": "Voltar para entrar",
+                "en": "Back to sign in"
+              },
+              "aceitos": [
+                "entrar"
+              ],
+              "fb": {
+                "pt": "Desistir da recuperação volta para a tela de entrar.",
+                "en": "Giving up on recovery goes back to the sign-in screen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "link",
+          "nome": {
+            "pt": "Link enviado",
+            "en": "Link sent"
+          },
+          "desc": {
+            "pt": "\"Enviamos um link para ana@exemplo.org. Pode levar até 5 minutos; veja também o spam.\"",
+            "en": "\"We sent a link to ana@example.org. It may take up to 5 minutes; check spam too.\""
+          },
+          "acoes": [
+            {
+              "id": "abrir",
+              "nome": {
+                "pt": "Abrir o link do e-mail",
+                "en": "Open the link in the email"
+              },
+              "aceitos": [
+                "nova-senha"
+              ],
+              "fb": {
+                "pt": "O link do e-mail leva a criar uma senha nova.",
+                "en": "The email link leads to creating a new password."
+              }
+            },
+            {
+              "id": "reenviar",
+              "nome": {
+                "pt": "Não recebi",
+                "en": "I didn't get it"
+              },
+              "aceitos": [
+                "recuperar"
+              ],
+              "fb": {
+                "pt": "\"Não recebi\" volta à recuperação, para conferir o e-mail e enviar de novo.",
+                "en": "\"I didn't get it\" returns to recovery, to check the email and send again."
+              }
+            }
+          ]
+        },
+        {
+          "id": "nova-senha",
+          "nome": {
+            "pt": "Criar senha nova",
+            "en": "Create a new password"
+          },
+          "desc": {
+            "pt": "Campo de senha, com as regras visíveis antes de digitar.",
+            "en": "Password field, with the rules visible before typing."
+          },
+          "acoes": [
+            {
+              "id": "salvar",
+              "nome": {
+                "pt": "Salvar e continuar",
+                "en": "Save and continue"
+              },
+              "aceitos": [
+                "turma"
+              ],
+              "fb": {
+                "pt": "Depois de salvar a senha, a pessoa volta para a inscrição, na escolha da turma.",
+                "en": "After saving the password, the person returns to sign-up, at choosing a class."
+              }
+            }
+          ]
+        },
+        {
+          "id": "turma",
+          "nome": {
+            "pt": "Escolher a turma",
+            "en": "Choose a class"
+          },
+          "desc": {
+            "pt": "Turmas com dia, horário e professora.",
+            "en": "Classes with day, time and teacher."
+          },
+          "acoes": [
+            {
+              "id": "confirmar",
+              "nome": {
+                "pt": "Confirmar inscrição",
+                "en": "Confirm sign-up"
+              },
+              "aceitos": [
+                "fim"
+              ],
+              "fb": {
+                "pt": "Confirmar leva à tela que diz, com clareza, que a inscrição terminou.",
+                "en": "Confirming leads to the screen that clearly says sign-up is done."
+              }
+            },
+            {
+              "id": "desistir",
+              "nome": {
+                "pt": "Agora não",
+                "en": "Not now"
+              },
+              "aceitos": [
+                "curso"
+              ],
+              "fb": {
+                "pt": "Desistir devolve ao curso; a conta continua criada.",
+                "en": "Quitting returns to the course; the account stays created."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fim",
+          "nome": {
+            "pt": "Inscrição confirmada",
+            "en": "Sign-up confirmed"
+          },
+          "desc": {
+            "pt": "\"Pronto! Você está inscrita na turma de sábado, 9h. Enviamos os detalhes por e-mail.\"",
+            "en": "\"Done! You're signed up for the Saturday 9am class. We emailed you the details.\""
+          },
+          "acoes": []
+        }
+      ],
+      "concluido": {
+        "pt": "Agora há caminho para completar, para desistir em qualquer ponto e para recuperar o acesso, e nenhuma tela é beco sem saída. A tela final diz com todas as letras que a inscrição terminou, o problema que a síntese tinha encontrado.",
+        "en": "Now there's a path to complete, to quit at any point and to recover access, and no screen is a dead end. The final screen says plainly that sign-up is done, the problem the synthesis had found."
+      },
+      "pistas": [
+        {
+          "pt": "Para cada ação, pergunte: depois de tocar aqui, o que a pessoa espera ver?",
+          "en": "For each action, ask: after tapping here, what does the person expect to see?"
+        },
+        {
+          "pt": "Exemplo parcial: \"Esqueci a senha\" leva a \"Recuperar acesso\"; \"Criar conta (e-mail já cadastrado)\" leva a \"Esse e-mail já tem conta\".",
+          "en": "Partial example: \"Forgot password\" leads to \"Recover access\"; \"Create account (email already registered)\" leads to \"This email already has an account\"."
+        },
+        {
+          "pt": "Caminho feliz: curso → criar conta → escolher a turma → confirmada. Desvios: já existe → entrar ou recuperar; recuperar → link → senha nova → turma. Cancelar e \"Agora não\" voltam ao curso.",
+          "en": "Happy path: course → create account → choose class → confirmed. Detours: already exists → sign in or recover; recover → link → new password → class. Cancel and \"Not now\" return to the course."
+        }
+      ]
+    },
+    {
+      "id": "mensagens",
+      "tipo": "classificar",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Mensagens que ajudam",
+        "en": "Messages that help"
+      },
+      "instrucao": {
+        "pt": "Estas mensagens estavam no protótipo antigo e no novo. Classifique cada uma.",
+        "en": "These messages were in the old and the new prototype. Classify each one."
+      },
+      "categorias": [
+        {
+          "id": "acionavel",
+          "nome": {
+            "pt": "Acionável",
+            "en": "Actionable"
+          }
+        },
+        {
+          "id": "culpa",
+          "nome": {
+            "pt": "Culpa a pessoa",
+            "en": "Blames the person"
+          }
+        },
+        {
+          "id": "vaga",
+          "nome": {
+            "pt": "Vaga",
+            "en": "Vague"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "\"Esse e-mail já tem conta. Entre ou recupere o acesso.\"",
+            "en": "\"This email already has an account. Sign in or recover access.\""
+          },
+          "certo": "acionavel",
+          "fb": {
+            "pt": "Diz o que aconteceu e oferece dois caminhos.",
+            "en": "It says what happened and offers two paths."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Você digitou a senha errada de novo.\"",
+            "en": "\"You typed the wrong password again.\""
+          },
+          "certo": "culpa",
+          "fb": {
+            "pt": "Aponta o dedo e não ajuda. Melhor: \"Senha não confere. Tente de novo ou crie uma nova.\"",
+            "en": "It points the finger and doesn't help. Better: \"Password doesn't match. Try again or create a new one.\""
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Erro 0x32.\"",
+            "en": "\"Error 0x32.\""
+          },
+          "certo": "vaga",
+          "fb": {
+            "pt": "Um código que só a equipe entende. Não diz o que fazer.",
+            "en": "A code only the team understands. It doesn't say what to do."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Falta o fim do e-mail, por exemplo ana@exemplo.org.\"",
+            "en": "\"The end of the email is missing, e.g. ana@example.org.\""
+          },
+          "certo": "acionavel",
+          "fb": {
+            "pt": "Explica o problema com um exemplo de como corrigir.",
+            "en": "It explains the problem with an example of how to fix it."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Dados inválidos. Preencha corretamente.\"",
+            "en": "\"Invalid data. Fill it in correctly.\""
+          },
+          "certo": "culpa",
+          "fb": {
+            "pt": "Diz que a pessoa errou, mas não diz onde nem como. Culpa sem ajudar.",
+            "en": "It says the person got it wrong, but not where or how. Blame without help."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Algo deu errado.\"",
+            "en": "\"Something went wrong.\""
+          },
+          "certo": "vaga",
+          "fb": {
+            "pt": "Não diz o quê nem o que fazer. Melhor: \"Não conseguimos salvar. Seus dados continuam aqui; tente de novo.\"",
+            "en": "It says neither what nor what to do. Better: \"We couldn't save. Your details are still here; try again.\""
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Mensagem boa responde a duas perguntas da pessoa: \"o que houve?\" e \"e agora?\". E responde sem apontar o dedo.",
+        "en": "A good message answers two of the person's questions: \"what happened?\" and \"what now?\". And it answers without pointing fingers."
+      },
+      "pistas": [
+        {
+          "pt": "Para cada mensagem, pergunte: ela diz o que fazer? Ela fala da pessoa ou do problema?",
+          "en": "For each message, ask: does it say what to do? Is it about the person or the problem?"
+        },
+        {
+          "pt": "Exemplo parcial: \"Erro 0x32\" é vaga; \"Você digitou errado de novo\" culpa.",
+          "en": "Partial example: \"Error 0x32\" is vague; \"You typed it wrong again\" blames."
+        },
+        {
+          "pt": "Acionáveis: \"já tem conta\" e \"falta o fim do e-mail\". Culpam: senha errada de novo e \"dados inválidos\". Vagas: \"0x32\" e \"algo deu errado\".",
+          "en": "Actionable: \"already has an account\" and \"end of the email is missing\". Blaming: wrong password again and \"invalid data\". Vague: \"0x32\" and \"something went wrong\"."
+        }
+      ]
+    },
+    {
+      "id": "prevenir",
+      "tipo": "evidencia",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Antes que o erro aconteça",
+        "en": "Before the error happens"
+      },
+      "instrucao": {
+        "pt": "No teste, três pessoas digitaram o e-mail errado na recuperação (como \"gmial.com\") e esperaram um link que nunca chegaria. Escolha a melhor forma de prevenir.",
+        "en": "In testing, three people mistyped their email in recovery (like \"gmial.com\") and waited for a link that would never arrive. Pick the best way to prevent it."
+      },
+      "pergunta": {
+        "pt": "Como prevenir esse erro?",
+        "en": "How do we prevent this error?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "Pedir para digitar o e-mail duas vezes.",
+            "en": "Ask people to type the email twice."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Muita gente copia e cola o primeiro, repetindo o erro. E dá mais trabalho para todo mundo.",
+            "en": "Many people copy and paste the first one, repeating the mistake. And it's more work for everyone."
+          },
+          "parcial": true
+        },
+        {
+          "texto": {
+            "pt": "Antes de enviar, mostrar o e-mail digitado (\"Vamos enviar para ana@gmial.com. Está certo?\"), sugerir a correção de domínios comuns e permitir editar ali mesmo.",
+            "en": "Before sending, show the typed email (\"We'll send to ana@gmial.com. Is that right?\"), suggest corrections for common domains and allow editing right there."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. A pessoa vê o erro antes de ele causar espera, e corrige sem recomeçar.",
+            "en": "Yes. The person sees the mistake before it causes waiting, and fixes it without starting over."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Enviar o link e, se não chegar em 24 horas, mandar um aviso.",
+            "en": "Send the link and, if it doesn't arrive in 24 hours, send a notice."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "O aviso iria para o mesmo e-mail errado. E a pessoa esperaria um dia inteiro.",
+            "en": "The notice would go to the same wrong email. And the person would wait a whole day."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Prevenir é mais gentil que corrigir: a pessoa nem chega a viver o erro.",
+        "en": "Preventing is kinder than correcting: the person doesn't even live through the error."
+      },
+      "pistas": [
+        {
+          "pt": "Qual opção faz a pessoa ver o e-mail que digitou antes de esperar?",
+          "en": "Which option makes the person see the email they typed before waiting?"
+        },
+        {
+          "pt": "Exemplo parcial: a boa prevenção acontece antes do envio, não depois.",
+          "en": "Partial example: good prevention happens before sending, not after."
+        },
+        {
+          "pt": "É a opção que mostra o e-mail digitado e pergunta se está certo.",
+          "en": "It's the option that shows the typed email and asks if it's right."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: sem e-mail agora",
+      "en": "A new case: no email right now"
+    },
+    "fala": {
+      "quem": "nilo",
+      "texto": {
+        "pt": "Seu Toninho quer se inscrever no curso de fotografia, mas não lembra a senha do e-mail e está sem acesso a ele agora. Como o fluxo deveria tratar isso?",
+        "en": "Mr Toninho wants to sign up for the photography course, but doesn't remember his email password and can't access it right now. How should the flow handle this?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha a adaptação do fluxo.",
+      "en": "Pick the flow adaptation."
+    },
+    "pergunta": {
+      "pt": "Como adaptar o fluxo para quem está sem e-mail no momento?",
+      "en": "How do we adapt the flow for someone without email access right now?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Exigir o e-mail: sem ele, não dá para se inscrever.",
+          "en": "Require email: without it, you can't sign up."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Isso exclui quem não tem acesso ao e-mail naquele momento, e a síntese mostrou que interrupções já fazem gente desistir.",
+          "en": "That excludes people without email access at that moment, and the synthesis showed interruptions already make people give up."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Oferecer outra forma de confirmar (por exemplo, um código por SMS) e guardar a vaga por 48 horas, com uma mensagem que explica como terminar depois e um atendimento presencial como alternativa.",
+          "en": "Offer another way to confirm (for example, an SMS code) and hold the place for 48 hours, with a message explaining how to finish later and in-person help as an alternative."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. O fluxo continua possível sem o e-mail, a pessoa não perde a vaga e sabe como seguir.",
+          "en": "Yes. The flow stays possible without email, the person doesn't lose the place and knows how to continue."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Mostrar a mensagem \"Recupere seu e-mail e tente de novo\".",
+          "en": "Show the message \"Recover your email and try again\"."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "A mensagem é clara, mas joga todo o problema para a pessoa e não oferece outro caminho.",
+          "en": "The message is clear, but it puts the whole problem on the person and offers no other path."
+        },
+        "parcial": true
+      }
+    ],
+    "concluido": {
+      "pt": "Você adaptou o fluxo a uma situação nova sem deixar a pessoa presa: sempre há outra saída.",
+      "en": "You adapted the flow to a new situation without leaving the person stuck: there's always another way out."
+    },
+    "pistas": [
+      {
+        "pt": "Qual opção ainda deixa o Seu Toninho se inscrever hoje, ou guardar a vaga?",
+        "en": "Which option still lets Mr Toninho sign up today, or keep his place?"
+      },
+      {
+        "pt": "Exemplo parcial: uma boa adaptação oferece outro canal de confirmação.",
+        "en": "Partial example: a good adaptation offers another confirmation channel."
+      },
+      {
+        "pt": "É a opção com código por SMS, vaga guardada por 48 horas e atendimento presencial.",
+        "en": "It's the option with an SMS code, the place held for 48 hours and in-person help."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que registrar sobre o protótipo?",
+      "en": "What to record about the prototype?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "O protótipo resolve o abandono da inscrição.",
+          "en": "The prototype solves sign-up drop-off."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Ainda não foi testado com pessoas. Ele cobre os caminhos, mas só um teste mostra se as pessoas conseguem segui-los.",
+          "en": "It hasn't been tested with people yet. It covers the paths, but only a test shows whether people can follow them."
+        }
+      },
+      {
+        "texto": {
+          "pt": "O fluxo permite completar, cancelar e recuperar o acesso, sem becos sem saída; as mensagens dizem o que houve e o que fazer; a recuperação previne e-mails digitados errado; e há alternativa para quem está sem e-mail. Próximo passo: testar com pessoas.",
+          "en": "The flow lets people complete, cancel and recover access, with no dead ends; the messages say what happened and what to do; recovery prevents mistyped emails; and there's an alternative for people without email. Next step: test with people."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Você descreveu o que o protótipo garante e o que ainda precisa ser verificado.",
+          "en": "Yes. You described what the prototype guarantees and what still needs checking."
+        }
+      },
+      {
+        "texto": {
+          "pt": "O protótipo tem nove telas.",
+          "en": "The prototype has nine screens."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "É verdade, mas número de telas não diz nada sobre a experiência. Menos ou mais passos não é o critério.",
+          "en": "True, but the number of screens says nothing about the experience. Fewer or more steps isn't the criterion."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "A Escola Aberta Jatobá, o Seu Toninho e o protótipo são fictícios. Um protótipo clicável mostra caminhos possíveis; não garante que as pessoas vão encontrá-los. Isso só um teste de usabilidade mostra.",
+      "en": "Escola Aberta Jatobá, Mr Toninho and the prototype are fictional. A clickable prototype shows possible paths; it doesn't guarantee people will find them. Only a usability test shows that."
+    }
+  },
+  "fecho": {
+    "quem": "nilo",
+    "texto": {
+      "pt": "Todo caminho precisa de uma volta. Quem sabe que pode voltar se arrisca a seguir.",
+      "en": "Every path needs a way back. People who know they can go back dare to go forward."
+    }
+  }
+}

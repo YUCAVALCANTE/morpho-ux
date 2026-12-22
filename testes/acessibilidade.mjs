@@ -55,7 +55,7 @@ for (const [modo, opts] of MODOS) {
   console.log(`\n== ${modo}`);
   const p = await novaPagina(b, opts);
   await p.goto(BASE); await p.waitForTimeout(800); await auditar(p, 'abertura (primeira visita)');
-  for (const [rota, nome] of [['estudio', 'estúdio'], ['modulo/2', 'módulo ainda não jogável'], ['portfolio', 'portfólio'], ['biblioteca', 'biblioteca'], ['sobre', 'sobre'], ['certificado', 'certificado']]) {
+  for (const [rota, nome] of [['estudio', 'estúdio'], ['modulo/2', 'ficha de módulo'], ['portfolio', 'portfólio'], ['biblioteca', 'biblioteca'], ['sobre', 'sobre'], ['certificado', 'certificado']]) {
     await p.goto(BASE + '#/' + rota); await p.waitForTimeout(500); await auditar(p, nome);
   }
   for (const id of MODULOS.ordemSugerida) {

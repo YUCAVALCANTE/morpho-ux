@@ -28,7 +28,7 @@ export function etapa(ctx, def) {
 
   function no(n, nivel) {
     if (n.filhos) {
-      const lista = h('ul', { class: 'arv-lista', role: 'group', hidden: true }, n.filhos.map(f => no(f, nivel + 1)));
+      const lista = h('ul', { class: 'arv-lista', hidden: true }, n.filhos.map(f => no(f, nivel + 1)));
       const botao = h('button', { type: 'button', class: 'arv-ramo', 'aria-expanded': 'false', onclick: () => {
         const aberto = botao.getAttribute('aria-expanded') !== 'true';
         abrir(n.id, aberto);
@@ -41,7 +41,7 @@ export function etapa(ctx, def) {
       ramos[n.id] = { botao, lista };
       return h('li', { class: 'arv-item', style: { '--nivel': nivel } }, botao, lista);
     }
-    const escolher = h('button', { type: 'button', class: 'btn alt mini arv-escolher', 'aria-label': L(`Escolher "${tx(n.nome)}"`, `Choose "${tx(n.nome)}"`), onclick: () => escolherFolha(n) }, L('É aqui', 'It\'s here'));
+    const escolher = h('button', { type: 'button', class: 'btn alt mini arv-escolher', 'aria-label': L(`É aqui: ${tx(n.nome)}`, `It's here: ${tx(n.nome)}`), onclick: () => escolherFolha(n) }, L('É aqui', 'It\'s here'));
     const linha = h('li', { class: 'arv-item arv-folha', style: { '--nivel': nivel } }, h('span', { class: 'arv-nome' }, tx(n.nome)), escolher);
     folhas[n.id] = linha;
     return linha;

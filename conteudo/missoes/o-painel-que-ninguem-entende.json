@@ -1,0 +1,882 @@
+{
+  "id": "o-painel-que-ninguem-entende",
+  "modulo": 10,
+  "titulo": {
+    "pt": "O painel que ninguém entende",
+    "en": "The board nobody understands"
+  },
+  "resumo": {
+    "pt": "O Transporte Jacarandá lançou um painel de linhas para a estação e para o celular. As reclamações chegaram em uma semana. Antes de redesenhar, é preciso revisar com método, priorizar e não contar o mesmo problema duas vezes.",
+    "en": "Jacarandá Transit launched a line board for the station and for phones. Complaints arrived within a week. Before redesigning, it needs a methodical review, prioritising and not counting the same problem twice."
+  },
+  "duracao": 16,
+  "conceitos": [
+    "avaliacao-heuristica",
+    "visibilidade-estado",
+    "severidade",
+    "dupla-contagem",
+    "usabilidade"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "vera",
+      "texto": {
+        "pt": "O painel do Transporte Jacarandá mostra as linhas que passam na estação. Só que as pessoas reclamam que não entendem nada.",
+        "en": "Jacarandá Transit's board shows the lines that stop at the station. But people complain they can't understand any of it."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Ainda não temos tempo nem verba para um teste com passageiros. Uma avaliação heurística é um bom começo: revisar o painel com princípios conhecidos de usabilidade.",
+        "en": "We don't yet have the time or budget for a test with passengers. A heuristic evaluation is a good start: reviewing the board with known usability principles."
+      }
+    },
+    {
+      "quem": "vera",
+      "texto": {
+        "pt": "Mas cuidado: avaliação heurística aponta suspeitas, não prova o que os passageiros vivem. E três revisores costumam achar o mesmo problema com palavras diferentes.",
+        "en": "But careful: a heuristic evaluation points to suspicions, it doesn't prove what passengers experience. And three reviewers often find the same problem in different words."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Quais problemas o painel tem, que princípio cada um fere e o que corrigir primeiro?",
+    "en": "What problems does the board have, which principle does each break and what should be fixed first?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Heurísticas são princípios que a área de usabilidade observou ao longo de décadas. Vamos usar cinco delas, as mais úteis aqui.",
+          "en": "Heuristics are principles the usability field has observed over decades. We'll use five of them, the most useful here."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Avaliação heurística",
+            "en": "Heuristic evaluation"
+          },
+          "simples": {
+            "pt": "Revisar uma interface com uma lista de princípios de usabilidade (as heurísticas), apontando onde cada um é desrespeitado. É rápida, mas não substitui testar com pessoas.",
+            "en": "Reviewing an interface against a list of usability principles (heuristics), pointing out where each is broken. It's quick, but it doesn't replace testing with people."
+          },
+          "diaADia": {
+            "pt": "Um inspetor confere a obra com o código de construção antes de alguém morar nela.",
+            "en": "An inspector checks a building against the building code before anyone lives in it."
+          },
+          "naMissao": {
+            "pt": "Vamos revisar o painel com cinco heurísticas.",
+            "en": "We'll review the board with five heuristics."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Heurística: visibilidade do estado do sistema",
+            "en": "Heuristic: visibility of system status"
+          },
+          "simples": {
+            "pt": "A interface mostra o que está acontecendo, a tempo: se a informação é atual, se algo está carregando, se a ação deu certo.",
+            "en": "The interface shows what's going on, in good time: whether information is current, whether something is loading, whether an action worked."
+          },
+          "diaADia": {
+            "pt": "O elevador que mostra o andar em que está.",
+            "en": "A lift that shows which floor it's on."
+          },
+          "naMissao": {
+            "pt": "O painel diz de quando são os horários?",
+            "en": "Does the board say how current the times are?"
+          }
+        },
+        {
+          "termo": {
+            "pt": "Heurística: correspondência com o mundo real",
+            "en": "Heuristic: match with the real world"
+          },
+          "simples": {
+            "pt": "A interface usa as palavras e a lógica de quem usa, não os códigos internos da empresa.",
+            "en": "The interface uses the words and logic of the people using it, not the company's internal codes."
+          },
+          "diaADia": {
+            "pt": "No ponto, a placa diz \"Centro\", não \"Rota 0412\".",
+            "en": "At the stop, the sign says \"Downtown\", not \"Route 0412\"."
+          },
+          "naMissao": {
+            "pt": "As linhas aparecem só como códigos.",
+            "en": "Lines appear only as codes."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Heurística: consistência e padrões",
+            "en": "Heuristic: consistency and standards"
+          },
+          "simples": {
+            "pt": "A mesma coisa aparece sempre do mesmo jeito, e a interface segue convenções que as pessoas já conhecem.",
+            "en": "The same thing always appears the same way, and the interface follows conventions people already know."
+          },
+          "diaADia": {
+            "pt": "Em todo relógio, os ponteiros giram para o mesmo lado.",
+            "en": "On every clock, the hands turn the same way."
+          },
+          "naMissao": {
+            "pt": "Os horários aparecem em três formatos diferentes.",
+            "en": "Times appear in three different formats."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Heurística: reconhecer em vez de lembrar",
+            "en": "Heuristic: recognition rather than recall"
+          },
+          "simples": {
+            "pt": "A interface deixa à vista o que a pessoa precisa, em vez de obrigá-la a lembrar de uma tela para outra.",
+            "en": "The interface keeps what people need in view, instead of making them remember it from one screen to the next."
+          },
+          "diaADia": {
+            "pt": "O cardápio com fotos, em vez de o garçom recitar os pratos.",
+            "en": "A menu with photos, instead of the waiter reciting the dishes."
+          },
+          "naMissao": {
+            "pt": "O filtro esquece a escolha a cada atualização.",
+            "en": "The filter forgets the choice on every refresh."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Heurística: ajudar a recuperar de erros",
+            "en": "Heuristic: help recover from errors"
+          },
+          "simples": {
+            "pt": "Quando algo dá errado, a mensagem diz em linguagem simples o que houve e o que fazer.",
+            "en": "When something goes wrong, the message says in plain language what happened and what to do."
+          },
+          "diaADia": {
+            "pt": "\"Linha interditada, use a ponte de cima\" em vez de \"Erro na via\".",
+            "en": "\"Lane closed, use the upper bridge\" instead of \"Road error\"."
+          },
+          "naMissao": {
+            "pt": "O alerta diz \"Operação parcial, cód. 7\".",
+            "en": "The alert says \"Partial operation, code 7\"."
+          }
+        },
+        {
+          "naEtapa": "prioridade",
+          "termo": {
+            "pt": "Severidade",
+            "en": "Severity"
+          },
+          "simples": {
+            "pt": "O quanto um problema pesa: quantas pessoas ele atinge, com que frequência e o quanto atrapalha. Serve para decidir o que corrigir primeiro.",
+            "en": "How much a problem weighs: how many people it affects, how often and how badly. It's used to decide what to fix first."
+          },
+          "diaADia": {
+            "pt": "Num hospital, quem tem dor no peito é atendido antes de quem torceu o dedo.",
+            "en": "In a hospital, chest pain is seen before a sprained finger."
+          },
+          "naMissao": {
+            "pt": "Vamos ordenar os problemas do painel pela severidade.",
+            "en": "We'll order the board's problems by severity."
+          }
+        },
+        {
+          "naEtapa": "dupla",
+          "termo": {
+            "pt": "Dupla contagem",
+            "en": "Double counting"
+          },
+          "simples": {
+            "pt": "Contar o mesmo problema duas vezes porque pessoas diferentes o descreveram com palavras diferentes. Infla a lista e distorce a prioridade.",
+            "en": "Counting the same problem twice because different people described it in different words. It inflates the list and distorts priority."
+          },
+          "diaADia": {
+            "pt": "Duas pessoas ligam para avisar do mesmo buraco na rua: é um buraco, não dois.",
+            "en": "Two people call to report the same pothole: it's one pothole, not two."
+          },
+          "naMissao": {
+            "pt": "Vamos juntar as listas de três revisores.",
+            "en": "We'll merge three reviewers' lists."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece as heurísticas. Vamos olhar o painel.",
+        "en": "Now you know the heuristics. Let's look at the board."
+      },
+      "pistas": []
+    },
+    {
+      "id": "revisao",
+      "tipo": "telas",
+      "acao": "marcar",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Revisar o painel",
+        "en": "Review the board"
+      },
+      "instrucao": {
+        "pt": "Marque as partes do painel que atrapalham o passageiro a saber qual ônibus pegar e quando. Gosto não conta. Encontre pelo menos 4 problemas.",
+        "en": "Mark the parts of the board that stop passengers knowing which bus to take and when. Taste doesn't count. Find at least 4 problems."
+      },
+      "tela": "painel-transporte",
+      "minimo": 4,
+      "zonas": [
+        {
+          "id": "logo",
+          "nome": {
+            "pt": "Logotipo e nome",
+            "en": "Logo and name"
+          },
+          "problema": false,
+          "fb": {
+            "pt": "Identificar o serviço ajuda a saber onde se está. Não é um problema.",
+            "en": "Naming the service helps people know where they are. Not a problem."
+          }
+        },
+        {
+          "id": "alerta",
+          "nome": {
+            "pt": "Alerta \"Operação parcial, cód. 7\"",
+            "en": "\"Partial operation, code 7\" alert"
+          },
+          "problema": true,
+          "natureza": "contexto",
+          "fb": {
+            "pt": "Diz que algo está errado, mas não qual linha nem o que fazer.",
+            "en": "It says something is wrong, but not which line or what to do."
+          }
+        },
+        {
+          "id": "filtro",
+          "nome": {
+            "pt": "Filtro que volta para \"Todas\"",
+            "en": "Filter that resets to \"All\""
+          },
+          "problema": true,
+          "natureza": "contexto",
+          "fb": {
+            "pt": "A pessoa precisa refazer a escolha a cada atualização.",
+            "en": "People must redo their choice on every refresh."
+          }
+        },
+        {
+          "id": "codigos",
+          "nome": {
+            "pt": "Linhas só com código",
+            "en": "Lines only as codes"
+          },
+          "problema": true,
+          "natureza": "contexto",
+          "fb": {
+            "pt": "\"L-0412\" não diz para onde o ônibus vai.",
+            "en": "\"L-0412\" doesn't say where the bus goes."
+          }
+        },
+        {
+          "id": "previsao",
+          "nome": {
+            "pt": "Horários em três formatos",
+            "en": "Times in three formats"
+          },
+          "problema": true,
+          "natureza": "contexto",
+          "fb": {
+            "pt": "Misturar \"14:32\", \"em 6 min\" e \"14h40\" obriga a fazer contas para comparar.",
+            "en": "Mixing \"14:32\", \"in 6 min\" and \"14h40\" forces people to do sums to compare."
+          }
+        },
+        {
+          "id": "mapa",
+          "nome": {
+            "pt": "Mapa ilustrado",
+            "en": "Illustrated map"
+          },
+          "problema": false,
+          "fb": {
+            "pt": "O mapa é decorativo e ocupa espaço, mas não há evidência de que impeça a tarefa. Pode ser revisto depois, não é um problema de uso.",
+            "en": "The map is decorative and takes space, but there's no evidence it blocks the task. It can be revisited later; it isn't a usability problem."
+          }
+        },
+        {
+          "id": "atualizado",
+          "nome": {
+            "pt": "\"dados de 13:45\", pequeno no rodapé",
+            "en": "\"data from 13:45\", small in the footer"
+          },
+          "problema": true,
+          "natureza": "regra",
+          "fb": {
+            "pt": "Ninguém percebe que os horários podem estar velhos.",
+            "en": "Nobody notices the times may be stale."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Cinco suspeitas fortes. Lembre: são achados de revisão, não ainda de teste com passageiros.",
+        "en": "Five strong suspicions. Remember: these are review findings, not yet passenger test results."
+      },
+      "pistas": [
+        {
+          "pt": "Imagine que você chega correndo na estação e precisa pegar o ônibus para o Centro. O que te confunde?",
+          "en": "Imagine you rush into the station and need the bus downtown. What confuses you?"
+        },
+        {
+          "pt": "Exemplo parcial: os códigos das linhas e o alerta com \"cód. 7\" são problemas; o logotipo não.",
+          "en": "Partial example: the line codes and the \"code 7\" alert are problems; the logo isn't."
+        },
+        {
+          "pt": "Problemas: alerta, filtro, códigos, formatos de horário e \"dados de 13:45\". Logotipo e mapa não.",
+          "en": "Problems: alert, filter, codes, time formats and \"data from 13:45\". Logo and map aren't."
+        }
+      ]
+    },
+    {
+      "id": "heuristicas",
+      "tipo": "classificar",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Que princípio cada um fere",
+        "en": "Which principle each one breaks"
+      },
+      "instrucao": {
+        "pt": "Ligue cada problema à heurística que ele desrespeita.",
+        "en": "Link each problem to the heuristic it breaks."
+      },
+      "categorias": [
+        {
+          "id": "visibilidade",
+          "nome": {
+            "pt": "Visibilidade do estado",
+            "en": "Visibility of status"
+          }
+        },
+        {
+          "id": "correspondencia",
+          "nome": {
+            "pt": "Mundo real",
+            "en": "Real world"
+          }
+        },
+        {
+          "id": "consistencia",
+          "nome": {
+            "pt": "Consistência",
+            "en": "Consistency"
+          }
+        },
+        {
+          "id": "reconhecer",
+          "nome": {
+            "pt": "Reconhecer em vez de lembrar",
+            "en": "Recognition over recall"
+          }
+        },
+        {
+          "id": "recuperar",
+          "nome": {
+            "pt": "Recuperar de erros",
+            "en": "Recover from errors"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "\"dados de 13:45\", minúsculo no rodapé",
+            "en": "\"data from 13:45\", tiny in the footer"
+          },
+          "certo": "visibilidade",
+          "fb": {
+            "pt": "A pessoa não percebe se a informação é atual.",
+            "en": "People can't tell whether the information is current."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Linhas só como \"L-0412\", sem destino",
+            "en": "Lines only as \"L-0412\", with no destination"
+          },
+          "certo": "correspondencia",
+          "fb": {
+            "pt": "Código interno em vez da palavra do passageiro: o destino.",
+            "en": "An internal code instead of the passenger's word: the destination."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Previsão 14:32\", \"em 6 min\" e \"14h40\" lado a lado",
+            "en": "\"ETA 14:32\", \"in 6 min\" and \"14h40\" side by side"
+          },
+          "certo": "consistencia",
+          "fb": {
+            "pt": "A mesma informação em três formatos.",
+            "en": "The same information in three formats."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O filtro \"Centro\" volta para \"Todas\" a cada atualização",
+            "en": "The \"Downtown\" filter resets to \"All\" on each refresh"
+          },
+          "certo": "reconhecer",
+          "fb": {
+            "pt": "Obriga a lembrar e refazer a escolha, em vez de mantê-la à vista.",
+            "en": "It forces people to remember and redo the choice, instead of keeping it in view."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Operação parcial, cód. 7\", sem dizer o que fazer",
+            "en": "\"Partial operation, code 7\", without saying what to do"
+          },
+          "certo": "recuperar",
+          "fb": {
+            "pt": "Diz que há um problema, mas não ajuda a contornar.",
+            "en": "It says there's a problem, but doesn't help work around it."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Cada problema ganhou um princípio. Isso ajuda a explicar a correção para a equipe do Jacarandá, que não estava na revisão.",
+        "en": "Each problem got a principle. That helps explain the fix to the Jacarandá team, who weren't in the review."
+      },
+      "pistas": [
+        {
+          "pt": "Releia os exemplos de cada heurística em \"Rever os termos\".",
+          "en": "Reread each heuristic's example under \"Review the terms\"."
+        },
+        {
+          "pt": "Exemplo parcial: os códigos ferem a correspondência com o mundo real; os três formatos ferem a consistência.",
+          "en": "Partial example: the codes break the real-world match; the three formats break consistency."
+        },
+        {
+          "pt": "Rodapé: visibilidade. Códigos: mundo real. Formatos: consistência. Filtro: reconhecer. Alerta: recuperar de erros.",
+          "en": "Footer: visibility. Codes: real world. Formats: consistency. Filter: recognition. Alert: recover from errors."
+        }
+      ]
+    },
+    {
+      "id": "prioridade",
+      "tipo": "ordenar",
+      "modo": "studio",
+      "titulo": {
+        "pt": "O que corrigir primeiro",
+        "en": "What to fix first"
+      },
+      "instrucao": {
+        "pt": "Ordene os problemas do mais severo para o menos severo. Leia o impacto e a frequência de cada um. Problemas com o mesmo peso podem ficar em qualquer ordem entre si.",
+        "en": "Order the problems from most to least severe. Read each one's impact and frequency. Problems with the same weight can sit in any order among themselves."
+      },
+      "rotuloPrevia": {
+        "pt": "Fila de correções",
+        "en": "Fix queue"
+      },
+      "itens": [
+        {
+          "id": "codigos",
+          "nivel": 1,
+          "nome": {
+            "pt": "Linhas só com código",
+            "en": "Lines only as codes"
+          },
+          "desc": {
+            "pt": "Todo mundo, toda vez: sem o destino, ninguém sabe qual linha pegar.",
+            "en": "Everyone, every time: without the destination, nobody knows which line to take."
+          },
+          "fb": {
+            "pt": "Os códigos atingem todos os passageiros em toda consulta. Esse vem primeiro.",
+            "en": "Codes affect every passenger on every check. This one comes first."
+          }
+        },
+        {
+          "id": "alerta",
+          "nivel": 2,
+          "nome": {
+            "pt": "Alerta \"cód. 7\"",
+            "en": "\"Code 7\" alert"
+          },
+          "desc": {
+            "pt": "Só em dias de interrupção, mas aí impede a viagem de quem não sabe se a linha parou.",
+            "en": "Only on disruption days, but then it stops the journey of anyone who can't tell if their line stopped."
+          },
+          "fb": {
+            "pt": "O alerta é raro, mas grave quando acontece: vem logo depois dos códigos.",
+            "en": "The alert is rare, but serious when it happens: it comes right after the codes."
+          }
+        },
+        {
+          "id": "previsao",
+          "nivel": 3,
+          "nome": {
+            "pt": "Horários em três formatos",
+            "en": "Times in three formats"
+          },
+          "desc": {
+            "pt": "Todo mundo, mas dá para entender com esforço.",
+            "en": "Everyone, but understandable with effort."
+          },
+          "fb": {
+            "pt": "Incomoda sempre, mas não impede a viagem. Fica no meio da fila.",
+            "en": "Always annoying, but doesn't stop the journey. It goes mid-queue."
+          }
+        },
+        {
+          "id": "atualizado",
+          "nivel": 3,
+          "nome": {
+            "pt": "\"dados de 13:45\" escondido",
+            "en": "Hidden \"data from 13:45\""
+          },
+          "desc": {
+            "pt": "Todo mundo, quando o painel trava; costuma estar atualizado.",
+            "en": "Everyone, when the board freezes; it's usually up to date."
+          },
+          "fb": {
+            "pt": "Pesa como os formatos: atinge todos, mas raramente impede a viagem.",
+            "en": "It weighs like the formats: affects everyone, but rarely stops the journey."
+          }
+        },
+        {
+          "id": "filtro",
+          "nivel": 4,
+          "nome": {
+            "pt": "Filtro que esquece",
+            "en": "Filter that forgets"
+          },
+          "desc": {
+            "pt": "Só quem usa o filtro; dá para refazer em um toque.",
+            "en": "Only filter users; it can be redone in one tap."
+          },
+          "fb": {
+            "pt": "Atinge menos gente e tem saída fácil. Vem por último.",
+            "en": "It affects fewer people and has an easy workaround. It comes last."
+          }
+        }
+      ],
+      "inicial": [
+        "filtro",
+        "previsao",
+        "codigos",
+        "atualizado",
+        "alerta"
+      ],
+      "concluido": {
+        "pt": "Severidade junta quantas pessoas, com que frequência e o quanto atrapalha. Os formatos de horário e o \"dados de 13:45\" empataram, e qualquer ordem entre eles vale.",
+        "en": "Severity combines how many people, how often and how badly. The time formats and the \"data from 13:45\" tied, and any order between them is fine."
+      },
+      "pistas": [
+        {
+          "pt": "Para cada um, pergunte: atinge todos ou alguns? Sempre ou às vezes? Impede a viagem ou só incomoda?",
+          "en": "For each, ask: does it affect everyone or some? Always or sometimes? Does it stop the journey or just annoy?"
+        },
+        {
+          "pt": "Exemplo parcial: os códigos vêm primeiro; o filtro, por último.",
+          "en": "Partial example: codes come first; the filter, last."
+        },
+        {
+          "pt": "Códigos, alerta, depois formatos e \"dados de 13:45\" (em qualquer ordem), e por fim o filtro.",
+          "en": "Codes, alert, then formats and \"data from 13:45\" (any order), and finally the filter."
+        }
+      ]
+    },
+    {
+      "id": "dupla",
+      "tipo": "evidencia",
+      "modo": "lab",
+      "titulo": {
+        "pt": "Três listas, quantos problemas?",
+        "en": "Three lists, how many problems?"
+      },
+      "instrucao": {
+        "pt": "Outros três revisores mandaram suas listas. Antes de levar à reunião, a Vera quer saber quantos problemas diferentes há de verdade.",
+        "en": "Three other reviewers sent their lists. Before the meeting, Vera wants to know how many different problems there really are."
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Revisor",
+            "en": "Reviewer"
+          },
+          {
+            "pt": "Achado",
+            "en": "Finding"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "Revisor 1",
+              "en": "Reviewer 1"
+            },
+            {
+              "pt": "As linhas aparecem só com código.",
+              "en": "Lines appear only as codes."
+            }
+          ],
+          [
+            {
+              "pt": "Revisor 1",
+              "en": "Reviewer 1"
+            },
+            {
+              "pt": "Os horários estão em formatos diferentes.",
+              "en": "Times are in different formats."
+            }
+          ],
+          [
+            {
+              "pt": "Revisor 2",
+              "en": "Reviewer 2"
+            },
+            {
+              "pt": "Não dá para saber para onde vai a L-0412.",
+              "en": "You can't tell where L-0412 goes."
+            }
+          ],
+          [
+            {
+              "pt": "Revisor 2",
+              "en": "Reviewer 2"
+            },
+            {
+              "pt": "O alerta não explica o que fazer.",
+              "en": "The alert doesn't explain what to do."
+            }
+          ],
+          [
+            {
+              "pt": "Revisor 3",
+              "en": "Reviewer 3"
+            },
+            {
+              "pt": "\"Cód. 7\" não significa nada para o passageiro.",
+              "en": "\"Code 7\" means nothing to passengers."
+            }
+          ],
+          [
+            {
+              "pt": "Revisor 3",
+              "en": "Reviewer 3"
+            },
+            {
+              "pt": "Previsões misturam relógio e minutos.",
+              "en": "ETAs mix clock time and minutes."
+            }
+          ],
+          [
+            {
+              "pt": "Revisor 3",
+              "en": "Reviewer 3"
+            },
+            {
+              "pt": "O filtro volta para \"Todas\".",
+              "en": "The filter goes back to \"All\"."
+            }
+          ]
+        ]
+      },
+      "pergunta": {
+        "pt": "Quantos problemas diferentes há nessas sete linhas?",
+        "en": "How many different problems are in these seven rows?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "Sete, um por linha da tabela.",
+            "en": "Seven, one per table row."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Isso conta descrições, não problemas. \"Só com código\" e \"para onde vai a L-0412\" são o mesmo problema.",
+            "en": "That counts descriptions, not problems. \"Only codes\" and \"where L-0412 goes\" are the same problem."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Quatro: códigos sem destino (revisores 1 e 2), formatos de horário (1 e 3), alerta sem explicação (2 e 3) e filtro que esquece (3).",
+            "en": "Four: codes without destination (reviewers 1 and 2), time formats (1 and 3), alert without explanation (2 and 3) and the forgetful filter (3)."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. E repare: o problema citado por mais revisores não é automaticamente o mais severo. Quantas pessoas acharam não é o mesmo que quantas pessoas ele atinge.",
+            "en": "Yes. And notice: the problem cited by most reviewers isn't automatically the most severe. How many reviewers found it isn't the same as how many people it affects."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Três, porque o filtro só um revisor achou e não conta.",
+            "en": "Three, because only one reviewer found the filter and it doesn't count."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Um problema achado por uma só pessoa continua sendo um problema. Juntar listas é tirar repetições, não descartar achados.",
+            "en": "A problem found by one person is still a problem. Merging lists means removing repeats, not discarding findings."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Sem dupla contagem, a lista mostra o tamanho real do trabalho, e a prioridade não fica distorcida por quem escreveu mais.",
+        "en": "Without double counting, the list shows the real size of the work, and priority isn't skewed by who wrote more."
+      },
+      "pistas": [
+        {
+          "pt": "Agrupe as linhas que falam da mesma coisa com palavras diferentes.",
+          "en": "Group rows that say the same thing in different words."
+        },
+        {
+          "pt": "Exemplo parcial: \"só com código\" e \"para onde vai a L-0412\" são um problema só.",
+          "en": "Partial example: \"only codes\" and \"where L-0412 goes\" are one problem."
+        },
+        {
+          "pt": "São quatro problemas: códigos, formatos, alerta e filtro.",
+          "en": "There are four problems: codes, formats, alert and filter."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o aplicativo da biblioteca",
+      "en": "A new case: the library app"
+    },
+    "fala": {
+      "quem": "vera",
+      "texto": {
+        "pt": "No aplicativo da biblioteca, depois de tocar em \"Renovar\", nada muda na tela. Muita gente toca três ou quatro vezes. Como você registraria esse achado?",
+        "en": "In the library app, after tapping \"Renew\", nothing changes on screen. Many people tap three or four times. How would you record this finding?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha o registro.",
+      "en": "Pick the record."
+    },
+    "pergunta": {
+      "pt": "Como registrar esse achado?",
+      "en": "How to record this finding?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Fere a visibilidade do estado do sistema: a pessoa não sabe se a renovação deu certo. Atinge todos que renovam, sempre; severidade alta. Sugestão a testar: confirmar na tela com a nova data.",
+          "en": "It breaks visibility of system status: people don't know if renewal worked. It affects everyone who renews, every time; high severity. Suggestion to test: confirm on screen with the new date."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Problema, princípio, contexto, severidade e uma sugestão que ainda será testada.",
+          "en": "Yes. Problem, principle, context, severity and a suggestion still to be tested."
+        }
+      },
+      {
+        "texto": {
+          "pt": "O botão \"Renovar\" é feio.",
+          "en": "The \"Renew\" button is ugly."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Gosto não é diagnóstico. O problema é a falta de retorno, não a aparência.",
+          "en": "Taste isn't a diagnosis. The problem is the lack of feedback, not the look."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Fere a consistência, porque outros aplicativos fazem diferente.",
+          "en": "It breaks consistency, because other apps do it differently."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Pode até ser, mas o centro do problema é a pessoa não saber se a ação funcionou: visibilidade do estado.",
+          "en": "Perhaps, but the core of the problem is people not knowing if the action worked: visibility of status."
+        },
+        "parcial": true
+      }
+    ],
+    "concluido": {
+      "pt": "Você aplicou o método a outro serviço: problema, princípio, contexto e severidade.",
+      "en": "You applied the method to another service: problem, principle, context and severity."
+    },
+    "pistas": [
+      {
+        "pt": "O que a pessoa não consegue saber depois de tocar?",
+        "en": "What can't the person know after tapping?"
+      },
+      {
+        "pt": "Exemplo parcial: o bom registro cita a heurística, quem é atingido e com que frequência.",
+        "en": "Partial example: a good record names the heuristic, who is affected and how often."
+      },
+      {
+        "pt": "É o registro que cita a visibilidade do estado do sistema e a severidade alta.",
+        "en": "It's the record citing visibility of system status and high severity."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que entregar ao Transporte Jacarandá?",
+      "en": "What to deliver to Jacarandá Transit?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Uma lista com os sete achados dos revisores.",
+          "en": "A list of the reviewers' seven findings."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Com repetições, a lista parece maior do que é e a prioridade fica confusa.",
+          "en": "With repeats, the list looks bigger than it is and priority gets muddled."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Cinco problemas distintos, cada um ligado a uma heurística, com contexto, impacto e severidade; a ordem de correção; e o aviso de que são suspeitas de revisão, a confirmar com passageiros.",
+          "en": "Five distinct problems, each linked to a heuristic, with context, impact and severity; the fix order; and a note that these are review suspicions, to be confirmed with passengers."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Organizado, sem dupla contagem e honesto sobre o que a revisão pode afirmar.",
+          "en": "Yes. Organised, without double counting and honest about what the review can claim."
+        }
+      },
+      {
+        "texto": {
+          "pt": "O painel é ruim e precisa ser refeito.",
+          "en": "The board is bad and must be redone."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Vago e sem prioridade. O Jacarandá não saberia por onde começar.",
+          "en": "Vague and unprioritised. Jacarandá wouldn't know where to start."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "O Transporte Jacarandá, o painel e os revisores são fictícios. Avaliação heurística aponta suspeitas com base em princípios; só testes com passageiros, incluindo pessoas com deficiência, mostram o impacto real.",
+      "en": "Jacarandá Transit, the board and the reviewers are fictional. Heuristic evaluation points to suspicions based on principles; only tests with passengers, including disabled people, show the real impact."
+    }
+  },
+  "fecho": {
+    "quem": "vera",
+    "texto": {
+      "pt": "Criticar bem é apontar o problema, dizer por que ele importa e para quem, e deixar espaço para a evidência mudar a sua opinião.",
+      "en": "Critiquing well means pointing out the problem, saying why it matters and to whom, and leaving room for evidence to change your mind."
+    }
+  }
+}

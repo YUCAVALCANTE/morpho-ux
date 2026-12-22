@@ -4,6 +4,7 @@
 import { t, tx, L } from '../i18n.js';
 import { h, ic, som, limpar, anunciar } from '../ui.js';
 import { avaliarWireframe, mover } from '../logica.js';
+import { MAQUETES } from '../maquetes.js';
 
 const TAMANHOS = [
   { id: 'pequeno', curto: { pt: 'P', en: 'S' }, nome: { pt: 'pequeno', en: 'small' } },
@@ -19,8 +20,8 @@ export function celularWire(blocos, catalogo, rotulo) {
       h('span', { class: 'wf-rotulo' }, nome(b.id)),
       h('span', { class: 'wf-linhas', 'aria-hidden': 'true' }, h('i'), h('i'), b.tamanho !== 'pequeno' ? h('i') : null))));
   const desc = blocos.map((b, i) => L(`${i + 1}. ${nome(b.id)} (${tx(TAMANHOS.find(x => x.id === b.tamanho).nome)})`, `${i + 1}. ${nome(b.id)} (${tx(TAMANHOS.find(x => x.id === b.tamanho).nome)})`)).join('; ');
-  return h('figure', { class: 'wf-celular', role: 'img', 'aria-label': `${rotulo}: ${desc || L('tela vazia', 'empty screen')}` },
-    h('div', { class: 'wf-moldura', 'aria-hidden': 'true' }, h('span', { class: 'wf-status' }), lista),
+  return h('figure', { class: 'wf-celular' },
+    h('div', { class: 'wf-moldura', role: 'img', 'aria-label': `${rotulo}: ${desc || L('tela vazia', 'empty screen')}` }, h('span', { class: 'wf-status' }), lista),
     h('figcaption', {}, rotulo));
 }
 
@@ -28,7 +29,7 @@ export function etapa(ctx, def) {
   let blocos = def.inicial.map(b => ({ ...b }));
   const nome = id => tx(def.blocos.find(b => b.id === id)?.nome);
   const caixaCel = h('div', { class: 'wf-previa' });
-  const desenharCel = () => limpar(caixaCel).append(celularWire(blocos, def.blocos, L(`Tela inicial para ${tx(def.persona.nome)}`, `Home screen for ${tx(def.persona.nome)}`)));
+  const desenharCel = () => limpar(caixaCel).append(celularWire(blocos, def.blocos, def.rotuloTela ? tx(def.rotuloTela) : L(`Tela inicial para ${tx(def.persona.nome)}`, `Home screen for ${tx(def.persona.nome)}`)));
   const lista = h('ol', { class: 'ordem-lista wf-lista' });
   const fora = h('ul', { class: 'wf-fora' });
 
@@ -93,6 +94,8 @@ export function etapa(ctx, def) {
 
   desenharControles();
   desenharCel();
+  // "tela": a interface de partida (por exemplo, a versão de computador que vai virar celular).
+  if (def.tela) ctx.palco.append(MAQUETES[def.tela]());
   ctx.palco.append(
     h('div', { class: 'wf-persona' },
       h('p', { class: 'kicker' }, L('Para quem', 'For whom')),

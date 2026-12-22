@@ -59,3 +59,25 @@ A auditoria visual da Code Fauna reprovou as telas internas: só a abertura tinh
 - **Progresso:** é mostrado como objetos de designer: amostras de cor por missão, fichas de cor na régua das etapas e alfinetes nas estações.
 - **Morpho:** voa pela página e pousa na sala da próxima missão, no título da etapa e na faixa de cada tela. Comemora acertos, inclina a cabeça nos erros e festeja no resultado. É decorativa (`aria-hidden`), porque o retorno em texto continua sendo a fonte da informação. Com "reduzir movimento", fica parada.
 - **Código e acessibilidade:** tudo está em `css/atelier.css` e `js/atelier.js`. Os recortes das salas saem do mesmo `img/atelier-iris.svg`. A auditoria de acessibilidade do CI continua sem problemas.
+
+## 9. Os 12 módulos e o projeto final (versão 1.0, dez/2026)
+
+Com o pedido do usuário para completar o GDD, os oito módulos que faltavam ganharam uma missão cada, e o projeto final entrou como segunda missão do módulo 12. Os casos se encadeiam para que a pessoa veja o mesmo problema evoluir:
+
+| Módulo | Missão | Cenário |
+|---|---|---|
+| 02 · Listen | Perguntas que não empurram | Centro Cultural Aroeira: roteiro de entrevista, observação x interpretação, amostra e consentimento |
+| 03 · Map | Uma inscrição que ninguém termina | Escola Aberta Jatobá (Missão de referência A): temas por afinidade, jornada, origem das hipóteses, problema sem solução |
+| 06 · Visual Language | Da tela grande para o bolso | Aroeira: programação do computador para o celular, escala tipográfica e reflow a 320 px |
+| 07 · Components | Um botão, três jeitos | Aroeira: inventário, tokens, variantes e estados (normal, foco, erro, desabilitado, carregando), com exceção justificada |
+| 08 · Interact | Entrar, errar e voltar | Jatobá: protótipo clicável com completar, cancelar e recuperar; mensagens acionáveis; transferência para quem está sem e-mail (como pede a Missão A) |
+| 10 · Critique | O painel que ninguém entende | Transporte Jacarandá: avaliação heurística, severidade e dupla contagem |
+| 11 · Test | O teste que contradiz a hipótese | Jatobá (Missão de referência C): 8/10 x 9/10, erros recuperáveis, limite da amostra e próxima hipótese |
+| 12 · Deliver | A entrega que se explica | Jatobá: rastreabilidade problema → evidência → decisão → protótipo → teste, critérios de aceitação e riscos |
+| 12 · Deliver | Projeto final: Serviço para todos | os 12 entregáveis do GDD, a rubrica de 5 dimensões (20/20/25/25/10, meta de 75% e nenhuma barreira crítica) aplicada ao projeto da Iara, e o roteiro em Markdown para a pessoa fazer o seu fora do jogo |
+
+Escolhas:
+
+- **O projeto final não é avaliado pelo jogo.** O GDD pede rubrica e revisão humana em desafios abertos, "não um suposto avaliador infalível". Por isso a missão ensina a usar a rubrica num projeto fictício (aceitando até um nível de diferença da referência) e entrega o roteiro para o projeto real, que a pessoa faz no papel ou numa ferramenta de desenho.
+- **Cinco tipos de interação novos**, todos por teclado: `ordenar`, `estados`, `fluxo`, `metricas` e `rubrica` (veja [modelo-de-missao.md](modelo-de-missao.md)).
+- **Certificado:** o mínimo passou de 4 para 13 missões (todas as jogáveis), e a carga horária foi recalculada pela soma das durações (209 min ≈ 3 horas).
