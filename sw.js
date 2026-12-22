@@ -1,7 +1,7 @@
 // Deixa o Morpho.ux jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
 // As fontes ficam no próprio repositório (fontes/), então tudo vem da mesma origem.
-const VERSAO = 'morpho-ux-v9';
+const VERSAO = 'morpho-ux-v11';
 const BASICO = [
   "./",
   "index.html",
@@ -26,6 +26,11 @@ const BASICO = [
   "js/missoes/estrutura.js",
   "js/missoes/wireframe.js",
   "js/missoes/conceitos.js",
+  "js/missoes/estados.js",
+  "js/missoes/fluxo.js",
+  "js/missoes/metricas.js",
+  "js/missoes/ordenar.js",
+  "js/missoes/rubrica.js",
   "js/conta.js",
   "js/certificado.js",
   "js/atelier.js",
@@ -36,6 +41,15 @@ const BASICO = [
   "conteudo/missoes/onde-esta-meu-jogo.json",
   "conteudo/missoes/duas-entradas.json",
   "conteudo/missoes/informacao-invisivel.json",
+  "conteudo/missoes/inscricao-que-ninguem-termina.json",
+  "conteudo/missoes/perguntas-que-nao-empurram.json",
+  "conteudo/missoes/da-tela-grande-para-o-bolso.json",
+  "conteudo/missoes/entrar-errar-e-voltar.json",
+  "conteudo/missoes/um-botao-tres-jeitos.json",
+  "conteudo/missoes/entrega-que-se-explica.json",
+  "conteudo/missoes/o-painel-que-ninguem-entende.json",
+  "conteudo/missoes/o-teste-que-contradiz.json",
+  "conteudo/missoes/servico-para-todos.json",
   "manifest.webmanifest",
   "img/icone.svg",
   "img/icone-512.png",
@@ -46,7 +60,7 @@ const BASICO = [
   "img/vera.svg",
   "fontes/plus-jakarta-sans-latin-wght-normal.woff2",
   "fontes/plus-jakarta-sans-latin-ext-wght-normal.woff2",
-  "fontes/plus-jakarta-sans-latin-wght-italic.woff2"
+  "fontes/plus-jakarta-sans-latin-wght-italic.woff2",
 ];
 
 self.addEventListener('install', e => {

@@ -1,0 +1,799 @@
+{
+  "id": "perguntas-que-nao-empurram",
+  "modulo": 2,
+  "titulo": {
+    "pt": "Perguntas que não empurram",
+    "en": "Questions that don't push"
+  },
+  "resumo": {
+    "pt": "As inscrições nas oficinas gratuitas do Centro Cultural Aroeira caíram pela metade desde que passaram a ser on-line. Antes de mexer em qualquer tela, a equipe precisa ouvir as pessoas do jeito certo.",
+    "en": "Sign-ups for the Aroeira Cultural Centre's free workshops halved since they moved online. Before touching any screen, the team needs to listen to people the right way."
+  },
+  "duracao": 17,
+  "conceitos": [
+    "pesquisa-usuarios",
+    "pergunta-neutra",
+    "observacao-interpretacao",
+    "amostra",
+    "consentimento"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "luma",
+      "texto": {
+        "pt": "O Centro Cultural Aroeira me chamou. Antes, as pessoas se inscreviam nas oficinas no balcão. Agora é tudo pelo site, e as inscrições caíram pela metade.",
+        "en": "The Aroeira Cultural Centre called me. People used to sign up for workshops at the front desk. Now it's all on the website, and sign-ups have halved."
+      }
+    },
+    {
+      "quem": "luma",
+      "texto": {
+        "pt": "A coordenação já tem um palpite: \"o formulário é comprido\". Pode ser. Mas, se eu perguntar \"o formulário é comprido demais?\", quase todo mundo vai dizer que sim.",
+        "en": "The coordinators already have a hunch: \"the form is too long\". Maybe. But if I ask \"is the form too long?\", almost everyone will say yes."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Então a primeira tarefa é preparar perguntas que não empurram a resposta. Depois, separar o que as pessoas fizeram do que a gente acha que elas sentiram.",
+        "en": "So the first task is to prepare questions that don't push the answer. Then, to separate what people did from what we think they felt."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Como ouvir as pessoas sem induzir a resposta, e o que podemos concluir do que ouvimos?",
+    "en": "How do we listen to people without leading the answer, and what can we conclude from what we heard?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "luma",
+        "texto": {
+          "pt": "Eu sou a Luma e cuido da pesquisa do Atelier. Antes de entrevistar alguém, vou explicar as ideias principais. Nenhuma exige experiência.",
+          "en": "I'm Luma and I look after research at the Atelier. Before we interview anyone, I'll explain the main ideas. None of them needs experience."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Pesquisa com usuários",
+            "en": "User research"
+          },
+          "simples": {
+            "pt": "É conversar, observar e medir com as pessoas que usam um serviço, para entender o que elas precisam antes de decidir a solução.",
+            "en": "It's talking to, observing and measuring the people who use a service, to understand what they need before deciding on a solution."
+          },
+          "diaADia": {
+            "pt": "Antes de mudar o cardápio, o dono do restaurante pergunta aos clientes o que eles pedem e o que sobra no prato.",
+            "en": "Before changing the menu, a restaurant owner asks customers what they order and what they leave on the plate."
+          },
+          "naMissao": {
+            "pt": "Vamos preparar entrevistas com quem tentou se inscrever nas oficinas.",
+            "en": "We'll prepare interviews with people who tried to sign up for workshops."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Pergunta neutra",
+            "en": "Neutral question"
+          },
+          "simples": {
+            "pt": "Pede para a pessoa contar o que viveu, sem sugerir a resposta. Costuma começar com \"conte\", \"como foi\" ou \"o que aconteceu\".",
+            "en": "It asks people to tell what they lived through, without suggesting the answer. It often starts with \"tell me\", \"how was it\" or \"what happened\"."
+          },
+          "diaADia": {
+            "pt": "\"Como foi a viagem?\" deixa a pessoa falar. \"A viagem foi cansativa, né?\" já entrega a resposta.",
+            "en": "\"How was the trip?\" lets people talk. \"The trip was tiring, wasn't it?\" already hands them the answer."
+          },
+          "naMissao": {
+            "pt": "\"Conte como foi a última vez que você tentou se inscrever.\"",
+            "en": "\"Tell me about the last time you tried to sign up.\""
+          }
+        },
+        {
+          "termo": {
+            "pt": "Pergunta que induz",
+            "en": "Leading question"
+          },
+          "simples": {
+            "pt": "É a pergunta que empurra a pessoa para uma resposta, porque já traz uma opinião ou um problema pressuposto. Muita gente concorda só para ser gentil.",
+            "en": "It's a question that pushes people towards an answer, because it already carries an opinion or an assumed problem. Many people agree just to be polite."
+          },
+          "diaADia": {
+            "pt": "\"Você não acha que está frio aqui?\" faz a pessoa pensar no frio, mesmo que ela não tenha sentido.",
+            "en": "\"Don't you think it's cold in here?\" makes people think about the cold, even if they hadn't felt it."
+          },
+          "naMissao": {
+            "pt": "\"O formulário é comprido demais?\" já diz qual é o problema.",
+            "en": "\"Is the form too long?\" already says what the problem is."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Pergunta sobre o futuro",
+            "en": "Question about the future"
+          },
+          "simples": {
+            "pt": "Pergunta o que a pessoa faria numa situação imaginária. As respostas costumam ser otimistas e pouco confiáveis: é melhor perguntar sobre o que já aconteceu.",
+            "en": "It asks what someone would do in an imagined situation. Answers tend to be optimistic and unreliable: it's better to ask about what has already happened."
+          },
+          "diaADia": {
+            "pt": "Muita gente diz que vai à academia três vezes por semana \"a partir de segunda\".",
+            "en": "Lots of people say they'll go to the gym three times a week \"starting Monday\"."
+          },
+          "naMissao": {
+            "pt": "\"Você usaria um app só para as oficinas?\" fala de um app que nem existe.",
+            "en": "\"Would you use an app just for workshops?\" talks about an app that doesn't even exist."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Observação",
+            "en": "Observation"
+          },
+          "simples": {
+            "pt": "É o que se viu ou ouviu, do jeito que aconteceu: uma ação, um tempo, uma frase dita pela pessoa.",
+            "en": "It's what was seen or heard, as it happened: an action, a time, a sentence the person said."
+          },
+          "diaADia": {
+            "pt": "\"O ônibus passou às 8h20\" é observação.",
+            "en": "\"The bus came at 8:20\" is an observation."
+          },
+          "naMissao": {
+            "pt": "\"Dona Célia rolou a página três vezes procurando o botão.\"",
+            "en": "\"Mrs Célia scrolled the page three times looking for the button.\""
+          }
+        },
+        {
+          "termo": {
+            "pt": "Interpretação",
+            "en": "Interpretation"
+          },
+          "simples": {
+            "pt": "É a explicação que alguém dá para o que observou. Pode estar certa ou errada, por isso precisa ficar separada da observação e ser conferida.",
+            "en": "It's the explanation someone gives for what they observed. It may be right or wrong, so it must stay separate from the observation and be checked."
+          },
+          "diaADia": {
+            "pt": "\"O motorista estava atrasado de propósito\" é interpretação.",
+            "en": "\"The driver was late on purpose\" is an interpretation."
+          },
+          "naMissao": {
+            "pt": "\"Ela não tem paciência com tecnologia.\"",
+            "en": "\"She has no patience with technology.\""
+          }
+        },
+        {
+          "naEtapa": "amostra",
+          "termo": {
+            "pt": "Amostra",
+            "en": "Sample"
+          },
+          "simples": {
+            "pt": "São as pessoas que participaram da pesquisa. Ela mostra o que acontece com quem foi ouvido; para falar de outros grupos, é preciso ouvir esses grupos também.",
+            "en": "The people who took part in the research. It shows what happens to those who were heard; to speak about other groups, you need to hear those groups too."
+          },
+          "diaADia": {
+            "pt": "Provar uma colher da panela diz muito sobre o tempero, mas nada sobre a outra panela.",
+            "en": "Tasting a spoonful from the pot says a lot about the seasoning, but nothing about the other pot."
+          },
+          "naMissao": {
+            "pt": "Os oito relatos vieram de quem usou o computador da biblioteca à tarde.",
+            "en": "The eight accounts came from people using the library computer in the afternoon."
+          }
+        },
+        {
+          "naEtapa": "plano",
+          "termo": {
+            "pt": "Consentimento",
+            "en": "Consent"
+          },
+          "simples": {
+            "pt": "É a autorização livre e informada para participar: a pessoa sabe o objetivo, o que será guardado e que pode parar quando quiser, sem prejuízo.",
+            "en": "Free and informed permission to take part: the person knows the purpose, what will be kept and that they can stop whenever they want, without penalty."
+          },
+          "diaADia": {
+            "pt": "O médico explica o exame e pergunta se pode fazer antes de começar.",
+            "en": "The doctor explains the exam and asks whether they may go ahead before starting."
+          },
+          "naMissao": {
+            "pt": "Gravar a entrevista só com licença, e sem o nome da pessoa no relatório.",
+            "en": "Recording the interview only with permission, and without the person's name in the report."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece as ideias principais. Vamos revisar o roteiro de entrevista que a coordenação escreveu.",
+        "en": "Now you know the main ideas. Let's review the interview script the coordinators wrote."
+      },
+      "pistas": []
+    },
+    {
+      "id": "roteiro",
+      "tipo": "classificar",
+      "modo": "studio",
+      "titulo": {
+        "pt": "O roteiro da coordenação",
+        "en": "The coordinators' script"
+      },
+      "instrucao": {
+        "pt": "A coordenação escreveu estas perguntas para as entrevistas. Classifique cada uma. Só as neutras ficam no roteiro final.",
+        "en": "The coordinators wrote these questions for the interviews. Classify each one. Only the neutral ones stay in the final script."
+      },
+      "categorias": [
+        {
+          "id": "neutra",
+          "nome": {
+            "pt": "Pergunta neutra",
+            "en": "Neutral question"
+          }
+        },
+        {
+          "id": "induz",
+          "nome": {
+            "pt": "Pergunta que induz",
+            "en": "Leading question"
+          }
+        },
+        {
+          "id": "futuro",
+          "nome": {
+            "pt": "Pergunta sobre o futuro",
+            "en": "Question about the future"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "Conte como foi a última vez que você tentou se inscrever numa oficina.",
+            "en": "Tell me about the last time you tried to sign up for a workshop."
+          },
+          "certo": "neutra",
+          "fb": {
+            "pt": "Pede um caso real e deixa a pessoa escolher o que contar.",
+            "en": "It asks for a real case and lets the person choose what to tell."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Você não acha que o formulário é comprido demais?",
+            "en": "Don't you think the form is too long?"
+          },
+          "certo": "induz",
+          "fb": {
+            "pt": "Já traz o problema e a opinião. A pessoa tende a concordar.",
+            "en": "It already brings the problem and the opinion. People tend to agree."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Você usaria um app só para as oficinas?",
+            "en": "Would you use an app just for the workshops?"
+          },
+          "certo": "futuro",
+          "fb": {
+            "pt": "Fala de algo que não existe. O \"sim\" não diz se a pessoa usaria de verdade.",
+            "en": "It's about something that doesn't exist. A \"yes\" doesn't say whether they really would."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O que aconteceu depois que você escolheu a oficina?",
+            "en": "What happened after you chose the workshop?"
+          },
+          "certo": "neutra",
+          "fb": {
+            "pt": "Segue a história sem sugerir se foi bom ou ruim.",
+            "en": "It follows the story without suggesting whether it went well or badly."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Quanto o cadastro confuso te atrapalhou?",
+            "en": "How much did the confusing sign-up get in your way?"
+          },
+          "certo": "induz",
+          "fb": {
+            "pt": "Pressupõe que o cadastro é confuso e que atrapalhou. Só falta a pessoa dizer quanto.",
+            "en": "It assumes the sign-up is confusing and got in the way. The person only has to say how much."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Se a inscrição fosse pelo WhatsApp, você se inscreveria mais?",
+            "en": "If you could sign up through WhatsApp, would you sign up more?"
+          },
+          "certo": "futuro",
+          "fb": {
+            "pt": "Pede uma previsão sobre um cenário imaginário; as pessoas costumam ser otimistas.",
+            "en": "It asks for a prediction about an imagined scenario; people tend to be optimistic."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Onde você estava e que aparelho usava quando tentou?",
+            "en": "Where were you and what device were you using when you tried?"
+          },
+          "certo": "neutra",
+          "fb": {
+            "pt": "Pergunta sobre o contexto real, sem julgamento.",
+            "en": "It asks about the real context, without judgement."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Sobraram três perguntas neutras. As outras não somem: viram perguntas abertas, como \"o que você achou do tamanho do formulário?\", ou saem do roteiro.",
+        "en": "Three neutral questions remain. The others don't just vanish: they become open questions, such as \"what did you think of the form's length?\", or leave the script."
+      },
+      "pistas": [
+        {
+          "pt": "Procure perguntas que já trazem uma opinião (\"não acha que…\", \"confuso\") ou que falam de algo imaginário (\"usaria\", \"se fosse\").",
+          "en": "Look for questions that already carry an opinion (\"don't you think…\", \"confusing\") or that talk about something imagined (\"would you\", \"if it were\")."
+        },
+        {
+          "pt": "Exemplo parcial: \"Conte como foi…\" e \"O que aconteceu depois…\" são neutras; \"Você usaria um app…\" é sobre o futuro.",
+          "en": "Partial example: \"Tell me about…\" and \"What happened after…\" are neutral; \"Would you use an app…\" is about the future."
+        },
+        {
+          "pt": "Neutras: a primeira, a quarta e a última. Induzem: \"não acha que é comprido\" e \"cadastro confuso\". Futuro: o app e o WhatsApp.",
+          "en": "Neutral: the first, the fourth and the last. Leading: \"don't you think it's too long\" and \"confusing sign-up\". Future: the app and WhatsApp."
+        }
+      ]
+    },
+    {
+      "id": "notas",
+      "tipo": "classificar",
+      "modo": "lab",
+      "titulo": {
+        "pt": "O que vimos e o que achamos",
+        "en": "What we saw and what we think"
+      },
+      "instrucao": {
+        "pt": "A Luma acompanhou oito pessoas tentando se inscrever. Estas são frases das anotações da equipe. Separe o que foi observado do que é interpretação.",
+        "en": "Luma followed eight people trying to sign up. These are sentences from the team's notes. Separate what was observed from what is interpretation."
+      },
+      "fala": {
+        "quem": "luma",
+        "texto": {
+          "pt": "Uma frase dita pela pessoa, entre aspas, também é observação: é o que ouvimos. A explicação que damos para ela é que é interpretação.",
+          "en": "A sentence the person said, in quotes, is also an observation: it's what we heard. The explanation we give for it is the interpretation."
+        }
+      },
+      "categorias": [
+        {
+          "id": "observacao",
+          "nome": {
+            "pt": "Observação",
+            "en": "Observation"
+          }
+        },
+        {
+          "id": "interpretacao",
+          "nome": {
+            "pt": "Interpretação",
+            "en": "Interpretation"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "Dona Célia rolou a página três vezes procurando o botão de enviar.",
+            "en": "Mrs Célia scrolled the page three times looking for the submit button."
+          },
+          "certo": "observacao",
+          "fb": {
+            "pt": "Descreve uma ação que dá para ver e contar.",
+            "en": "It describes an action you can see and count."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Ela não tem paciência com tecnologia.",
+            "en": "She has no patience with technology."
+          },
+          "certo": "interpretacao",
+          "fb": {
+            "pt": "É um julgamento sobre a pessoa. As anotações mostram outra coisa: o botão estava escondido.",
+            "en": "It's a judgement about the person. The notes show something else: the button was hidden."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Seis das oito pessoas pararam no campo de CPF.",
+            "en": "Six of the eight people stopped at the tax ID field."
+          },
+          "certo": "observacao",
+          "fb": {
+            "pt": "É uma contagem do que aconteceu na sessão.",
+            "en": "It's a count of what happened in the session."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O formulário é intimidador.",
+            "en": "The form is intimidating."
+          },
+          "certo": "interpretacao",
+          "fb": {
+            "pt": "É uma explicação possível. Precisa de evidência para virar conclusão.",
+            "en": "It's a possible explanation. It needs evidence to become a conclusion."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Rafael disse: \"Achei que já estava inscrito quando chegou o e-mail.\"",
+            "en": "Rafael said: \"I thought I was already signed up when the email arrived.\""
+          },
+          "certo": "observacao",
+          "fb": {
+            "pt": "É uma frase dita pelo participante, registrada como foi dita.",
+            "en": "It's a sentence the participant said, recorded as said."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Os mais velhos não leem as instruções.",
+            "en": "Older people don't read instructions."
+          },
+          "certo": "interpretacao",
+          "fb": {
+            "pt": "Generaliza para um grupo inteiro a partir de poucas sessões, e ainda culpa as pessoas.",
+            "en": "It generalises to a whole group from a few sessions, and blames people too."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Notas separadas assim deixam outra pessoa da equipe conferir as conclusões. \"Seis de oito pararam no CPF\" é um fato da sessão; \"intimidador\" é uma hipótese a testar.",
+        "en": "Notes split like this let someone else on the team check the conclusions. \"Six of eight stopped at the tax ID\" is a session fact; \"intimidating\" is a hypothesis to test."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte: dá para ver ou ouvir isso numa gravação? Se sim, é observação.",
+          "en": "Ask: could you see or hear this on a recording? If so, it's an observation."
+        },
+        {
+          "pt": "Exemplo parcial: \"rolou a página três vezes\" é observação; \"não tem paciência\" é interpretação.",
+          "en": "Partial example: \"scrolled the page three times\" is an observation; \"has no patience\" is an interpretation."
+        },
+        {
+          "pt": "Observações: Dona Célia rolando a página, seis de oito no CPF e a frase do Rafael. As outras três são interpretações.",
+          "en": "Observations: Mrs Célia scrolling, six of eight at the tax ID and Rafael's sentence. The other three are interpretations."
+        }
+      ]
+    },
+    {
+      "id": "amostra",
+      "tipo": "evidencia",
+      "modo": "lab",
+      "titulo": {
+        "pt": "Quem foi ouvido",
+        "en": "Who was heard"
+      },
+      "instrucao": {
+        "pt": "Veja quem participou das oito sessões e escolha a conclusão que essa amostra sustenta.",
+        "en": "See who took part in the eight sessions and pick the conclusion this sample supports."
+      },
+      "fala": {
+        "quem": "luma",
+        "texto": {
+          "pt": "Recrutei todo mundo na biblioteca do centro, nas tardes de semana. Foi o que deu para fazer em uma semana.",
+          "en": "I recruited everyone at the centre's library, on weekday afternoons. That's what we could do in one week."
+        }
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Grupo",
+            "en": "Group"
+          },
+          {
+            "pt": "Pessoas",
+            "en": "People"
+          },
+          {
+            "pt": "Pararam no CPF",
+            "en": "Stopped at tax ID"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "Usaram o computador da biblioteca, à tarde",
+              "en": "Used the library computer, in the afternoon"
+            },
+            "8 / 8",
+            "6 / 8"
+          ],
+          [
+            {
+              "pt": "Usaram o celular",
+              "en": "Used a phone"
+            },
+            "0 / 8",
+            "—"
+          ],
+          [
+            {
+              "pt": "Tentaram à noite ou no fim de semana",
+              "en": "Tried at night or at the weekend"
+            },
+            "0 / 8",
+            "—"
+          ]
+        ]
+      },
+      "pergunta": {
+        "pt": "O que esses oito relatos permitem concluir?",
+        "en": "What can these eight accounts support?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "75% do público do Aroeira trava no campo de CPF.",
+            "en": "75% of Aroeira's audience gets stuck at the tax ID field."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Seis de oito é o que aconteceu com quem foi ouvido. Oito pessoas de um mesmo lugar e horário não representam todo o público.",
+            "en": "Six of eight is what happened to those who were heard. Eight people from the same place and time don't represent the whole audience."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O campo de CPF é uma barreira real para quem usa o computador da biblioteca. Ainda não sabemos se vale para quem se inscreve pelo celular, à noite; é preciso ouvir esse grupo também.",
+            "en": "The tax ID field is a real barrier for people using the library computer. We don't yet know whether it applies to people signing up by phone at night; we need to hear that group too."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Você afirmou o que a amostra mostra e disse quem ficou de fora.",
+            "en": "Yes. You claimed what the sample shows and said who was left out."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Os relatos não servem para nada, porque oito pessoas é pouco.",
+            "en": "The accounts are useless, because eight people is too few."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Poucas sessões já revelam barreiras importantes. O cuidado é não generalizar, não jogar a evidência fora.",
+            "en": "A few sessions already reveal important barriers. The care is not to generalise, not to throw the evidence away."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Uma amostra pequena serve para descobrir problemas. Para dizer quantas pessoas eles atingem, é preciso outro tipo de pesquisa.",
+        "en": "A small sample is good for discovering problems. To say how many people they affect, you need another kind of research."
+      },
+      "pistas": [
+        {
+          "pt": "Olhe a tabela: alguém usou o celular? Alguém tentou à noite?",
+          "en": "Look at the table: did anyone use a phone? Did anyone try at night?"
+        },
+        {
+          "pt": "Exemplo parcial: a conclusão certa diz para quem o problema foi visto e para quem ainda não sabemos.",
+          "en": "Partial example: the right conclusion says for whom the problem was seen and for whom we don't know yet."
+        },
+        {
+          "pt": "É a opção que fala da barreira no computador da biblioteca e propõe ouvir quem usa o celular à noite.",
+          "en": "It's the option about the barrier on the library computer that proposes hearing people who use a phone at night."
+        }
+      ]
+    },
+    {
+      "id": "plano",
+      "tipo": "evidencia",
+      "modo": "studio",
+      "titulo": {
+        "pt": "O convite para a próxima rodada",
+        "en": "The invitation for the next round"
+      },
+      "instrucao": {
+        "pt": "A próxima rodada vai ouvir quem se inscreve pelo celular. Escolha o convite que respeita as pessoas.",
+        "en": "The next round will hear people who sign up by phone. Pick the invitation that respects people."
+      },
+      "pergunta": {
+        "pt": "Qual convite está pronto para ser usado?",
+        "en": "Which invitation is ready to use?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "\"Queremos melhorar a inscrição. A conversa leva 20 minutos, por chamada de vídeo. Com sua licença, gravamos só o áudio, que apagamos depois da análise; seu nome não aparece em nada. Você pode parar quando quiser. Como agradecimento, você ganha prioridade numa oficina.\"",
+            "en": "\"We want to improve sign-up. The chat takes 20 minutes, by video call. With your permission, we record audio only, deleted after analysis; your name appears nowhere. You can stop whenever you like. As thanks, you get priority for a workshop.\""
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Diz o objetivo, o tempo, o que é guardado e por quanto tempo, que a pessoa pode parar e como ela é agradecida.",
+            "en": "Yes. It states the purpose, the time, what is kept and for how long, that the person can stop and how they're thanked."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Responda nossa pesquisa! Ao participar, você concorda com a gravação da tela e com o uso dos seus dados.\"",
+            "en": "\"Answer our survey! By taking part, you agree to screen recording and the use of your data.\""
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Consentimento não pode vir embutido na participação. A pessoa precisa saber o que será gravado e poder dizer não.",
+            "en": "Consent can't be bundled into taking part. People need to know what will be recorded and be able to say no."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Vamos gravar sua tela e sua câmera e guardar o CPF para confirmar quem participou.\"",
+            "en": "\"We'll record your screen and camera and keep your tax ID to confirm who took part.\""
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Pede dados que a pesquisa não precisa. Coletar o mínimo protege a pessoa e o projeto.",
+            "en": "It asks for data the research doesn't need. Collecting the minimum protects both the person and the project."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Num plano de pesquisa real, o consentimento vem por escrito, antes de começar, e pode ser retirado depois.",
+        "en": "In a real research plan, consent comes in writing, before starting, and can be withdrawn later."
+      },
+      "pistas": [
+        {
+          "pt": "Pense no que você gostaria de saber antes de alguém gravar sua voz.",
+          "en": "Think about what you'd want to know before someone records your voice."
+        },
+        {
+          "pt": "Exemplo parcial: um bom convite diz para que serve, o que é guardado e que dá para desistir.",
+          "en": "Partial example: a good invitation says what it's for, what is kept and that you can opt out."
+        },
+        {
+          "pt": "É o convite de 20 minutos por vídeo, com áudio apagado depois da análise e a possibilidade de parar.",
+          "en": "It's the 20-minute video call invitation, with audio deleted after analysis and the option to stop."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o aplicativo do ônibus",
+      "en": "A new case: the bus app"
+    },
+    "fala": {
+      "quem": "luma",
+      "texto": {
+        "pt": "Outro cliente quer saber por que pouca gente usa o aplicativo de horários do ônibus. Qual pergunta abre bem a entrevista?",
+        "en": "Another client wants to know why few people use the bus timetable app. Which question opens the interview well?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha a pergunta de abertura.",
+      "en": "Pick the opening question."
+    },
+    "pergunta": {
+      "pt": "Qual pergunta abre bem a entrevista?",
+      "en": "Which question opens the interview well?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "\"Você não acha o aplicativo lento?\"",
+          "en": "\"Don't you find the app slow?\""
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Induz: já traz o problema e a opinião.",
+          "en": "Leading: it already brings the problem and the opinion."
+        }
+      },
+      {
+        "texto": {
+          "pt": "\"Você usaria o aplicativo se ele avisasse quando o ônibus está chegando?\"",
+          "en": "\"Would you use the app if it told you when the bus is coming?\""
+        },
+        "ok": false,
+        "fb": {
+          "pt": "É sobre o futuro e sobre uma função imaginária: a resposta costuma ser um \"sim\" otimista.",
+          "en": "It's about the future and an imagined feature: the answer is usually an optimistic \"yes\"."
+        },
+        "parcial": true
+      },
+      {
+        "texto": {
+          "pt": "\"Conte como você descobriu o horário do ônibus da última vez que precisou.\"",
+          "en": "\"Tell me how you found out the bus time the last time you needed it.\""
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Pede um caso real e recente, e deixa a pessoa mostrar o que ela realmente faz, até se não usa o aplicativo.",
+          "en": "Yes. It asks for a real, recent case, and lets people show what they actually do, even if they don't use the app."
+        }
+      }
+    ],
+    "concluido": {
+      "pt": "Você levou a mesma ideia para outro serviço: perguntar sobre o que aconteceu, sem entregar a resposta.",
+      "en": "You took the same idea to another service: ask about what happened, without handing over the answer."
+    },
+    "pistas": [
+      {
+        "pt": "Qual pergunta funcionaria até com quem nunca abriu o aplicativo?",
+        "en": "Which question would work even with someone who never opened the app?"
+      },
+      {
+        "pt": "Exemplo parcial: boas aberturas pedem a última vez que algo aconteceu.",
+        "en": "Partial example: good openings ask about the last time something happened."
+      },
+      {
+        "pt": "É a pergunta \"Conte como você descobriu o horário do ônibus…\".",
+        "en": "It's the question \"Tell me how you found out the bus time…\"."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que vai no plano de pesquisa entregue ao Aroeira?",
+      "en": "What goes into the research plan delivered to Aroeira?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "O formulário é comprido demais e deve ser encurtado.",
+          "en": "The form is too long and should be shortened."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Isso é o palpite da coordenação, não um achado. As sessões apontaram o campo de CPF, e só para quem usou o computador da biblioteca.",
+          "en": "That's the coordinators' hunch, not a finding. The sessions pointed to the tax ID field, and only for people using the library computer."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Roteiro com perguntas neutras; achados separados em observações e interpretações; o limite da amostra (só computador da biblioteca, à tarde); e a próxima rodada com quem usa o celular, com consentimento por escrito.",
+          "en": "A script with neutral questions; findings split into observations and interpretations; the sample's limit (library computer only, afternoons); and the next round with phone users, with written consent."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. O plano mostra como você ouviu, o que encontrou, o que ainda não sabe e como vai descobrir com respeito.",
+          "en": "Yes. The plan shows how you listened, what you found, what you don't know yet and how you'll find out respectfully."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A maioria das pessoas mais velhas não consegue usar o site.",
+          "en": "Most older people can't use the website."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Generaliza para um grupo inteiro e culpa as pessoas. As observações não sustentam isso.",
+          "en": "It generalises to a whole group and blames people. The observations don't support it."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "O Centro Cultural Aroeira, os participantes e os relatos são fictícios. Oito sessões simuladas servem para treinar o método, não para tirar conclusões sobre um público real. Em uma pesquisa real, o consentimento é por escrito e os dados ficam no mínimo necessário.",
+      "en": "The Aroeira Cultural Centre, participants and accounts are fictional. Eight simulated sessions train the method; they don't support conclusions about a real audience. In real research, consent is written and data is kept to the minimum."
+    }
+  },
+  "fecho": {
+    "quem": "luma",
+    "texto": {
+      "pt": "Ouvir bem é perguntar menos do que a gente quer saber e escutar mais do que a gente espera ouvir.",
+      "en": "Listening well is asking less than we want to know and hearing more than we expect."
+    }
+  }
+}

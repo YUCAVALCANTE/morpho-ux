@@ -71,7 +71,7 @@ export function termosDaEtapa(ctx, missao, idEtapa) {
   if (!novos.length) return null;
   ctx.memoria.conceitos = ctx.memoria.conceitos || primeira.cartoes.filter(c => !c.naEtapa);
   for (const c of novos) if (!ctx.memoria.conceitos.includes(c) && !ctx.memoria.conceitos.some(x => tx(x.termo) === tx(c.termo))) ctx.memoria.conceitos.push(c);
-  return novos.map(c => h('aside', { class: 'termo-novo', 'aria-label': L('Termo novo', 'New term') },
+  return novos.map(c => h('aside', { class: 'termo-novo', 'aria-label': L(`Termo novo: ${tx(c.termo)}`, `New term: ${tx(c.termo)}`) },
     h('p', { class: 'kicker' }, L('Termo novo', 'New term')),
     h('h3', {}, tx(c.termo)),
     h('p', {}, tx(c.simples)),

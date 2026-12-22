@@ -1,0 +1,1043 @@
+{
+  "id": "servico-para-todos",
+  "modulo": 12,
+  "titulo": {
+    "pt": "Projeto final: Serviço para todos",
+    "en": "Final project: A service for everyone"
+  },
+  "resumo": {
+    "pt": "O último desafio do Atelier: redesenhar, do zero, um serviço digital ficcional de acesso a atividades culturais ou educacionais. Aqui você conhece os entregáveis, aprende a usar a rubrica avaliando o projeto de outra aprendiz e baixa o roteiro para fazer o seu.",
+    "en": "The Atelier's final challenge: redesign, from scratch, a fictional digital service for access to cultural or educational activities. Here you meet the deliverables, learn to use the rubric by assessing another apprentice's project and download the guide to make your own."
+  },
+  "duracao": 18,
+  "conceitos": [
+    "projeto-final",
+    "rubrica",
+    "barreira-critica",
+    "rastreabilidade"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Você passou por todas as salas do Atelier. Agora é a sua vez de conduzir um projeto inteiro, do brief à decisão documentada.",
+        "en": "You've been through every room of the Atelier. Now it's your turn to lead a whole project, from brief to documented decision."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "O projeto final se faz fora do jogo, no papel, numa ferramenta de desenho ou num documento. Não precisa programar nada.",
+        "en": "The final project is done outside the game, on paper, in a drawing tool or in a document. No coding needed."
+      }
+    },
+    {
+      "quem": "vera",
+      "texto": {
+        "pt": "Ele é avaliado com uma rubrica de cinco dimensões, com meta de 75% e nenhuma barreira crítica. Para você saber usar a rubrica no seu projeto, vamos primeiro avaliar juntos o projeto da Iara, outra aprendiz.",
+        "en": "It's assessed with a five-dimension rubric, with a 75% target and no critical barrier. So you know how to use the rubric on your project, we'll first assess Iara's project together, another apprentice's."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Quais são os entregáveis do projeto final, como a rubrica os avalia e o que fazer quando um projeto não atinge a meta?",
+    "en": "What are the final project's deliverables, how does the rubric assess them and what to do when a project doesn't meet the target?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Antes de começar, os termos do projeto final.",
+          "en": "Before we start, the final project's terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Projeto final",
+            "en": "Final project"
+          },
+          "simples": {
+            "pt": "O redesenho completo de um serviço fictício, do brief à decisão documentada, feito fora do jogo. Não exige código: pode ser em papel, numa ferramenta de desenho ou num documento.",
+            "en": "A complete redesign of a fictional service, from brief to documented decision, done outside the game. No code required: paper, a drawing tool or a document all work."
+          },
+          "diaADia": {
+            "pt": "Um trabalho de conclusão, mas de design: você mostra o caminho inteiro, não só o resultado.",
+            "en": "A capstone, but in design: you show the whole path, not just the result."
+          },
+          "naMissao": {
+            "pt": "O tema é um serviço de acesso a atividades culturais ou educacionais.",
+            "en": "The theme is a service for access to cultural or educational activities."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Entregável",
+            "en": "Deliverable"
+          },
+          "simples": {
+            "pt": "Cada peça que o projeto precisa entregar, como o brief, o plano de pesquisa ou o roteiro de teste. São doze no projeto final.",
+            "en": "Each piece the project must deliver, such as the brief, the research plan or the test script. There are twelve in the final project."
+          },
+          "diaADia": {
+            "pt": "Numa mudança, cada caixa etiquetada é um entregável.",
+            "en": "In a house move, each labelled box is a deliverable."
+          },
+          "naMissao": {
+            "pt": "Vamos pôr os doze em ordem.",
+            "en": "We'll put the twelve in order."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Dimensões: problema, arquitetura, acessibilidade, avaliação e comunicação",
+            "en": "Dimensions: problem, architecture, accessibility, evaluation and communication"
+          },
+          "simples": {
+            "pt": "São as cinco partes que a rubrica olha: problema e pesquisa (20%), arquitetura e interação (20%), UI e acessibilidade (25%), avaliação e iteração (25%), comunicação e ética (10%).",
+            "en": "The five parts the rubric looks at: problem and research (20%), architecture and interaction (20%), UI and accessibility (25%), evaluation and iteration (25%), communication and ethics (10%)."
+          },
+          "diaADia": {
+            "pt": "Num concurso de culinária, há notas para sabor, apresentação e técnica, cada uma com seu peso.",
+            "en": "In a cooking contest, there are scores for taste, presentation and technique, each with its weight."
+          },
+          "naMissao": {
+            "pt": "Cada entregável alimenta uma dimensão.",
+            "en": "Each deliverable feeds one dimension."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Rubrica",
+            "en": "Rubric"
+          },
+          "simples": {
+            "pt": "Uma tabela que descreve níveis de qualidade em cada dimensão: 0 ausente, 1 inicial, 2 adequado, 3 transferível (dá para aplicar em outro caso). A nota final é a soma ponderada.",
+            "en": "A table describing quality levels in each dimension: 0 absent, 1 initial, 2 adequate, 3 transferable (it can be applied to another case). The final score is the weighted sum."
+          },
+          "diaADia": {
+            "pt": "A ficha de avaliação de um jurado, com critérios escritos antes da prova.",
+            "en": "A judge's scoring sheet, with criteria written before the contest."
+          },
+          "naMissao": {
+            "pt": "Vamos usar a rubrica no projeto da Iara.",
+            "en": "We'll use the rubric on Iara's project."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Barreira crítica",
+            "en": "Critical barrier"
+          },
+          "simples": {
+            "pt": "Um problema que impede alguém de completar a tarefa principal, como uma ação que não funciona por teclado. Com uma barreira crítica, o projeto não atinge a meta, mesmo com nota alta.",
+            "en": "A problem that stops someone completing the main task, such as an action that doesn't work by keyboard. With a critical barrier, the project doesn't meet the target, even with a high score."
+          },
+          "diaADia": {
+            "pt": "Uma escada linda sem rampa: para quem usa cadeira de rodas, não existe entrada.",
+            "en": "A beautiful staircase with no ramp: for wheelchair users, there's no entrance."
+          },
+          "naMissao": {
+            "pt": "A meta é 75% ponderado e nenhuma barreira crítica.",
+            "en": "The target is 75% weighted and no critical barrier."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos montar o plano do projeto.",
+        "en": "Now you know the terms. Let's build the project plan."
+      },
+      "pistas": []
+    },
+    {
+      "id": "entregaveis",
+      "tipo": "ordenar",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Doze entregáveis, em ordem",
+        "en": "Twelve deliverables, in order"
+      },
+      "instrucao": {
+        "pt": "Ponha os doze entregáveis na ordem em que um projeto costuma produzi-los. Alguns podem ser feitos ao mesmo tempo e, entre eles, qualquer ordem vale.",
+        "en": "Put the twelve deliverables in the order a project usually produces them. Some can be done at the same time and, among those, any order works."
+      },
+      "rotuloPrevia": {
+        "pt": "Plano do projeto",
+        "en": "Project plan"
+      },
+      "itens": [
+        {
+          "id": "brief",
+          "nivel": 1,
+          "nome": {
+            "pt": "Brief",
+            "en": "Brief"
+          },
+          "desc": {
+            "pt": "O pedido: serviço, público, objetivo, limites.",
+            "en": "The request: service, audience, goal, limits."
+          },
+          "fb": {
+            "pt": "O brief abre o projeto: sem ele, não há o que pesquisar.",
+            "en": "The brief opens the project: without it, there's nothing to research."
+          }
+        },
+        {
+          "id": "plano",
+          "nivel": 2,
+          "nome": {
+            "pt": "Plano de pesquisa",
+            "en": "Research plan"
+          },
+          "desc": {
+            "pt": "Perguntas neutras, quem ouvir, consentimento.",
+            "en": "Neutral questions, who to hear, consent."
+          },
+          "fb": {
+            "pt": "O plano vem antes de ouvir as pessoas.",
+            "en": "The plan comes before hearing people."
+          }
+        },
+        {
+          "id": "sintese",
+          "nivel": 3,
+          "nome": {
+            "pt": "Síntese de evidências",
+            "en": "Evidence synthesis"
+          },
+          "desc": {
+            "pt": "Temas, declaração do problema, origem das hipóteses.",
+            "en": "Themes, problem statement, hypothesis origins."
+          },
+          "fb": {
+            "pt": "A síntese organiza o que a pesquisa trouxe.",
+            "en": "The synthesis organises what research brought."
+          }
+        },
+        {
+          "id": "jornada",
+          "nivel": 4,
+          "nome": {
+            "pt": "Jornada",
+            "en": "Journey"
+          },
+          "desc": {
+            "pt": "Etapas, onde as pessoas travam.",
+            "en": "Stages, where people get stuck."
+          },
+          "fb": {
+            "pt": "A jornada vem da síntese.",
+            "en": "The journey comes from the synthesis."
+          }
+        },
+        {
+          "id": "ai",
+          "nivel": 4,
+          "nome": {
+            "pt": "Arquitetura de informação",
+            "en": "Information architecture"
+          },
+          "desc": {
+            "pt": "Seções, rótulos, caminhos.",
+            "en": "Sections, labels, paths."
+          },
+          "fb": {
+            "pt": "A estrutura sai das tarefas que a síntese revelou, junto com a jornada.",
+            "en": "The structure comes from the tasks the synthesis revealed, alongside the journey."
+          }
+        },
+        {
+          "id": "wireframes",
+          "nivel": 5,
+          "nome": {
+            "pt": "Duas alternativas de wireframe",
+            "en": "Two wireframe alternatives"
+          },
+          "desc": {
+            "pt": "Comparadas pelo objetivo do usuário.",
+            "en": "Compared by user goal."
+          },
+          "fb": {
+            "pt": "Os wireframes usam a jornada e a estrutura.",
+            "en": "Wireframes use the journey and the structure."
+          }
+        },
+        {
+          "id": "prototipo",
+          "nivel": 6,
+          "nome": {
+            "pt": "Protótipo responsivo",
+            "en": "Responsive prototype"
+          },
+          "desc": {
+            "pt": "Completar, cancelar, recuperar; celular e computador.",
+            "en": "Complete, cancel, recover; phone and desktop."
+          },
+          "fb": {
+            "pt": "O protótipo vem depois de escolher entre as alternativas.",
+            "en": "The prototype comes after choosing between the alternatives."
+          }
+        },
+        {
+          "id": "componentes",
+          "nivel": 6,
+          "nome": {
+            "pt": "Inventário de componentes",
+            "en": "Component inventory"
+          },
+          "desc": {
+            "pt": "Tokens, variantes, estados.",
+            "en": "Tokens, variants, states."
+          },
+          "fb": {
+            "pt": "O inventário se faz junto com o protótipo.",
+            "en": "The inventory is made alongside the prototype."
+          }
+        },
+        {
+          "id": "acessibilidade",
+          "nivel": 7,
+          "nome": {
+            "pt": "Revisão de acessibilidade",
+            "en": "Accessibility review"
+          },
+          "desc": {
+            "pt": "Critérios verificados, o que falta testar.",
+            "en": "Criteria checked, what's left to test."
+          },
+          "fb": {
+            "pt": "A revisão olha o protótipo pronto.",
+            "en": "The review looks at the finished prototype."
+          }
+        },
+        {
+          "id": "roteiro",
+          "nivel": 7,
+          "nome": {
+            "pt": "Roteiro de teste",
+            "en": "Test script"
+          },
+          "desc": {
+            "pt": "Tarefas, métricas, participantes.",
+            "en": "Tasks, metrics, participants."
+          },
+          "fb": {
+            "pt": "O roteiro é preparado com o protótipo pronto, junto com a revisão.",
+            "en": "The script is prepared with the prototype ready, alongside the review."
+          }
+        },
+        {
+          "id": "resultados",
+          "nivel": 8,
+          "nome": {
+            "pt": "Resultados",
+            "en": "Results"
+          },
+          "desc": {
+            "pt": "Métricas, relatos, limites da amostra.",
+            "en": "Metrics, accounts, sample limits."
+          },
+          "fb": {
+            "pt": "Só há resultados depois do teste.",
+            "en": "There are only results after the test."
+          }
+        },
+        {
+          "id": "decisao",
+          "nivel": 9,
+          "nome": {
+            "pt": "Decisão documentada",
+            "en": "Documented decision"
+          },
+          "desc": {
+            "pt": "O que muda, por quê, riscos e próximos passos.",
+            "en": "What changes, why, risks and next steps."
+          },
+          "fb": {
+            "pt": "A decisão fecha o projeto, apoiada nos resultados.",
+            "en": "The decision closes the project, based on the results."
+          }
+        }
+      ],
+      "inicial": [
+        "prototipo",
+        "brief",
+        "resultados",
+        "jornada",
+        "plano",
+        "decisao",
+        "wireframes",
+        "sintese",
+        "roteiro",
+        "ai",
+        "componentes",
+        "acessibilidade"
+      ],
+      "concluido": {
+        "pt": "O plano segue o caminho do Atelier: descobrir, definir, desenvolver e entregar. Na prática, você pode voltar a uma etapa anterior quando uma evidência nova pedir.",
+        "en": "The plan follows the Atelier's path: discover, define, develop and deliver. In practice, you can go back a stage when new evidence calls for it."
+      },
+      "pistas": [
+        {
+          "pt": "Lembre da ordem dos módulos: ouvir, mapear, estruturar, desenhar, prototipar, revisar, testar, entregar.",
+          "en": "Remember the module order: listen, map, structure, sketch, prototype, review, test, deliver."
+        },
+        {
+          "pt": "Exemplo parcial: brief, plano de pesquisa e síntese abrem; resultados e decisão fecham.",
+          "en": "Partial example: brief, research plan and synthesis open; results and decision close."
+        },
+        {
+          "pt": "Brief, plano, síntese, jornada e AI, wireframes, protótipo e componentes, acessibilidade e roteiro, resultados, decisão.",
+          "en": "Brief, plan, synthesis, journey and IA, wireframes, prototype and components, accessibility and script, results, decision."
+        }
+      ]
+    },
+    {
+      "id": "dimensoes",
+      "tipo": "classificar",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Cada entregável, uma dimensão",
+        "en": "Each deliverable, one dimension"
+      },
+      "instrucao": {
+        "pt": "Para qual dimensão da rubrica cada grupo de entregáveis dá evidência principal?",
+        "en": "Which rubric dimension does each group of deliverables mainly provide evidence for?"
+      },
+      "categorias": [
+        {
+          "id": "problema",
+          "nome": {
+            "pt": "Problema e pesquisa",
+            "en": "Problem and research"
+          }
+        },
+        {
+          "id": "arquitetura",
+          "nome": {
+            "pt": "Arquitetura e interação",
+            "en": "Architecture and interaction"
+          }
+        },
+        {
+          "id": "acessibilidade",
+          "nome": {
+            "pt": "UI e acessibilidade",
+            "en": "UI and accessibility"
+          }
+        },
+        {
+          "id": "avaliacao",
+          "nome": {
+            "pt": "Avaliação e iteração",
+            "en": "Evaluation and iteration"
+          }
+        },
+        {
+          "id": "comunicacao",
+          "nome": {
+            "pt": "Comunicação e ética",
+            "en": "Communication and ethics"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "Brief, plano de pesquisa e síntese de evidências",
+            "en": "Brief, research plan and evidence synthesis"
+          },
+          "certo": "problema",
+          "fb": {
+            "pt": "Mostram a necessidade e os limites das evidências.",
+            "en": "They show the need and the evidence's limits."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Jornada, arquitetura de informação e protótipo navegável",
+            "en": "Journey, information architecture and navigable prototype"
+          },
+          "certo": "arquitetura",
+          "fb": {
+            "pt": "Mostram um fluxo navegável, consistente e recuperável.",
+            "en": "They show a navigable, consistent and recoverable flow."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Inventário de componentes e revisão de acessibilidade",
+            "en": "Component inventory and accessibility review"
+          },
+          "certo": "acessibilidade",
+          "fb": {
+            "pt": "Mostram hierarquia, legibilidade e critérios aplicáveis.",
+            "en": "They show hierarchy, legibility and applicable criteria."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Roteiro de teste e resultados",
+            "en": "Test script and results"
+          },
+          "certo": "avaliacao",
+          "fb": {
+            "pt": "Mostram teste, análise e revisão.",
+            "en": "They show testing, analysis and revision."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Decisão documentada, com riscos e consentimento dos participantes",
+            "en": "Documented decision, with risks and participant consent"
+          },
+          "certo": "comunicacao",
+          "fb": {
+            "pt": "Mostram o registro das decisões, os riscos e o cuidado ético.",
+            "en": "They show the record of decisions, risks and ethical care."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Com esse mapa, você sabe onde a rubrica vai procurar a evidência de cada dimensão no seu projeto.",
+        "en": "With this map, you know where the rubric will look for evidence of each dimension in your project."
+      },
+      "pistas": [
+        {
+          "pt": "Pense no que cada grupo prova: a necessidade, o fluxo, a interface, o teste ou o registro?",
+          "en": "Think about what each group proves: the need, the flow, the interface, the test or the record?"
+        },
+        {
+          "pt": "Exemplo parcial: roteiro e resultados vão para avaliação e iteração.",
+          "en": "Partial example: script and results go to evaluation and iteration."
+        },
+        {
+          "pt": "Na ordem: problema, arquitetura, acessibilidade, avaliação, comunicação.",
+          "en": "In order: problem, architecture, accessibility, evaluation, communication."
+        }
+      ]
+    },
+    {
+      "id": "calibrar",
+      "tipo": "rubrica",
+      "modo": "critique",
+      "titulo": {
+        "pt": "Avaliar o projeto da Iara",
+        "en": "Assessing Iara's project"
+      },
+      "instrucao": {
+        "pt": "A Iara redesenhou a inscrição nas oficinas da Biblioteca Viva. Leia a evidência de cada dimensão e escolha o nível. Rubrica é julgamento: o jogo aceita até um nível de diferença da avaliação de referência.",
+        "en": "Iara redesigned sign-up for the Biblioteca Viva workshops. Read each dimension's evidence and pick the level. A rubric is judgement: the game accepts up to one level of difference from the reference assessment."
+      },
+      "fala": {
+        "quem": "vera",
+        "texto": {
+          "pt": "Avalie a evidência, não a pessoa nem o capricho visual. E lembre: 3 é transferível, ou seja, dá para aplicar o mesmo raciocínio em outro caso.",
+          "en": "Assess the evidence, not the person or the visual polish. And remember: 3 is transferable, meaning the same reasoning can be applied to another case."
+        }
+      },
+      "niveis": [
+        {
+          "pt": "ausente",
+          "en": "absent"
+        },
+        {
+          "pt": "inicial",
+          "en": "initial"
+        },
+        {
+          "pt": "adequado",
+          "en": "adequate"
+        },
+        {
+          "pt": "transferível",
+          "en": "transferable"
+        }
+      ],
+      "meta": 75,
+      "dimensoes": [
+        {
+          "id": "problema",
+          "nome": {
+            "pt": "Problema e pesquisa",
+            "en": "Problem and research"
+          },
+          "peso": 20,
+          "criterio": {
+            "pt": "Necessidade clara e limites das evidências.",
+            "en": "A clear need and the evidence's limits."
+          },
+          "evidencia": {
+            "pt": "Entrevistou 6 pessoas com perguntas neutras e consentimento por escrito. A declaração do problema não traz solução e cita quem ficou de fora da amostra (quem não usa internet).",
+            "en": "Interviewed 6 people with neutral questions and written consent. The problem statement carries no solution and names who was left out of the sample (people who don't use the internet)."
+          },
+          "referencia": 3,
+          "fb": {
+            "pt": "Referência: 3. Método e limites claros, aplicáveis a outro caso.",
+            "en": "Reference: 3. Clear method and limits, applicable to another case."
+          }
+        },
+        {
+          "id": "arquitetura",
+          "nome": {
+            "pt": "Arquitetura e interação",
+            "en": "Architecture and interaction"
+          },
+          "peso": 20,
+          "criterio": {
+            "pt": "Fluxo navegável, consistente e recuperável.",
+            "en": "A navigable, consistent and recoverable flow."
+          },
+          "evidencia": {
+            "pt": "Protótipo com caminho para concluir e cancelar. Não há recuperação quando a oficina lota durante a inscrição: a pessoa volta ao início.",
+            "en": "Prototype with paths to complete and cancel. There's no recovery when a workshop fills up mid sign-up: the person is sent back to the start."
+          },
+          "referencia": 2,
+          "fb": {
+            "pt": "Referência: 2. O fluxo funciona, mas falta recuperação num caso previsível.",
+            "en": "Reference: 2. The flow works, but recovery is missing in a predictable case."
+          }
+        },
+        {
+          "id": "acessibilidade",
+          "nome": {
+            "pt": "UI e acessibilidade",
+            "en": "UI and accessibility"
+          },
+          "peso": 25,
+          "criterio": {
+            "pt": "Hierarquia, legibilidade e critérios aplicáveis.",
+            "en": "Hierarchy, legibility and applicable criteria."
+          },
+          "evidencia": {
+            "pt": "Hierarquia clara e contraste verificado. A revisão anota que o botão \"Reservar\" não tem foco visível, mas a versão final não corrigiu.",
+            "en": "Clear hierarchy and verified contrast. The review notes the \"Reserve\" button has no visible focus, but the final version didn't fix it."
+          },
+          "referencia": 2,
+          "fb": {
+            "pt": "Referência: 2. Boa base, com um critério aplicável ainda falhando, e ele é uma barreira crítica.",
+            "en": "Reference: 2. A good base, with one applicable criterion still failing, and it's a critical barrier."
+          }
+        },
+        {
+          "id": "avaliacao",
+          "nome": {
+            "pt": "Avaliação e iteração",
+            "en": "Evaluation and iteration"
+          },
+          "peso": 25,
+          "criterio": {
+            "pt": "Teste, análise, revisão e justificativa.",
+            "en": "Testing, analysis, revision and justification."
+          },
+          "evidencia": {
+            "pt": "Testou com 3 pessoas, anotou que 2 concluíram e escreveu \"funcionou bem\". Não revisou nada depois do teste.",
+            "en": "Tested with 3 people, noted that 2 finished and wrote \"it worked well\". Revised nothing after the test."
+          },
+          "referencia": 1,
+          "fb": {
+            "pt": "Referência: 1. Houve teste, mas sem análise dos erros nem iteração.",
+            "en": "Reference: 1. There was a test, but no error analysis or iteration."
+          }
+        },
+        {
+          "id": "comunicacao",
+          "nome": {
+            "pt": "Comunicação e ética",
+            "en": "Communication and ethics"
+          },
+          "peso": 10,
+          "criterio": {
+            "pt": "Registro de decisões e riscos.",
+            "en": "A record of decisions and risks."
+          },
+          "evidencia": {
+            "pt": "Documenta as decisões principais e o consentimento. Cita um risco (\"pode lotar\"), sem plano.",
+            "en": "Documents the main decisions and consent. Mentions one risk (\"it may fill up\"), with no plan."
+          },
+          "referencia": 2,
+          "fb": {
+            "pt": "Referência: 2. Registro bom, risco sem plano.",
+            "en": "Reference: 2. Good record, risk without a plan."
+          }
+        }
+      ],
+      "kit": {
+        "botao": {
+          "pt": "Baixar o roteiro do seu projeto final",
+          "en": "Download your final project guide"
+        },
+        "titulo": {
+          "pt": "Morpho.ux · Projeto final: Serviço para todos",
+          "en": "Morpho.ux · Final project: A service for everyone"
+        },
+        "intro": {
+          "pt": "Redesenhe um serviço digital ficcional de acesso a atividades culturais ou educacionais (por exemplo, inscrição em oficinas de uma biblioteca, reserva de visitas a um museu, matrícula num curso livre). Não é preciso programar: papel, ferramenta de desenho ou documento servem.",
+          "en": "Redesign a fictional digital service for access to cultural or educational activities (for example, workshop sign-up at a library, booking museum visits, enrolling in a free course). No coding needed: paper, a drawing tool or a document all work."
+        },
+        "entregaveis": [
+          {
+            "pt": "Brief: serviço, público, objetivo e limites.",
+            "en": "Brief: service, audience, goal and limits."
+          },
+          {
+            "pt": "Plano de pesquisa: perguntas neutras, quem ouvir, consentimento.",
+            "en": "Research plan: neutral questions, who to hear, consent."
+          },
+          {
+            "pt": "Síntese de evidências: temas, declaração do problema, origem das hipóteses.",
+            "en": "Evidence synthesis: themes, problem statement, hypothesis origins."
+          },
+          {
+            "pt": "Jornada: etapas e onde as pessoas travam.",
+            "en": "Journey: stages and where people get stuck."
+          },
+          {
+            "pt": "Arquitetura de informação: seções, rótulos e caminhos.",
+            "en": "Information architecture: sections, labels and paths."
+          },
+          {
+            "pt": "Duas alternativas de wireframe, comparadas pelo objetivo do usuário.",
+            "en": "Two wireframe alternatives, compared by user goal."
+          },
+          {
+            "pt": "Protótipo responsivo: completar, cancelar e recuperar, no celular e no computador.",
+            "en": "Responsive prototype: complete, cancel and recover, on phone and desktop."
+          },
+          {
+            "pt": "Inventário de componentes: tokens, variantes e estados.",
+            "en": "Component inventory: tokens, variants and states."
+          },
+          {
+            "pt": "Revisão de acessibilidade: critérios verificados e o que falta testar.",
+            "en": "Accessibility review: criteria checked and what's left to test."
+          },
+          {
+            "pt": "Roteiro de teste: tarefas, métricas e participantes.",
+            "en": "Test script: tasks, metrics and participants."
+          },
+          {
+            "pt": "Resultados: métricas, relatos e limites da amostra.",
+            "en": "Results: metrics, accounts and sample limits."
+          },
+          {
+            "pt": "Decisão documentada: o que muda, por quê, riscos e próximos passos.",
+            "en": "Documented decision: what changes, why, risks and next steps."
+          }
+        ],
+        "fim": {
+          "pt": "A rubrica é um guia para revisão, não uma credencial profissional. Sempre que possível, peça a outra pessoa que avalie também, e teste com pessoas reais, incluindo pessoas com deficiência, com consentimento e, quando apropriado, remuneração.",
+          "en": "The rubric is a guide for revision, not a professional credential. Whenever possible, ask someone else to assess too, and test with real people, including disabled people, with consent and, where appropriate, payment."
+        }
+      },
+      "concluido": {
+        "pt": "Com as notas de referência (3, 2, 2, 1, 2), o projeto da Iara fica em 65%. Baixe o roteiro acima quando quiser começar o seu.",
+        "en": "With the reference scores (3, 2, 2, 1, 2), Iara's project comes to 65%. Download the guide above whenever you want to start yours."
+      },
+      "pistas": [
+        {
+          "pt": "Para cada dimensão, pergunte: o critério está ausente, começou, está adequado, ou dá para aplicar em outro caso?",
+          "en": "For each dimension, ask: is the criterion absent, started, adequate, or applicable to another case?"
+        },
+        {
+          "pt": "Exemplo parcial: problema e pesquisa está no nível 3; avaliação e iteração, no 1.",
+          "en": "Partial example: problem and research is at level 3; evaluation and iteration, at 1."
+        },
+        {
+          "pt": "Referência: problema 3, arquitetura 2, acessibilidade 2, avaliação 1, comunicação 2.",
+          "en": "Reference: problem 3, architecture 2, accessibility 2, evaluation 1, communication 2."
+        }
+      ]
+    },
+    {
+      "id": "decisao",
+      "tipo": "evidencia",
+      "modo": "critique",
+      "titulo": {
+        "pt": "O projeto atinge a meta?",
+        "en": "Does the project meet the target?"
+      },
+      "instrucao": {
+        "pt": "Com a rubrica preenchida, decida o que dizer à Iara.",
+        "en": "With the rubric filled in, decide what to tell Iara."
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Dimensão",
+            "en": "Dimension"
+          },
+          {
+            "pt": "Peso",
+            "en": "Weight"
+          },
+          {
+            "pt": "Nível",
+            "en": "Level"
+          },
+          {
+            "pt": "Pontos",
+            "en": "Points"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "Problema e pesquisa",
+              "en": "Problem and research"
+            },
+            "20%",
+            "3",
+            "20"
+          ],
+          [
+            {
+              "pt": "Arquitetura e interação",
+              "en": "Architecture and interaction"
+            },
+            "20%",
+            "2",
+            "13,3"
+          ],
+          [
+            {
+              "pt": "UI e acessibilidade",
+              "en": "UI and accessibility"
+            },
+            "25%",
+            "2",
+            "16,7"
+          ],
+          [
+            {
+              "pt": "Avaliação e iteração",
+              "en": "Evaluation and iteration"
+            },
+            "25%",
+            "1",
+            "8,3"
+          ],
+          [
+            {
+              "pt": "Comunicação e ética",
+              "en": "Communication and ethics"
+            },
+            "10%",
+            "2",
+            "6,7"
+          ],
+          [
+            {
+              "pt": "Total",
+              "en": "Total"
+            },
+            "100%",
+            "—",
+            "65"
+          ]
+        ]
+      },
+      "pergunta": {
+        "pt": "O que dizer à Iara?",
+        "en": "What to tell Iara?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "Aprovado: 65% está perto o bastante de 75%.",
+            "en": "Pass: 65% is close enough to 75%."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "A meta é 75%, e ainda há uma barreira crítica: o botão \"Reservar\" sem foco visível. Perto não é o bastante quando alguém fica sem conseguir reservar.",
+            "en": "The target is 75%, and there's still a critical barrier: the \"Reserve\" button with no visible focus. Close isn't enough when someone can't reserve."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Ainda não atinge: 65% e uma barreira crítica (o \"Reservar\" sem foco visível). O caminho mais curto é corrigir o foco, analisar os erros do teste, revisar o protótipo e testar de novo. A Iara pode reenviar quando quiser.",
+            "en": "It doesn't meet it yet: 65% and a critical barrier (\"Reserve\" with no visible focus). The shortest path is to fix the focus, analyse the test errors, revise the prototype and test again. Iara can resubmit whenever she likes."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. A resposta é clara sobre a meta, aponta o que mais pesa e oferece revisão, sem punir.",
+            "en": "Yes. The answer is clear about the target, points to what weighs most and offers revision, without punishing."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Reprovado: o projeto tem problemas demais.",
+            "en": "Fail: the project has too many problems."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Não diz quais problemas nem como avançar. E o projeto tem pontos fortes: a pesquisa está no nível 3.",
+            "en": "It doesn't say which problems or how to move forward. And the project has strengths: research is at level 3."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "A rubrica serve para orientar a próxima versão, não para carimbar alguém. Por isso a avaliação sempre oferece revisão.",
+        "en": "The rubric is there to guide the next version, not to stamp someone. That's why the assessment always offers revision."
+      },
+      "pistas": [
+        {
+          "pt": "Olhe as duas condições da meta: a porcentagem e a barreira crítica.",
+          "en": "Look at both target conditions: the percentage and the critical barrier."
+        },
+        {
+          "pt": "Exemplo parcial: a boa resposta diz que ainda não atinge e explica o que fazer.",
+          "en": "Partial example: the good answer says it doesn't meet it yet and explains what to do."
+        },
+        {
+          "pt": "É a resposta que cita os 65%, a barreira do foco e oferece reenviar.",
+          "en": "It's the answer that cites the 65%, the focus barrier and offers resubmission."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o seu primeiro retorno",
+      "en": "A new case: your first feedback"
+    },
+    "fala": {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Um colega te pediu um retorno sobre o projeto dele: o roteiro de teste tem só uma tarefa, \"use o site\". Como você escreve o comentário?",
+        "en": "A colleague asked you for feedback on their project: the test script has a single task, \"use the site\". How do you write the comment?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha o comentário.",
+      "en": "Pick the comment."
+    },
+    "pergunta": {
+      "pt": "Qual comentário você deixaria?",
+      "en": "Which comment would you leave?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "\"Seu roteiro está fraco.\"",
+          "en": "\"Your script is weak.\""
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Julga sem dizer o quê nem como melhorar. É o equivalente a uma mensagem de erro vaga.",
+          "en": "It judges without saying what or how to improve. It's the equivalent of a vague error message."
+        }
+      },
+      {
+        "texto": {
+          "pt": "\"Em avaliação e iteração, o roteiro ainda está no nível inicial: 'use o site' não diz o que observar. Que tal duas ou três tarefas concretas, como 'inscreva-se na oficina de sábado', com o que medir em cada uma?\"",
+          "en": "\"In evaluation and iteration, the script is still at the initial level: 'use the site' doesn't say what to observe. How about two or three concrete tasks, such as 'sign up for the Saturday workshop', with what to measure in each?\""
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Liga o retorno à rubrica, diz o que falta e sugere um caminho, sem atacar a pessoa.",
+          "en": "Yes. It ties the feedback to the rubric, says what's missing and suggests a way forward, without attacking the person."
+        }
+      },
+      {
+        "texto": {
+          "pt": "\"Está ótimo, parabéns!\"",
+          "en": "\"It's great, congrats!\""
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Gentil, mas não ajuda o colega a melhorar o que a rubrica vai cobrar.",
+          "en": "Kind, but it doesn't help your colleague improve what the rubric will look for."
+        },
+        "parcial": true
+      }
+    ],
+    "concluido": {
+      "pt": "Dar retorno também é UX writing: diz o que houve e o que fazer, sem culpa.",
+      "en": "Giving feedback is UX writing too: say what happened and what to do, without blame."
+    },
+    "pistas": [
+      {
+        "pt": "Lembre das mensagens acionáveis do módulo 08.",
+        "en": "Remember the actionable messages from module 08."
+      },
+      {
+        "pt": "Exemplo parcial: um bom retorno cita a dimensão da rubrica e sugere algo concreto.",
+        "en": "Partial example: good feedback names the rubric dimension and suggests something concrete."
+      },
+      {
+        "pt": "É o comentário que fala do nível inicial e sugere tarefas concretas.",
+        "en": "It's the comment about the initial level that suggests concrete tasks."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que a conclusão do Morpho.ux significa?",
+      "en": "What does completing Morpho.ux mean?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Que você é designer de UX certificada profissionalmente.",
+          "en": "That you're a professionally certified UX designer."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "O Morpho.ux não é uma credencial profissional nem uma certificação acreditada. Ele mostra o que você praticou e pode guiar seus próximos passos.",
+          "en": "Morpho.ux isn't a professional credential or an accredited certification. It shows what you practised and can guide your next steps."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Que você praticou o ciclo completo (ouvir, mapear, estruturar, desenhar, componentes, protótipo, acessibilidade, crítica, teste e entrega) em casos fictícios, e tem um roteiro e uma rubrica para conduzir o seu próprio projeto e pedir revisão de outras pessoas.",
+          "en": "That you practised the full cycle (listen, map, structure, sketch, components, prototype, accessibility, critique, test and delivery) on fictional cases, and have a guide and a rubric to lead your own project and ask others to review it."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Você afirmou o que fez e o que ainda depende de prática real.",
+          "en": "Yes. You stated what you did and what still depends on real practice."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Que você já sabe tudo de UX.",
+          "en": "That you already know everything about UX."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Ninguém sabe tudo, e design se aprende iterando, com pessoas reais.",
+          "en": "Nobody knows everything, and design is learned by iterating, with real people."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "A Biblioteca Viva, a Iara e o projeto avaliado são fictícios. A avaliação de referência é uma leitura possível da rubrica, não a única; em desafios abertos, a revisão humana continua necessária. O projeto final se faz fora do jogo, e o jogo não o avalia automaticamente.",
+      "en": "Biblioteca Viva, Iara and the assessed project are fictional. The reference assessment is one possible reading of the rubric, not the only one; in open challenges, human review is still needed. The final project is done outside the game, and the game doesn't assess it automatically."
+    }
+  },
+  "fecho": {
+    "quem": "morpho",
+    "texto": {
+      "pt": "A borboleta não nasce pronta: ela muda por etapas. Seu primeiro projeto também. Comece pelo brief, ouça as pessoas e deixe cada versão ensinar a próxima.",
+      "en": "A butterfly isn't born finished: it changes in stages. So will your first project. Start with the brief, listen to people and let each version teach the next."
+    }
+  }
+}

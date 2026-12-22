@@ -36,6 +36,6 @@ create policy "apagar o proprio progresso" on public.progresso_ux
 -- jogáveis (hoje 4). Quando uma missão nova for lançada, suba o mínimo na mesma entrega
 -- (o teste testes/logica.test.mjs confere se este número bate com o conteúdo).
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo) values
-  ('ux', 'MUX', 'Morpho.ux · UI e UX do zero', 'Morpho.ux · UI and UX from scratch', 'progresso_ux', 'missoes', 'concluida', 4)
+  ('ux', 'MUX', 'Morpho.ux · UI e UX do zero', 'Morpho.ux · UI and UX from scratch', 'progresso_ux', 'missoes', 'concluida', 13)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;

@@ -1,0 +1,885 @@
+{
+  "id": "inscricao-que-ninguem-termina",
+  "modulo": 3,
+  "titulo": {
+    "pt": "Uma inscrição que ninguém termina",
+    "en": "A sign-up nobody finishes"
+  },
+  "resumo": {
+    "pt": "A Escola Aberta Jatobá oferece cursos gratuitos, mas a maioria das pessoas começa a inscrição e não termina. Há oito relatos, registros de abandono e muitas opiniões. Falta organizar tudo isso antes de propor qualquer tela.",
+    "en": "Escola Aberta Jatobá offers free courses, but most people start signing up and don't finish. There are eight accounts, drop-off records and many opinions. All of it needs organising before proposing any screen."
+  },
+  "duracao": 17,
+  "conceitos": [
+    "sintese",
+    "jornada",
+    "declaracao-problema",
+    "hipotese",
+    "evidencia"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "nilo",
+      "texto": {
+        "pt": "A Escola Aberta Jatobá recebe reclamações sobre a inscrição. De cada cem pessoas que começam, só trinta e três chegam ao fim.",
+        "en": "Escola Aberta Jatobá is getting complaints about sign-up. Of every hundred people who start, only thirty-three reach the end."
+      }
+    },
+    {
+      "quem": "luma",
+      "texto": {
+        "pt": "Trouxe oito relatos e os registros de onde as pessoas param. A diretora já pediu \"um cadastro de uma tela só\".",
+        "en": "I brought eight accounts and records of where people stop. The director has already asked for \"a one-screen sign-up\"."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Uma tela só pode até ajudar, mas ainda não sabemos qual é o problema. Vamos organizar as evidências primeiro, e cuidado: menos passos nem sempre é melhor.",
+        "en": "One screen might help, but we don't know the problem yet. Let's organise the evidence first, and careful: fewer steps isn't always better."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Qual é o problema da inscrição, dito sem antecipar a solução, e de onde vem cada hipótese?",
+    "en": "What is the sign-up problem, stated without anticipating the solution, and where does each hypothesis come from?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "nilo",
+        "texto": {
+          "pt": "Eu sou o Nilo e organizo informação. Hoje a gente transforma um monte de relatos em algo que dá para usar. Primeiro, os termos.",
+          "en": "I'm Nilo and I organise information. Today we turn a pile of accounts into something we can use. First, the terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Síntese de pesquisa",
+            "en": "Research synthesis"
+          },
+          "simples": {
+            "pt": "É juntar relatos e registros em poucos temas que explicam o que está acontecendo, sem perder de vista de onde cada tema veio.",
+            "en": "It's bringing accounts and records together into a few themes that explain what is going on, without losing track of where each theme came from."
+          },
+          "diaADia": {
+            "pt": "Depois de uma reunião de condomínio, alguém resume as reclamações em três assuntos: barulho, vazamento e portão.",
+            "en": "After a residents' meeting, someone sums up the complaints in three topics: noise, leaks and the gate."
+          },
+          "naMissao": {
+            "pt": "Os oito relatos da Jatobá vão virar quatro temas.",
+            "en": "Jatobá's eight accounts will become four themes."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Agrupar por afinidade",
+            "en": "Affinity grouping"
+          },
+          "simples": {
+            "pt": "É pôr juntos os relatos que falam da mesma dificuldade, mesmo que usem palavras diferentes. Cada grupo vira um tema.",
+            "en": "It's putting together the accounts that speak of the same difficulty, even in different words. Each group becomes a theme."
+          },
+          "diaADia": {
+            "pt": "Separar as roupas por tipo de lavagem, e não pela cor da etiqueta.",
+            "en": "Sorting laundry by washing type, not by the colour of the label."
+          },
+          "naMissao": {
+            "pt": "\"Não sei se terminei\" e \"achei que já estava inscrito\" são o mesmo tema.",
+            "en": "\"I don't know if I'm done\" and \"I thought I was already signed up\" are the same theme."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Jornada do usuário",
+            "en": "User journey"
+          },
+          "simples": {
+            "pt": "É a sequência de etapas que a pessoa vive para cumprir um objetivo, com onde ela trava em cada uma.",
+            "en": "The sequence of stages a person goes through to reach a goal, with where they get stuck at each one."
+          },
+          "diaADia": {
+            "pt": "Pedir uma pizza: escolher, pagar, esperar, receber. Se o entregador não acha a casa, a jornada trava na última etapa.",
+            "en": "Ordering pizza: choose, pay, wait, receive. If the courier can't find the house, the journey gets stuck at the last stage."
+          },
+          "naMissao": {
+            "pt": "Vamos pôr em ordem as etapas da inscrição na Jatobá.",
+            "en": "We'll put Jatobá's sign-up stages in order."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Relato e registro",
+            "en": "Account and record"
+          },
+          "simples": {
+            "pt": "São duas fontes de evidência. Relato é o que a pessoa contou. Registro é o que o sistema anotou sozinho, como quantas pessoas saíram em cada etapa.",
+            "en": "Two sources of evidence. An account is what the person told. A record is what the system logged by itself, such as how many people left at each stage."
+          },
+          "diaADia": {
+            "pt": "Relato: \"o ônibus atrasou\". Registro: o horário em que o cartão passou na catraca.",
+            "en": "Account: \"the bus was late\". Record: the time the card was tapped at the turnstile."
+          },
+          "naMissao": {
+            "pt": "Temos oito relatos e o registro de abandono por etapa.",
+            "en": "We have eight accounts and the drop-off record per stage."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Hipótese e suposição",
+            "en": "Hypothesis and assumption"
+          },
+          "simples": {
+            "pt": "Hipótese é uma explicação provisória que dá para testar. Quando ela não vem de nenhum relato ou registro, é uma suposição da equipe: pode estar certa, mas precisa ser dita como tal.",
+            "en": "A hypothesis is a provisional explanation that can be tested. When it comes from no account or record, it's a team assumption: it may be right, but it must be called one."
+          },
+          "diaADia": {
+            "pt": "\"Choveu, por isso o ônibus atrasou\" é hipótese. Se ninguém viu chuva, é suposição.",
+            "en": "\"It rained, so the bus was late\" is a hypothesis. If nobody saw rain, it's an assumption."
+          },
+          "naMissao": {
+            "pt": "\"Uma tela só resolve\" é uma suposição da diretora.",
+            "en": "\"One screen solves it\" is the director's assumption."
+          }
+        },
+        {
+          "naEtapa": "problema",
+          "termo": {
+            "pt": "Declaração do problema",
+            "en": "Problem statement"
+          },
+          "simples": {
+            "pt": "Uma frase que diz quem tem a dificuldade, em que momento e por que isso importa, sem já dizer qual é a solução.",
+            "en": "A sentence that says who has the difficulty, at what moment and why it matters, without already saying what the solution is."
+          },
+          "diaADia": {
+            "pt": "\"Quem chega tarde não acha vaga perto da entrada\" é um problema. \"Precisamos de um estacionamento novo\" já é uma solução.",
+            "en": "\"Late arrivals can't find a space near the entrance\" is a problem. \"We need a new car park\" is already a solution."
+          },
+          "naMissao": {
+            "pt": "Vamos escolher a declaração que a equipe vai usar daqui para frente.",
+            "en": "We'll pick the statement the team will use from here on."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos agrupar os oito relatos.",
+        "en": "Now you know the terms. Let's group the eight accounts."
+      },
+      "pistas": []
+    },
+    {
+      "id": "temas",
+      "tipo": "estrutura",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Oito relatos, quatro temas",
+        "en": "Eight accounts, four themes"
+      },
+      "instrucao": {
+        "pt": "Leia cada relato e coloque-o no tema que ele sustenta. Repare que uns falam de entender o que se pede e outros de falhas do sistema.",
+        "en": "Read each account and place it in the theme it supports. Notice that some are about understanding what is asked and others about system failures."
+      },
+      "fala": {
+        "quem": "luma",
+        "texto": {
+          "pt": "Não existe tema \"outros\". Se um relato não cabe em nenhum, a gente discute o tema, não esconde o relato.",
+          "en": "There's no \"other\" theme. If an account fits none, we discuss the theme instead of hiding the account."
+        }
+      },
+      "rotuloLista": {
+        "pt": "Relatos",
+        "en": "Accounts"
+      },
+      "rotuloEscolha": {
+        "pt": "Escolha o tema…",
+        "en": "Choose a theme…"
+      },
+      "rotuloPrevia": {
+        "pt": "Temas da síntese",
+        "en": "Synthesis themes"
+      },
+      "grupos": [
+        {
+          "id": "confirmacao",
+          "nome": {
+            "pt": "Não sei se terminei",
+            "en": "I don't know if I'm done"
+          }
+        },
+        {
+          "id": "compreensao",
+          "nome": {
+            "pt": "Não entendo o que pedem",
+            "en": "I don't understand what they ask"
+          }
+        },
+        {
+          "id": "tecnico",
+          "nome": {
+            "pt": "O sistema falhou",
+            "en": "The system failed"
+          }
+        },
+        {
+          "id": "contexto",
+          "nome": {
+            "pt": "Fui interrompido",
+            "en": "I got interrupted"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "id": "r1",
+          "nome": {
+            "pt": "\"Chegou um e-mail e achei que já estava inscrita.\" (Bia)",
+            "en": "\"An email arrived and I thought I was signed up.\" (Bia)"
+          },
+          "aceitos": [
+            "confirmacao"
+          ],
+          "grupoVotado": "confirmacao"
+        },
+        {
+          "id": "r2",
+          "nome": {
+            "pt": "\"Escolhi a turma e não apareceu nada dizendo que deu certo.\" (Caio)",
+            "en": "\"I picked the class and nothing said it worked.\" (Caio)"
+          },
+          "aceitos": [
+            "confirmacao"
+          ],
+          "grupoVotado": "confirmacao"
+        },
+        {
+          "id": "r3",
+          "nome": {
+            "pt": "\"Pediram 'matrícula anterior'. Nunca estudei lá.\" (Dona Neusa)",
+            "en": "\"They asked for my 'previous enrolment'. I never studied there.\" (Mrs Neusa)"
+          },
+          "aceitos": [
+            "compreensao"
+          ],
+          "grupoVotado": "compreensao"
+        },
+        {
+          "id": "r4",
+          "nome": {
+            "pt": "\"Não sabia se 'turma' era o horário ou o professor.\" (Lia)",
+            "en": "\"I didn't know if 'class' meant the time or the teacher.\" (Lia)"
+          },
+          "aceitos": [
+            "compreensao"
+          ],
+          "grupoVotado": "compreensao"
+        },
+        {
+          "id": "r5",
+          "nome": {
+            "pt": "\"Apertei enviar e a página ficou em branco.\" (Téo)",
+            "en": "\"I hit submit and the page went blank.\" (Téo)"
+          },
+          "aceitos": [
+            "tecnico"
+          ],
+          "grupoVotado": "tecnico"
+        },
+        {
+          "id": "r6",
+          "nome": {
+            "pt": "\"O código de confirmação nunca chegou.\" (Rui)",
+            "en": "\"The confirmation code never arrived.\" (Rui)"
+          },
+          "aceitos": [
+            "tecnico"
+          ],
+          "grupoVotado": "tecnico"
+        },
+        {
+          "id": "r7",
+          "nome": {
+            "pt": "\"Comecei no ônibus, a internet caiu e perdi tudo.\" (Jô)",
+            "en": "\"I started on the bus, the connection dropped and I lost everything.\" (Jô)"
+          },
+          "aceitos": [
+            "contexto",
+            "tecnico"
+          ],
+          "grupoVotado": "contexto"
+        },
+        {
+          "id": "r8",
+          "nome": {
+            "pt": "\"Fui buscar o comprovante de endereço e, quando voltei, tinha expirado.\" (Ana)",
+            "en": "\"I went to fetch my proof of address and when I came back it had expired.\" (Ana)"
+          },
+          "aceitos": [
+            "contexto"
+          ],
+          "grupoVotado": "contexto"
+        }
+      ],
+      "fbItem": {
+        "pt": "Releia o relato: de que tipo de dificuldade ele fala?",
+        "en": "Reread the account: what kind of difficulty does it describe?"
+      },
+      "concluido": {
+        "pt": "Quatro temas, dois relatos cada. O relato do Jô cabe em dois temas: a internet caiu (falha) porque ele estava no ônibus (contexto). Barreiras de compreensão e falhas técnicas pedem soluções diferentes, por isso não se misturam.",
+        "en": "Four themes, two accounts each. Jô's account fits two themes: the connection dropped (failure) because he was on the bus (context). Understanding barriers and technical failures need different solutions, so they don't mix."
+      },
+      "pistas": [
+        {
+          "pt": "Procure palavras como \"achei que já\" e \"não apareceu nada\": elas falam de saber se terminou.",
+          "en": "Look for phrases like \"I thought I was\" and \"nothing said\": they're about knowing whether you're done."
+        },
+        {
+          "pt": "Exemplo parcial: Bia e Caio vão para \"Não sei se terminei\"; Dona Neusa e Lia, para \"Não entendo o que pedem\".",
+          "en": "Partial example: Bia and Caio go to \"I don't know if I'm done\"; Mrs Neusa and Lia, to \"I don't understand what they ask\"."
+        },
+        {
+          "pt": "Téo e Rui: \"O sistema falhou\". Jô e Ana: \"Fui interrompido\".",
+          "en": "Téo and Rui: \"The system failed\". Jô and Ana: \"I got interrupted\"."
+        }
+      ]
+    },
+    {
+      "id": "jornada",
+      "tipo": "ordenar",
+      "modo": "studio",
+      "visual": "jornada",
+      "titulo": {
+        "pt": "A jornada da inscrição",
+        "en": "The sign-up journey"
+      },
+      "instrucao": {
+        "pt": "As etapas da inscrição chegaram embaralhadas. Ponha em ordem, do primeiro contato até a confirmação. Ao lado de cada etapa está quantas de cada cem pessoas chegam até ali.",
+        "en": "The sign-up stages arrived shuffled. Put them in order, from first contact to confirmation. Next to each stage is how many out of a hundred people reach it."
+      },
+      "rotuloPrevia": {
+        "pt": "A jornada",
+        "en": "The journey"
+      },
+      "itens": [
+        {
+          "id": "descobre",
+          "nivel": 1,
+          "nome": {
+            "pt": "Descobre o curso",
+            "en": "Finds the course"
+          },
+          "desc": {
+            "pt": "100 de 100",
+            "en": "100 of 100"
+          },
+          "fb": {
+            "pt": "Tudo começa quando a pessoa encontra o curso.",
+            "en": "Everything starts when the person finds the course."
+          }
+        },
+        {
+          "id": "conta",
+          "nivel": 2,
+          "nome": {
+            "pt": "Cria a conta",
+            "en": "Creates an account"
+          },
+          "desc": {
+            "pt": "100 de 100 começam; 62 terminam",
+            "en": "100 of 100 start; 62 finish"
+          },
+          "fb": {
+            "pt": "Sem conta, não dá para confirmar e-mail nem escolher turma.",
+            "en": "Without an account, you can't confirm an email or pick a class."
+          }
+        },
+        {
+          "id": "email",
+          "nivel": 3,
+          "nome": {
+            "pt": "Confirma o e-mail",
+            "en": "Confirms the email"
+          },
+          "desc": {
+            "pt": "62 de 100; o código às vezes não chega",
+            "en": "62 of 100; the code sometimes doesn't arrive"
+          },
+          "fb": {
+            "pt": "A confirmação do e-mail vem logo depois de criar a conta.",
+            "en": "Email confirmation comes right after creating the account."
+          }
+        },
+        {
+          "id": "perfil",
+          "nivel": 4,
+          "nome": {
+            "pt": "Preenche o perfil",
+            "en": "Fills in the profile"
+          },
+          "desc": {
+            "pt": "41 de 100; pede \"matrícula anterior\"",
+            "en": "41 of 100; asks for \"previous enrolment\""
+          },
+          "fb": {
+            "pt": "O perfil só aparece depois do e-mail confirmado.",
+            "en": "The profile only appears after the email is confirmed."
+          }
+        },
+        {
+          "id": "turma",
+          "nivel": 5,
+          "nome": {
+            "pt": "Escolhe a turma",
+            "en": "Chooses a class"
+          },
+          "desc": {
+            "pt": "35 de 100",
+            "en": "35 of 100"
+          },
+          "fb": {
+            "pt": "A turma é escolhida com o perfil já preenchido.",
+            "en": "The class is chosen with the profile already filled in."
+          }
+        },
+        {
+          "id": "confirmacao",
+          "nivel": 6,
+          "nome": {
+            "pt": "Recebe a confirmação",
+            "en": "Gets the confirmation"
+          },
+          "desc": {
+            "pt": "33 de 100; a confirmação é pequena e some",
+            "en": "33 of 100; the confirmation is small and disappears"
+          },
+          "fb": {
+            "pt": "A confirmação é o fim da jornada.",
+            "en": "The confirmation is the end of the journey."
+          }
+        }
+      ],
+      "inicial": [
+        "turma",
+        "descobre",
+        "email",
+        "confirmacao",
+        "conta",
+        "perfil"
+      ],
+      "concluido": {
+        "pt": "A jornada mostra onde se perde mais gente: 38 saem ao criar a conta e mais 21 entre o e-mail e o perfil. Repare que o maior tombo não está na escolha da turma, onde a diretora queria mexer.",
+        "en": "The journey shows where most people are lost: 38 leave while creating the account and 21 more between email and profile. Notice the biggest drop isn't at choosing a class, where the director wanted to make changes."
+      },
+      "pistas": [
+        {
+          "pt": "Pense na ordem em que você faria isso num site qualquer: antes de escolher algo, você precisa existir lá dentro.",
+          "en": "Think about the order you'd do this on any site: before choosing anything, you need to exist in there."
+        },
+        {
+          "pt": "Exemplo parcial: começa com \"Descobre o curso\" e \"Cria a conta\", e termina em \"Recebe a confirmação\".",
+          "en": "Partial example: it starts with \"Finds the course\" and \"Creates an account\", and ends with \"Gets the confirmation\"."
+        },
+        {
+          "pt": "Ordem: descobre, cria a conta, confirma o e-mail, preenche o perfil, escolhe a turma, recebe a confirmação.",
+          "en": "Order: finds, creates account, confirms email, fills profile, chooses class, gets confirmation."
+        }
+      ]
+    },
+    {
+      "id": "origem",
+      "tipo": "classificar",
+      "modo": "critique",
+      "titulo": {
+        "pt": "De onde veio cada hipótese",
+        "en": "Where each hypothesis came from"
+      },
+      "instrucao": {
+        "pt": "A equipe levantou estas hipóteses. Aponte a origem de cada uma: um relato, um registro do sistema ou uma suposição sem evidência ainda.",
+        "en": "The team raised these hypotheses. Point to where each came from: an account, a system record or an assumption with no evidence yet."
+      },
+      "categorias": [
+        {
+          "id": "relato",
+          "nome": {
+            "pt": "Veio de um relato",
+            "en": "From an account"
+          }
+        },
+        {
+          "id": "registro",
+          "nome": {
+            "pt": "Veio de um registro",
+            "en": "From a record"
+          }
+        },
+        {
+          "id": "suposicao",
+          "nome": {
+            "pt": "É uma suposição",
+            "en": "It's an assumption"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "O e-mail de confirmação faz as pessoas acharem que já terminaram.",
+            "en": "The confirmation email makes people think they're already done."
+          },
+          "certo": "relato",
+          "fb": {
+            "pt": "A Bia disse exatamente isso.",
+            "en": "Bia said exactly that."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Criar a conta é onde mais gente desiste.",
+            "en": "Creating the account is where most people give up."
+          },
+          "certo": "registro",
+          "fb": {
+            "pt": "Os registros mostram 38 de 100 saindo nessa etapa.",
+            "en": "The records show 38 of 100 leaving at this stage."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Um cadastro de uma tela só vai dobrar as inscrições.",
+            "en": "A one-screen sign-up will double sign-ups."
+          },
+          "certo": "suposicao",
+          "fb": {
+            "pt": "Nenhum relato ou registro diz isso. Pode ser testado, mas hoje é suposição.",
+            "en": "No account or record says so. It can be tested, but today it's an assumption."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O pedido de \"matrícula anterior\" confunde quem nunca estudou lá.",
+            "en": "Asking for \"previous enrolment\" confuses people who never studied there."
+          },
+          "certo": "relato",
+          "fb": {
+            "pt": "Veio da Dona Neusa.",
+            "en": "It came from Mrs Neusa."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Os jovens desistem porque acham a escola chata.",
+            "en": "Young people give up because they find the school boring."
+          },
+          "certo": "suposicao",
+          "fb": {
+            "pt": "Ninguém falou disso, e nenhum dado separa as pessoas por idade.",
+            "en": "Nobody mentioned this, and no data splits people by age."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Entre o e-mail e o perfil, 21 de cada 100 pessoas saem.",
+            "en": "Between email and profile, 21 of every 100 people leave."
+          },
+          "certo": "registro",
+          "fb": {
+            "pt": "É a diferença entre 62 e 41 nos registros.",
+            "en": "It's the difference between 62 and 41 in the records."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora cada hipótese carrega a sua origem. As suposições não são proibidas: elas viram perguntas para a próxima pesquisa ou para um teste.",
+        "en": "Now each hypothesis carries its origin. Assumptions aren't banned: they become questions for the next research round or for a test."
+      },
+      "pistas": [
+        {
+          "pt": "Se alguém disse, é relato. Se é um número do sistema, é registro. Se ninguém disse e nenhum número mostra, é suposição.",
+          "en": "If someone said it, it's an account. If it's a system number, it's a record. If nobody said it and no number shows it, it's an assumption."
+        },
+        {
+          "pt": "Exemplo parcial: \"38 de 100 saindo ao criar a conta\" é registro; \"uma tela só vai dobrar\" é suposição.",
+          "en": "Partial example: \"38 of 100 leaving when creating the account\" is a record; \"one screen will double\" is an assumption."
+        },
+        {
+          "pt": "Relatos: o e-mail que confunde e a matrícula anterior. Registros: a conta e os 21 entre e-mail e perfil. Suposições: a tela única e os jovens.",
+          "en": "Accounts: the confusing email and the previous enrolment. Records: the account and the 21 between email and profile. Assumptions: the one screen and the young people."
+        }
+      ]
+    },
+    {
+      "id": "problema",
+      "tipo": "evidencia",
+      "modo": "studio",
+      "titulo": {
+        "pt": "O problema, sem a solução",
+        "en": "The problem, without the solution"
+      },
+      "instrucao": {
+        "pt": "Escolha a declaração do problema que a equipe vai usar. Ela precisa dizer quem, quando e por que importa, sem escolher a solução antes da hora.",
+        "en": "Pick the problem statement the team will use. It must say who, when and why it matters, without picking the solution too early."
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Etapa",
+            "en": "Stage"
+          },
+          {
+            "pt": "Chegam (de 100)",
+            "en": "Reach it (of 100)"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "Cria a conta",
+              "en": "Creates account"
+            },
+            "100"
+          ],
+          [
+            {
+              "pt": "Confirma o e-mail",
+              "en": "Confirms email"
+            },
+            "62"
+          ],
+          [
+            {
+              "pt": "Preenche o perfil",
+              "en": "Fills profile"
+            },
+            "41"
+          ],
+          [
+            {
+              "pt": "Escolhe a turma",
+              "en": "Chooses class"
+            },
+            "35"
+          ],
+          [
+            {
+              "pt": "Recebe a confirmação",
+              "en": "Gets confirmation"
+            },
+            "33"
+          ]
+        ]
+      },
+      "pergunta": {
+        "pt": "Qual declaração a equipe deve usar?",
+        "en": "Which statement should the team use?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "Precisamos de um cadastro de uma tela só.",
+            "en": "We need a one-screen sign-up."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Isso já é uma solução, e uma suposição. Ela pode até ser testada depois, mas não descreve a dificuldade.",
+            "en": "That's already a solution, and an assumption. It may be tested later, but it doesn't describe the difficulty."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Quem tenta se inscrever perde o rumo entre criar a conta e preencher o perfil: não entende alguns pedidos, depende de um código que às vezes não chega e não tem certeza de quando terminou. Por isso, de cada cem que começam, só trinta e três concluem.",
+            "en": "People trying to sign up lose their way between creating an account and filling in the profile: some requests make no sense to them, they depend on a code that sometimes doesn't arrive and they're unsure when they're done. So of every hundred who start, only thirty-three finish."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Diz quem, onde, por quê (com os temas da síntese) e o tamanho do impacto, sem escolher a solução.",
+            "en": "Yes. It says who, where, why (with the synthesis themes) and the size of the impact, without choosing the solution."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Os usuários não leem as instruções da inscrição.",
+            "en": "Users don't read the sign-up instructions."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Culpa as pessoas e não vem de nenhuma evidência. Os relatos falam de pedidos confusos e falhas, não de preguiça.",
+            "en": "It blames people and comes from no evidence. The accounts talk about confusing requests and failures, not laziness."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A inscrição tem muitos passos.",
+            "en": "The sign-up has too many steps."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Pode ser verdade, mas é vago e já aponta a direção \"cortar passos\". Menos passos nem sempre é melhor: as pessoas travam em pedidos específicos.",
+            "en": "It may be true, but it's vague and already points towards \"cut steps\". Fewer steps isn't always better: people get stuck on specific requests."
+          },
+          "parcial": true
+        }
+      ],
+      "concluido": {
+        "pt": "Com o problema bem dito, várias soluções viram candidatas, e todas podem ser testadas contra o mesmo critério: mais gente chegando ao fim.",
+        "en": "With the problem well stated, many solutions become candidates, and all of them can be tested against the same criterion: more people reaching the end."
+      },
+      "pistas": [
+        {
+          "pt": "Desconfie de declarações que já têm \"precisamos de…\" ou que culpam as pessoas.",
+          "en": "Be wary of statements that already say \"we need…\" or that blame people."
+        },
+        {
+          "pt": "Exemplo parcial: uma boa declaração cita onde as pessoas se perdem e por quê, usando os temas.",
+          "en": "Partial example: a good statement names where people get lost and why, using the themes."
+        },
+        {
+          "pt": "É a declaração longa, que fala de perder o rumo entre a conta e o perfil e termina com os trinta e três de cada cem.",
+          "en": "It's the long statement about losing the way between account and profile that ends with thirty-three out of a hundred."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: a renovação de empréstimos",
+      "en": "A new case: renewing loans"
+    },
+    "fala": {
+      "quem": "nilo",
+      "texto": {
+        "pt": "Na biblioteca do bairro, muita gente paga multa porque não renovou o livro a tempo. Os relatos dizem que o aviso de vencimento chega no mesmo dia. Qual declaração do problema você usaria?",
+        "en": "At the neighbourhood library, many people pay fines because they didn't renew in time. The accounts say the due-date notice arrives on the day itself. Which problem statement would you use?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha a declaração do problema.",
+      "en": "Pick the problem statement."
+    },
+    "pergunta": {
+      "pt": "Qual declaração do problema você usaria?",
+      "en": "Which problem statement would you use?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Precisamos de um aplicativo com notificações.",
+          "en": "We need an app with notifications."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "É uma solução. O problema pode ser resolvido de outras formas, como um aviso por mensagem dias antes.",
+          "en": "It's a solution. The problem could be solved in other ways, such as a message days earlier."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Leitores que querem renovar descobrem o vencimento tarde demais, porque o aviso chega no próprio dia, e acabam pagando multa.",
+          "en": "Readers who want to renew find out about the due date too late, because the notice arrives on the day itself, and end up paying a fine."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Quem, quando, por quê e a consequência, sem escolher a solução.",
+          "en": "Yes. Who, when, why and the consequence, without choosing the solution."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Os leitores são desorganizados com as datas.",
+          "en": "Readers are disorganised with dates."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Culpa as pessoas, quando os relatos apontam o momento do aviso.",
+          "en": "It blames people, when the accounts point to the timing of the notice."
+        }
+      }
+    ],
+    "concluido": {
+      "pt": "A mesma regra vale em qualquer serviço: o problema descreve a dificuldade; a solução vem depois.",
+      "en": "The same rule applies to any service: the problem describes the difficulty; the solution comes later."
+    },
+    "pistas": [
+      {
+        "pt": "Qual opção não diz o que construir?",
+        "en": "Which option doesn't say what to build?"
+      },
+      {
+        "pt": "Exemplo parcial: a boa declaração cita o aviso que chega no próprio dia.",
+        "en": "Partial example: the good statement mentions the notice arriving on the day itself."
+      },
+      {
+        "pt": "É a declaração sobre descobrir o vencimento tarde demais e pagar multa.",
+        "en": "It's the statement about finding out the due date too late and paying a fine."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que vai para o relatório da síntese?",
+      "en": "What goes into the synthesis report?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "A tela única resolve o problema, segundo a pesquisa.",
+          "en": "Research says the one-screen sign-up solves the problem."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "A pesquisa não testou nenhuma solução. A tela única continua sendo uma suposição a testar.",
+          "en": "The research tested no solution. The one screen remains an assumption to test."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Quatro temas com os relatos que os sustentam; a jornada com o abandono em cada etapa; a declaração do problema; e cada hipótese marcada como relato, registro ou suposição.",
+          "en": "Four themes with the accounts that support them; the journey with drop-off at each stage; the problem statement; and each hypothesis tagged as account, record or assumption."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Quem ler o relatório consegue seguir cada conclusão até a sua origem.",
+          "en": "Yes. Anyone reading the report can follow each conclusion back to where it came from."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A inscrição é ruim e precisa ser refeita do zero.",
+          "en": "The sign-up is bad and needs redoing from scratch."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "É uma opinião ampla. A síntese mostra pontos específicos onde as pessoas travam.",
+          "en": "It's a broad opinion. The synthesis shows specific points where people get stuck."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "A Escola Aberta Jatobá, os relatos e os registros são fictícios. Oito relatos e um registro de abandono simulado mostram onde procurar, não o tamanho exato do problema em um serviço real.",
+      "en": "Escola Aberta Jatobá, the accounts and the records are fictional. Eight accounts and a simulated drop-off record show where to look, not the exact size of the problem in a real service."
+    }
+  },
+  "fecho": {
+    "quem": "nilo",
+    "texto": {
+      "pt": "Um problema bem escrito é meio caminho andado. A outra metade é não se apaixonar pela primeira solução.",
+      "en": "A well-written problem is half the work. The other half is not falling for the first solution."
+    }
+  }
+}

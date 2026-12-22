@@ -10,16 +10,25 @@ No Atelier Iris, um estúdio que atende serviços digitais com problemas reais d
 
 O Morpho.ux faz parte das **Code Fauna Studio Experiences**: entra direto pelo catálogo, tem progressão própria e conclusão independente. Não é pré-requisito de nenhum outro jogo e nenhum outro jogo depende dele.
 
-## Estado: protótipo
+## Estado: versão 1.0
 
-São 12 módulos planejados em quatro atos (Discover, Define, Develop, Deliver). O protótipo tem **4 missões jogáveis** (módulos 01, 04, 05 e 09), com participantes e dados simulados, pistas em três níveis, uma etapa de transferência e o portfólio:
+Os 12 módulos do GDD, em quatro atos (Discover, Define, Develop, Deliver), estão jogáveis, cada um com uma missão, e o módulo 12 traz também o projeto final. Todas têm participantes e dados simulados, pistas em três níveis, uma etapa de transferência e o portfólio:
 
 | Módulo | Missão | O que se aprende |
 |---|---|---|
 | 01 · First Look | Bonita não é o mesmo que fácil | UI x UX, usabilidade, utilidade, acessibilidade, contexto de uso; diagnosticar duas telas de agendamento e ler o resultado de um teste |
-| 04 · Structure | Onde está o meu jogo? | arquitetura da informação, teste de árvore interativo, card sorting e rótulos claros; reorganizar o app de uma ludoteca a partir das tarefas e reler o teste |
-| 05 · Sketch | Duas portas de entrada | hierarquia e Gestalt; montar dois wireframes de baixa fidelidade para objetivos diferentes e compará-los pelo objetivo, não pela estética |
+| 02 · Listen | Perguntas que não empurram | pesquisa com usuários: perguntas neutras, observação x interpretação, limites da amostra e consentimento |
+| 03 · Map | Uma inscrição que ninguém termina | síntese por afinidade, jornada do usuário, origem das hipóteses e declaração do problema sem a solução |
+| 04 · Structure | Onde está o meu jogo? | arquitetura da informação, teste de árvore interativo, card sorting e rótulos claros |
+| 05 · Sketch | Duas portas de entrada | hierarquia e Gestalt; dois wireframes de baixa fidelidade comparados pelo objetivo, não pela estética |
+| 06 · Visual Language | Da tela grande para o bolso | responsividade sem perder ações, escala tipográfica, espaçamento e reflow |
+| 07 · Components | Um botão, três jeitos | design system, tokens, variantes e estados (normal, foco, erro, desabilitado, carregando), com exceções justificadas |
+| 08 · Interact | Entrar, errar e voltar | protótipo clicável com completar, cancelar e recuperar; mensagens acionáveis e prevenção de erros |
 | 09 · Include | A informação invisível | contraste (WCAG 2.2 AA, calculado de verdade), informação além da cor, ordem e visibilidade do foco; checagem parcial x conformidade |
+| 10 · Critique | O painel que ninguém entende | avaliação heurística, severidade e dupla contagem |
+| 11 · Test | O teste que contradiz a hipótese | taxa de conclusão, erros recuperáveis, limites da amostra e próxima hipótese testável |
+| 12 · Deliver | A entrega que se explica | rastreabilidade, handoff, critérios de aceitação verificáveis e riscos |
+| 12 · Deliver | Projeto final: Serviço para todos | os 12 entregáveis, a rubrica de 5 dimensões (meta de 75% e nenhuma barreira crítica) e um roteiro para fazer o seu projeto fora do jogo |
 
 ## Como se joga
 
@@ -33,7 +42,7 @@ São 12 módulos planejados em quatro atos (Discover, Define, Develop, Deliver).
 - **Rubrica de 0 a 3 por missão:** inicial, adequado, transferível. XP celebra atividade e não libera nada.
 - **Portfólio** com palpites, decisões e limites de cada projeto, exportável em Markdown.
 - Sem conta, sem vidas, sem cronômetro, sem ranking de beleza. O progresso fica no seu navegador.
-- Acessível: teclado em tudo (marcar partes de uma tela, abrir o menu de um teste de árvore, montar wireframes, reordenar o foco, escolher cores), descrição em texto para cada maquete, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Meta WCAG 2.2 AA, ainda sem auditoria ([docs/acessibilidade.md](docs/acessibilidade.md)).
+- Acessível: teclado em tudo (marcar partes de uma tela, abrir o menu de um teste de árvore, montar wireframes, ordenar jornadas, marcar estados de componentes, ligar telas de um protótipo, reordenar o foco, escolher cores), descrição em texto para cada maquete, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Meta WCAG 2.2 AA, ainda sem auditoria ([docs/acessibilidade.md](docs/acessibilidade.md)).
 - Funciona offline depois da primeira visita.
 
 ## Rodar localmente
@@ -52,7 +61,7 @@ node --test testes/logica.test.mjs
 
 ## Documentação
 
-- [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Decisões do protótipo](docs/decisoes.md)
+- [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Decisões](docs/decisoes.md)
 - O GDD e o documento mestre da Code Fauna ficam no [hub da coleção](https://github.com/YUCAVALCANTE/code-fauna).
 
 ## Licença
@@ -70,6 +79,6 @@ O jogo não é uma certificação profissional. As referências do currículo (D
 
 **Morpho.ux** is a free, open-source Code Fauna experience for learning UI, UX and introductory product design without coding, in Portuguese and English. At Atelier Iris, guided by Morpho the blue butterfly, you investigate needs, critique interfaces, test prototypes and justify every decision with evidence. It is a standalone *Studio Experience*, separate from the main Code Fauna tracks.
 
-This is the **prototype**: 4 playable missions (modules 01, 04, 05 and 09 of 12 planned), each with three-level hints, a transfer step and a portfolio. No account, no lives, no timer; progress stays in your browser. Fully keyboard-accessible, every mock-up has a text description, and nothing depends on colour or sound alone.
+This is **version 1.0**: all 12 modules are playable, one mission each, plus the final project "A service for everyone" with its rubric. Every mission has three-level hints, a transfer step and a portfolio. No account, no lives, no timer; progress stays in your browser. Fully keyboard-accessible, every mock-up has a text description, and nothing depends on colour or sound alone.
 
 Run locally with `python3 -m http.server`. Code is AGPL-3.0; content and original art are CC BY-NC-SA 4.0; the font is under the SIL OFL.

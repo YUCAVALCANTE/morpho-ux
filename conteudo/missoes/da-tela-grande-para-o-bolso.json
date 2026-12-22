@@ -1,0 +1,779 @@
+{
+  "id": "da-tela-grande-para-o-bolso",
+  "modulo": 6,
+  "titulo": {
+    "pt": "Da tela grande para o bolso",
+    "en": "From the big screen to the pocket"
+  },
+  "resumo": {
+    "pt": "A programação de oficinas do Centro Cultural Aroeira foi desenhada para o computador. Só que quase todo mundo abre pelo celular, e lá os botões de inscrição somem no meio da página.",
+    "en": "The Aroeira Cultural Centre's workshop programme was designed for desktop. But nearly everyone opens it on a phone, where the sign-up buttons get lost mid-page."
+  },
+  "duracao": 15,
+  "conceitos": [
+    "responsividade",
+    "reflow",
+    "escala-tipografica",
+    "espacamento",
+    "hierarquia-visual"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Lembra do Aroeira? A Luma descobriu que sete em cada dez visitas à programação vêm do celular.",
+        "en": "Remember Aroeira? Luma found that seven in ten visits to the programme come from phones."
+      }
+    },
+    {
+      "quem": "vera",
+      "texto": {
+        "pt": "E no celular a página é só a versão do computador encolhida: letras minúsculas, o mapa ocupa a tela toda e o botão de inscrição fica depois dos parceiros.",
+        "en": "And on phones the page is just the desktop version shrunk: tiny letters, the map takes the whole screen and the sign-up button comes after the partners."
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Vamos adaptar sem perder nenhuma ação. Encolher não é adaptar: é preciso decidir a ordem, o tamanho e o espaço de cada coisa.",
+        "en": "Let's adapt it without losing any action. Shrinking isn't adapting: we need to decide the order, size and space of each thing."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Como levar a programação para o celular sem perder ações nem informação, com leitura confortável?",
+    "en": "How do we bring the programme to phones without losing actions or information, with comfortable reading?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Hoje vamos falar de linguagem visual: tamanho de texto, espaço e como a tela se reorganiza. Primeiro, os termos.",
+          "en": "Today we'll talk about visual language: text size, space and how the screen rearranges itself. First, the terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Responsividade",
+            "en": "Responsiveness"
+          },
+          "simples": {
+            "pt": "É a tela se reorganizar para caber em tamanhos diferentes, do computador ao celular, sem perder ações nem informação.",
+            "en": "It's the screen rearranging itself to fit different sizes, from desktop to phone, without losing actions or information."
+          },
+          "diaADia": {
+            "pt": "Uma mesa de jantar que abre para oito pessoas e fecha para duas, sem perder nenhuma cadeira no caminho.",
+            "en": "A dining table that opens for eight and closes for two, without losing a chair along the way."
+          },
+          "naMissao": {
+            "pt": "As três colunas do computador vão virar uma só no celular.",
+            "en": "The three desktop columns will become a single one on the phone."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Hierarquia visual",
+            "en": "Visual hierarchy"
+          },
+          "simples": {
+            "pt": "É usar posição, tamanho e espaço para mostrar o que importa mais. O que vem primeiro e maior é lido primeiro.",
+            "en": "It's using position, size and space to show what matters most. What comes first and larger is read first."
+          },
+          "diaADia": {
+            "pt": "Numa capa de jornal, a manchete é maior que as outras notícias.",
+            "en": "On a newspaper front page, the headline is bigger than the other stories."
+          },
+          "naMissao": {
+            "pt": "No celular, a lista de oficinas precisa vir antes do mapa.",
+            "en": "On the phone, the workshop list must come before the map."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Escala tipográfica: título, corpo e legenda",
+            "en": "Type scale: title, body and caption"
+          },
+          "simples": {
+            "pt": "É um conjunto pequeno de tamanhos de texto, cada um com um papel. Título apresenta a tela, corpo é o texto principal de leitura, legenda traz detalhes curtos. Cada papel usa sempre o mesmo tamanho.",
+            "en": "A small set of text sizes, each with a role. The title introduces the screen, body is the main reading text, captions carry short details. Each role always uses the same size."
+          },
+          "diaADia": {
+            "pt": "Num cardápio, o nome da seção é grande, o prato é médio e os ingredientes são pequenos.",
+            "en": "On a menu, the section name is big, the dish is medium and the ingredients are small."
+          },
+          "naMissao": {
+            "pt": "A programação usa sete tamanhos diferentes. Vamos reduzir para três.",
+            "en": "The programme uses seven different sizes. We'll reduce them to three."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Espaçamento e grid",
+            "en": "Spacing and grid"
+          },
+          "simples": {
+            "pt": "São distâncias padronizadas entre elementos e colunas que alinham a tela. Coisas próximas parecem relacionadas; o espaço separa grupos.",
+            "en": "Standard distances between elements and columns that align the screen. Things close together look related; space separates groups."
+          },
+          "diaADia": {
+            "pt": "Numa estante, os livros do mesmo assunto ficam juntos e há um vão antes do próximo assunto.",
+            "en": "On a bookshelf, books on the same topic sit together with a gap before the next topic."
+          },
+          "naMissao": {
+            "pt": "Cada oficina precisa parecer um bloco só: nome, data, vagas e botão juntos.",
+            "en": "Each workshop must look like one block: name, date, places and button together."
+          }
+        },
+        {
+          "naEtapa": "reflow",
+          "termo": {
+            "pt": "Reflow",
+            "en": "Reflow"
+          },
+          "simples": {
+            "pt": "Quando a tela fica estreita ou a pessoa amplia o texto, o conteúdo se reorganiza em uma coluna e dá para ler sem rolar para os lados. A WCAG pede isso a 320 pixels de largura.",
+            "en": "When the screen narrows or someone enlarges text, content rearranges into one column and can be read without scrolling sideways. WCAG asks for this at 320 pixels wide."
+          },
+          "diaADia": {
+            "pt": "Um texto num papel estreito quebra as linhas em vez de sair da folha.",
+            "en": "Text on narrow paper wraps its lines instead of running off the sheet."
+          },
+          "naMissao": {
+            "pt": "Vamos conferir a programação com a tela bem estreita e o texto ampliado.",
+            "en": "We'll check the programme with a very narrow screen and enlarged text."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos montar a versão do celular.",
+        "en": "Now you know the terms. Let's build the phone version."
+      },
+      "pistas": []
+    },
+    {
+      "id": "celular",
+      "tipo": "wireframe",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Uma coluna, na ordem certa",
+        "en": "One column, in the right order"
+      },
+      "instrucao": {
+        "pt": "Acima está a versão do computador. Monte a do celular: nenhuma ação pode sumir (menu, busca, filtros e inscrição), a lista de oficinas tem de aparecer logo e só um bloco pode ser grande.",
+        "en": "Above is the desktop version. Build the phone one: no action may disappear (menu, search, filters and sign-up), the workshop list must appear early and only one block can be large."
+      },
+      "fala": {
+        "quem": "vera",
+        "texto": {
+          "pt": "A Joana confere a programação no ônibus, com uma mão só. Ela quer achar uma oficina de sábado e se inscrever antes de descer.",
+          "en": "Joana checks the programme on the bus, one-handed. She wants to find a Saturday workshop and sign up before her stop."
+        }
+      },
+      "tela": "programacao-desktop",
+      "rotuloTela": {
+        "pt": "Programação no celular",
+        "en": "Programme on the phone"
+      },
+      "persona": {
+        "nome": {
+          "pt": "Joana",
+          "en": "Joana"
+        },
+        "objetivo": {
+          "pt": "Abre a programação no celular, no ônibus. Quer achar uma oficina de sábado e se inscrever em poucos toques.",
+          "en": "Opens the programme on her phone, on the bus. Wants to find a Saturday workshop and sign up in a few taps."
+        }
+      },
+      "guardarComo": "wf-celular",
+      "blocos": [
+        {
+          "id": "menu",
+          "nome": {
+            "pt": "Menu",
+            "en": "Menu"
+          }
+        },
+        {
+          "id": "busca",
+          "nome": {
+            "pt": "Busca",
+            "en": "Search"
+          }
+        },
+        {
+          "id": "destaque",
+          "nome": {
+            "pt": "Faixa de destaque",
+            "en": "Highlight banner"
+          }
+        },
+        {
+          "id": "filtros",
+          "nome": {
+            "pt": "Filtros (dia, idade, tema)",
+            "en": "Filters (day, age, theme)"
+          }
+        },
+        {
+          "id": "lista",
+          "nome": {
+            "pt": "Lista de oficinas com \"Inscrever-se\"",
+            "en": "Workshop list with \"Sign up\""
+          }
+        },
+        {
+          "id": "mapa",
+          "nome": {
+            "pt": "Mapa",
+            "en": "Map"
+          }
+        },
+        {
+          "id": "parceiros",
+          "nome": {
+            "pt": "Parceiros",
+            "en": "Partners"
+          }
+        }
+      ],
+      "inicial": [
+        {
+          "id": "menu",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "busca",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "destaque",
+          "tamanho": "grande"
+        },
+        {
+          "id": "mapa",
+          "tamanho": "grande"
+        },
+        {
+          "id": "parceiros",
+          "tamanho": "medio"
+        },
+        {
+          "id": "filtros",
+          "tamanho": "medio"
+        },
+        {
+          "id": "lista",
+          "tamanho": "medio"
+        }
+      ],
+      "regras": {
+        "visiveis": [
+          "menu",
+          "busca",
+          "filtros",
+          "lista"
+        ],
+        "noTopo": {
+          "ids": [
+            "lista"
+          ],
+          "n": 4
+        },
+        "grande": [
+          "lista"
+        ],
+        "maxGrandes": 1
+      },
+      "fbs": {
+        "visivel:menu": {
+          "pt": "O menu é uma ação: no celular ele pode ficar pequeno, mas não pode sumir.",
+          "en": "The menu is an action: on the phone it can be small, but it can't disappear."
+        },
+        "visivel:busca": {
+          "pt": "A busca é uma ação que existe no computador. Tirar no celular é perder uma função.",
+          "en": "Search is an action that exists on desktop. Removing it on the phone loses a function."
+        },
+        "visivel:filtros": {
+          "pt": "Os filtros são como a Joana acha o sábado. Eles precisam continuar na tela.",
+          "en": "Filters are how Joana finds Saturday. They must stay on screen."
+        },
+        "visivel:lista": {
+          "pt": "Sem a lista de oficinas, não há inscrição. Ela é o coração da página.",
+          "en": "Without the workshop list, there's no sign-up. It's the heart of the page."
+        },
+        "topo:lista": {
+          "pt": "A lista precisa estar entre os quatro primeiros blocos, antes do mapa e dos parceiros.",
+          "en": "The list must be among the first four blocks, before the map and partners."
+        },
+        "grande:lista": {
+          "pt": "O bloco grande deve ser a lista: é ela que a Joana veio usar.",
+          "en": "The large block should be the list: it's what Joana came to use."
+        },
+        "maxGrandes": {
+          "pt": "Há mais de um bloco grande. No celular, dois blocos grandes empurram o resto para longe: deixe só um.",
+          "en": "There's more than one large block. On a phone, two large blocks push everything else far away: keep just one."
+        }
+      },
+      "solucao": [
+        {
+          "id": "menu",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "busca",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "filtros",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "lista",
+          "tamanho": "grande"
+        },
+        {
+          "id": "destaque",
+          "tamanho": "pequeno"
+        },
+        {
+          "id": "mapa",
+          "tamanho": "medio"
+        },
+        {
+          "id": "parceiros",
+          "tamanho": "pequeno"
+        }
+      ],
+      "concluido": {
+        "pt": "Nenhuma ação sumiu: menu, busca, filtros e inscrição continuam lá. O que mudou foi a ordem e o tamanho. O mapa e os parceiros não foram apagados; só deixaram de competir com a tarefa.",
+        "en": "No action disappeared: menu, search, filters and sign-up are all there. What changed was the order and size. The map and partners weren't deleted; they just stopped competing with the task."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte para cada bloco: é uma ação? Se for, ele fica. Depois: o que a Joana veio fazer?",
+          "en": "Ask of each block: is it an action? If so, it stays. Then: what did Joana come to do?"
+        },
+        {
+          "pt": "Exemplo parcial: a lista de oficinas fica grande e sobe para perto do topo; a faixa de destaque encolhe.",
+          "en": "Partial example: the workshop list becomes large and moves near the top; the highlight banner shrinks."
+        },
+        {
+          "pt": "Uma solução: menu, busca e filtros pequenos; lista grande; depois destaque pequeno, mapa médio e parceiros pequenos.",
+          "en": "One solution: small menu, search and filters; large list; then small banner, medium map and small partners."
+        }
+      ]
+    },
+    {
+      "id": "escala",
+      "tipo": "classificar",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Três tamanhos bastam",
+        "en": "Three sizes are enough"
+      },
+      "instrucao": {
+        "pt": "A programação usa sete tamanhos de letra. Dê a cada texto um dos três papéis da escala: título, corpo ou legenda.",
+        "en": "The programme uses seven font sizes. Give each text one of the three roles in the scale: title, body or caption."
+      },
+      "categorias": [
+        {
+          "id": "titulo",
+          "nome": {
+            "pt": "Título",
+            "en": "Title"
+          }
+        },
+        {
+          "id": "corpo",
+          "nome": {
+            "pt": "Corpo",
+            "en": "Body"
+          }
+        },
+        {
+          "id": "legenda",
+          "nome": {
+            "pt": "Legenda",
+            "en": "Caption"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "\"Programação de dezembro\", no alto da página",
+            "en": "\"December programme\", at the top of the page"
+          },
+          "certo": "titulo",
+          "fb": {
+            "pt": "Apresenta a tela: é o título.",
+            "en": "It introduces the screen: it's the title."
+          }
+        },
+        {
+          "texto": {
+            "pt": "A descrição de cada oficina, em duas ou três frases",
+            "en": "Each workshop's description, in two or three sentences"
+          },
+          "certo": "corpo",
+          "fb": {
+            "pt": "É o texto de leitura principal: corpo, num tamanho confortável.",
+            "en": "It's the main reading text: body, at a comfortable size."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"sáb 14h · 8 vagas\", logo abaixo do nome da oficina",
+            "en": "\"Sat 2pm · 8 places\", just below the workshop name"
+          },
+          "certo": "legenda",
+          "fb": {
+            "pt": "Detalhe curto que complementa o nome: legenda.",
+            "en": "A short detail that complements the name: caption."
+          }
+        },
+        {
+          "texto": {
+            "pt": "O texto do aviso \"Inscrições até sexta\"",
+            "en": "The notice text \"Sign-ups until Friday\""
+          },
+          "certo": "corpo",
+          "fb": {
+            "pt": "É uma frase que precisa ser lida: corpo. Destaque vem do aviso, não de um oitavo tamanho.",
+            "en": "It's a sentence that must be read: body. Emphasis comes from the notice, not an eighth size."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Fotos: acervo Aroeira\", embaixo da imagem",
+            "en": "\"Photos: Aroeira archive\", under the image"
+          },
+          "certo": "legenda",
+          "fb": {
+            "pt": "Crédito curto: legenda. Mesmo pequena, precisa passar no contraste.",
+            "en": "A short credit: caption. Even small, it must pass contrast."
+          }
+        },
+        {
+          "texto": {
+            "pt": "\"Oficinas de sábado\", que separa a lista por dia",
+            "en": "\"Saturday workshops\", which splits the list by day"
+          },
+          "certo": "titulo",
+          "fb": {
+            "pt": "Abre uma seção da lista. Na escala de três papéis, entra como título, num tamanho menor que o da página se a escala tiver um nível de seção.",
+            "en": "It opens a section of the list. In a three-role scale it counts as a title, a step smaller than the page title if the scale has a section level."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Com três papéis fixos, qualquer pessoa da equipe sabe que tamanho usar, e o olho aprende rápido onde está cada coisa. Em toda a escala, o corpo não deve ficar abaixo de 16 px no celular.",
+        "en": "With three fixed roles, anyone on the team knows which size to use, and the eye quickly learns where each thing is. Across the scale, body text shouldn't go below 16 px on phones."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte: este texto apresenta algo, é para ler com calma ou é um detalhe curto?",
+          "en": "Ask: does this text introduce something, is it for calm reading, or is it a short detail?"
+        },
+        {
+          "pt": "Exemplo parcial: o nome da página é título; a descrição da oficina é corpo.",
+          "en": "Partial example: the page name is title; the workshop description is body."
+        },
+        {
+          "pt": "Títulos: a página e \"Oficinas de sábado\". Corpo: descrição e aviso. Legendas: data e vagas, crédito da foto.",
+          "en": "Titles: the page and \"Saturday workshops\". Body: description and notice. Captions: date and places, photo credit."
+        }
+      ]
+    },
+    {
+      "id": "reflow",
+      "tipo": "evidencia",
+      "modo": "lab",
+      "titulo": {
+        "pt": "Texto ampliado, tela estreita",
+        "en": "Enlarged text, narrow screen"
+      },
+      "instrucao": {
+        "pt": "A Vera testou três versões com a tela a 320 pixels de largura e o texto ampliado em 200%. Leia o registro e escolha a versão que passa.",
+        "en": "Vera tested three versions with the screen at 320 pixels wide and text enlarged to 200%. Read the record and pick the version that passes."
+      },
+      "tabela": {
+        "cabecalho": [
+          {
+            "pt": "Versão",
+            "en": "Version"
+          },
+          {
+            "pt": "Rolagem para os lados",
+            "en": "Sideways scrolling"
+          },
+          {
+            "pt": "Texto cortado",
+            "en": "Text cut off"
+          },
+          {
+            "pt": "Botão \"Inscrever-se\"",
+            "en": "\"Sign up\" button"
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "pt": "A: página do computador encolhida",
+              "en": "A: desktop page shrunk"
+            },
+            {
+              "pt": "Sim, em toda a página",
+              "en": "Yes, across the page"
+            },
+            {
+              "pt": "Não",
+              "en": "No"
+            },
+            {
+              "pt": "Fora da tela, à direita",
+              "en": "Off screen, to the right"
+            }
+          ],
+          [
+            {
+              "pt": "B: uma coluna, altura fixa nos cartões",
+              "en": "B: one column, fixed card height"
+            },
+            {
+              "pt": "Não",
+              "en": "No"
+            },
+            {
+              "pt": "Sim, a descrição some no meio",
+              "en": "Yes, the description stops mid-way"
+            },
+            {
+              "pt": "Visível",
+              "en": "Visible"
+            }
+          ],
+          [
+            {
+              "pt": "C: uma coluna, cartões que crescem com o texto",
+              "en": "C: one column, cards that grow with the text"
+            },
+            {
+              "pt": "Não",
+              "en": "No"
+            },
+            {
+              "pt": "Não",
+              "en": "No"
+            },
+            {
+              "pt": "Visível, abaixo das vagas",
+              "en": "Visible, below the places"
+            }
+          ]
+        ]
+      },
+      "pergunta": {
+        "pt": "Qual versão respeita o reflow?",
+        "en": "Which version respects reflow?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "A, porque mostra tudo o que existe no computador.",
+            "en": "A, because it shows everything on desktop."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Mostrar tudo não adianta se a pessoa precisa rolar para os lados para ler cada linha e o botão fica fora da tela.",
+            "en": "Showing everything doesn't help if people must scroll sideways to read each line and the button is off screen."
+          }
+        },
+        {
+          "texto": {
+            "pt": "B, porque não tem rolagem para os lados.",
+            "en": "B, because there's no sideways scrolling."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Quase: sem rolagem lateral é metade do caminho. Mas texto cortado é informação perdida. Cartões com altura fixa não aguentam texto ampliado.",
+            "en": "Almost: no sideways scrolling is half the way. But cut-off text is lost information. Fixed-height cards can't hold enlarged text."
+          },
+          "parcial": true
+        },
+        {
+          "texto": {
+            "pt": "C: uma coluna, nada cortado, e a ação continua ao alcance.",
+            "en": "C: one column, nothing cut off, and the action still within reach."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Reflow é tudo legível rolando só para baixo, com o conteúdo crescendo junto com o texto.",
+            "en": "Yes. Reflow means everything readable by scrolling down only, with content growing along with the text."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Esse é um critério verificável: dá para testar em qualquer navegador, estreitando a janela e ampliando o texto.",
+        "en": "This is a checkable criterion: you can test it in any browser, by narrowing the window and enlarging text."
+      },
+      "pistas": [
+        {
+          "pt": "Olhe as três colunas do registro para cada versão: alguma tem \"Não\", \"Não\" e o botão visível?",
+          "en": "Look at the three record columns for each version: does one have \"No\", \"No\" and the button visible?"
+        },
+        {
+          "pt": "Exemplo parcial: a versão A falha por rolar para os lados; a B, por cortar texto.",
+          "en": "Partial example: version A fails by scrolling sideways; B, by cutting text."
+        },
+        {
+          "pt": "É a versão C, com cartões que crescem com o texto.",
+          "en": "It's version C, with cards that grow with the text."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o cardápio do restaurante popular",
+      "en": "A new case: the community restaurant menu"
+    },
+    "fala": {
+      "quem": "vera",
+      "texto": {
+        "pt": "O restaurante popular tem um cardápio pensado para o totem da entrada, com três colunas: pratos, preços e um botão \"Reservar marmita\". Como você levaria para o celular?",
+        "en": "The community restaurant has a menu designed for the entrance kiosk, with three columns: dishes, prices and a \"Reserve a meal box\" button. How would you bring it to phones?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha a adaptação.",
+      "en": "Pick the adaptation."
+    },
+    "pergunta": {
+      "pt": "Qual adaptação você faria?",
+      "en": "Which adaptation would you make?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Tirar o botão \"Reservar marmita\", porque no celular não cabe.",
+          "en": "Remove the \"Reserve a meal box\" button, because it doesn't fit on phones."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Perder a ação principal não é adaptar. Se não cabe, a ordem e o tamanho mudam, não a função.",
+          "en": "Losing the main action isn't adapting. If it doesn't fit, order and size change, not the function."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Uma coluna: cada prato vira um bloco com nome, preço e o botão de reserva logo abaixo, com texto de corpo legível.",
+          "en": "One column: each dish becomes a block with name, price and the reserve button just below, with readable body text."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Nenhuma ação some, o espaço junta o que é do mesmo prato e o texto continua legível.",
+          "en": "Yes. No action disappears, spacing groups what belongs to the same dish and the text stays readable."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Manter as três colunas e diminuir a letra até caber.",
+          "en": "Keep the three columns and shrink the font until it fits."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Letra minúscula prejudica a leitura e falha no reflow quando alguém amplia o texto.",
+          "en": "Tiny type hurts reading and fails reflow when someone enlarges text."
+        }
+      }
+    ],
+    "concluido": {
+      "pt": "Você usou a mesma regra num serviço diferente: no celular, muda a ordem e o tamanho; as ações e a informação ficam.",
+      "en": "You used the same rule in a different service: on phones, order and size change; actions and information stay."
+    },
+    "pistas": [
+      {
+        "pt": "Qual opção mantém a reserva e a leitura?",
+        "en": "Which option keeps the reservation and readable text?"
+      },
+      {
+        "pt": "Exemplo parcial: a boa adaptação agrupa nome, preço e botão de cada prato.",
+        "en": "Partial example: the good adaptation groups each dish's name, price and button."
+      },
+      {
+        "pt": "É a adaptação em uma coluna, com cada prato num bloco.",
+        "en": "It's the one-column adaptation, with each dish in a block."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que registrar sobre a versão de celular?",
+      "en": "What to record about the phone version?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "A versão do celular ficou mais bonita.",
+          "en": "The phone version looks prettier."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Beleza não é o critério da missão. O que se pode afirmar é o que foi verificado: ações mantidas, ordem, escala e reflow.",
+          "en": "Beauty isn't the mission's criterion. What can be claimed is what was checked: actions kept, order, scale and reflow."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Nenhuma ação foi perdida; a lista de oficinas virou o bloco principal; a escala caiu de sete para três tamanhos; e a versão passou no teste de reflow a 320 px com texto em 200%. Falta testar com quem usa a programação no celular.",
+          "en": "No action was lost; the workshop list became the main block; the scale went from seven to three sizes; and the version passed the reflow check at 320 px with 200% text. Testing with people who use the programme on phones is still needed."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Você afirmou o que verificou e deixou claro o que ainda falta.",
+          "en": "Yes. You claimed what you checked and made clear what is still missing."
+        }
+      },
+      {
+        "texto": {
+          "pt": "A página agora é totalmente acessível.",
+          "en": "The page is now fully accessible."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Verificamos reflow, ordem e escala. Acessibilidade total exige todos os critérios aplicáveis e testes com pessoas.",
+          "en": "We checked reflow, order and scale. Full accessibility requires every applicable criterion and testing with people."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "O Centro Cultural Aroeira, a Joana e os testes de reflow são fictícios e simulados. Wireframes de blocos mostram estrutura, não o visual final; tamanhos exatos e contraste precisam ser conferidos na tela real.",
+      "en": "The Aroeira Cultural Centre, Joana and the reflow tests are fictional and simulated. Block wireframes show structure, not the final look; exact sizes and contrast must be checked on the real screen."
+    }
+  },
+  "fecho": {
+    "quem": "morpho",
+    "texto": {
+      "pt": "Uma boa tela não é a que cabe em todo lugar: é a que continua fazendo sentido em todo lugar.",
+      "en": "A good screen isn't one that fits everywhere: it's one that keeps making sense everywhere."
+    }
+  }
+}

@@ -24,8 +24,9 @@ function icone(nome, tam = 22) {
 function fabricaZonas({ marcar, marcadas, aoAlternar, nomes }) {
   return (id, ...conteudo) => {
     if (!marcar) return h('div', { class: 'zona', 'data-zona': id }, ...conteudo);
-    const b = h('button', { type: 'button', class: 'zona marcavel', 'data-zona': id, 'aria-pressed': String(marcadas.has(id)), 'aria-label': nomes[id] || id,
+    const b = h('button', { type: 'button', class: 'zona marcavel', 'data-zona': id, 'aria-pressed': String(marcadas.has(id)),
       onclick: () => { aoAlternar(id); b.setAttribute('aria-pressed', String(marcadas.has(id))); } },
+      h('span', { class: 'sr' }, nomes[id] || id),
       h('span', { class: 'zona-in', 'aria-hidden': 'true' }, ...conteudo),
       h('span', { class: 'zona-selo', 'aria-hidden': 'true' }, '!'));
     return b;
@@ -139,11 +140,66 @@ function painel(op = {}) {
       h('div', { class: 'pn-barra' },
         marcaFoco('filtro', h('span', { class: 'pn-btn' }, icone('filtro', 16), L('Filtrar por status', 'Filter by status'))),
         marcaFoco('exportar', h('span', { class: 'pn-btn' }, icone('baixar', 16), L('Exportar', 'Export')))),
-      h('table', { class: 'pn-tab' },
+      h('div', { class: 'pn-rolar', tabindex: '0', role: 'region', 'aria-label': L('Tabela de pedidos (role para o lado se precisar)', 'Orders table (scroll sideways if needed)') }, h('table', { class: 'pn-tab' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Pedido', 'Order')), h('th', { scope: 'col' }, L('Endereço', 'Address')), h('th', { scope: 'col' }, 'Status'), h('th', { scope: 'col' }, h('span', { class: 'sr' }, L('Ações', 'Actions'))))),
         h('tbody', {}, PEDIDOS.map(p => h('tr', { class: p.st === 'falha' && sinais.has('piscar') ? 'pisca' : '' },
           h('td', {}, `#${p.n}`), h('td', {}, p.end), h('td', {}, status(p.st)),
-          h('td', {}, p.st === 'falha' ? marcaFoco('reenviar', h('span', { class: 'pn-btn mini' }, L('Reenviar', 'Resend'))) : null)))))));
+          h('td', {}, p.st === 'falha' ? marcaFoco('reenviar', h('span', { class: 'pn-btn mini' }, L('Reenviar', 'Resend'))) : null))))))));
 }
 
-export const MAQUETES = { 'agenda-a': agendaA, 'agenda-b': agendaB, 'campo-erro': campoErro, painel };
+
+// Módulo 06: a programação do Centro Cultural Aroeira no computador, antes de virar celular.
+function programacaoDesktop() {
+  const oficina = (nome, quando, vagas) => h('li', { class: 'pd-of' }, h('span', { class: 'pd-of-nome' }, nome), h('span', { class: 'pd-of-info' }, `${quando} · ${vagas}`), h('span', { class: 'pd-of-bt' }, L('Inscrever-se', 'Sign up')));
+  return h('figure', { class: 'maquete maquete-larga' },
+    h('figcaption', { class: 'maquete-rotulo' }, L('Programação no computador · Centro Cultural Aroeira', 'Programme on desktop · Aroeira Cultural Centre')),
+    h('div', { class: 'janela pd' },
+      h('div', { class: 'pd-topo' }, h('span', { class: 'pd-logo' }, 'Aroeira'), h('span', { class: 'pd-menu' }, L('Programação · Espaços · Sobre · Contato', 'Programme · Spaces · About · Contact')), h('span', { class: 'pd-busca' }, icone('lupa', 14), L('Buscar oficina', 'Search workshops'))),
+      h('div', { class: 'pd-faixa' }, L('Dezembro na Aroeira: 24 oficinas gratuitas', 'December at Aroeira: 24 free workshops')),
+      h('div', { class: 'pd-corpo' },
+        h('div', { class: 'pd-filtros' }, h('strong', {}, L('Filtrar', 'Filter')), h('span', {}, L('Dia', 'Day')), h('span', {}, L('Idade', 'Age')), h('span', {}, L('Tema', 'Theme'))),
+        h('ul', { class: 'pd-lista' },
+          oficina(L('Xilogravura para iniciantes', 'Woodcut for beginners'), L('sáb 14h', 'Sat 2pm'), L('8 vagas', '8 places')),
+          oficina(L('Roda de leitura', 'Reading circle'), L('qua 19h', 'Wed 7pm'), L('12 vagas', '12 places')),
+          oficina(L('Violão do zero', 'Guitar from scratch'), L('ter 18h', 'Tue 6pm'), L('2 vagas', '2 places'))),
+        h('div', { class: 'pd-mapa', 'aria-hidden': 'true' }, h('span', {}, L('Mapa', 'Map')))),
+      h('div', { class: 'pd-parceiros' }, L('Parceiros: Secretaria de Cultura · Biblioteca Ipê · Rádio Comunitária', 'Partners: Culture Department · Ipê Library · Community Radio'))),
+    h('p', { class: 'maquete-desc-curta' }, L('Descrição: no computador, o topo tem logotipo, menu em linha e busca. Abaixo, uma faixa larga de destaque. No meio, três colunas: filtros à esquerda, a lista de oficinas com o botão "Inscrever-se" em cada uma, e um mapa à direita. No rodapé, os parceiros.', 'Description: on desktop, the header has a logo, an inline menu and search. Below, a wide highlight banner. In the middle, three columns: filters on the left, the workshop list with a "Sign up" button on each, and a map on the right. The footer lists partners.')));
+}
+
+// Módulo 07: três telas do mesmo serviço, cada uma com um botão e um aviso de erro diferentes.
+function botoesBaguncados() {
+  const tela = (titulo, bt, btCls, erro, erroCls) => h('div', { class: 'bb-tela' },
+    h('p', { class: 'bb-titulo' }, titulo),
+    h('span', { class: `bb-erro ${erroCls}` }, erro),
+    h('span', { class: `bb-bt ${btCls}` }, bt));
+  return h('figure', { class: 'maquete maquete-larga' },
+    h('figcaption', { class: 'maquete-rotulo' }, L('Três telas da inscrição · Centro Cultural Aroeira', 'Three sign-up screens · Aroeira Cultural Centre')),
+    h('div', { class: 'bb' },
+      tela(L('Escolher oficina', 'Choose a workshop'), L('PRÓXIMO', 'NEXT'), 'bb-bt1', L('Selecione algo', 'Select something'), 'bb-e1'),
+      tela(L('Seus dados', 'Your details'), L('Continuar →', 'Continue →'), 'bb-bt2', L('Erro no formulário!', 'Form error!'), 'bb-e2'),
+      tela(L('Confirmar', 'Confirm'), L('ok', 'ok'), 'bb-bt3', L('Falhou. Tente mais tarde.', 'Failed. Try later.'), 'bb-e3')),
+    h('p', { class: 'maquete-desc-curta' }, L('Descrição: cada tela tem um botão principal diferente: "PRÓXIMO" em maiúsculas, retangular e azul; "Continuar →" em verde com cantos redondos; "ok" pequeno, só com texto sublinhado. Os avisos de erro também mudam: um texto cinza solto, um alerta vermelho com exclamação e uma faixa amarela. Nenhum diz o que fazer.', 'Description: each screen has a different primary button: "NEXT" in capitals, rectangular and blue; "Continue →" in green with round corners; a small "ok", just underlined text. The error notices also change: loose grey text, a red alert with an exclamation mark and a yellow strip. None says what to do.')));
+}
+
+// Módulo 10: painel de linhas do transporte municipal, para a avaliação heurística.
+function painelTransporte(op = {}) {
+  const z = fabricaZonas(op);
+  const linha = (cod, cor, prev) => h('li', { class: 'pt-linha' }, h('span', { class: 'pt-cor', style: { '--c': cor }, 'aria-hidden': 'true' }), h('span', { class: 'pt-cod' }, cod), h('span', { class: 'pt-prev' }, prev));
+  return h('figure', { class: 'maquete maquete-larga' },
+    h('figcaption', { class: 'maquete-rotulo' }, L('Painel de linhas · Transporte Jacarandá', 'Line board · Jacarandá Transit')),
+    h('div', { class: 'janela pt' },
+      z('logo', h('div', { class: 'pt-topo' }, h('span', { class: 'pt-logo' }, 'TJ'), h('span', {}, L('Transporte Jacarandá', 'Jacarandá Transit')))),
+      z('alerta', h('p', { class: 'pt-alerta' }, L('⚠ OPERAÇÃO PARCIAL — CÓD. 7', '⚠ PARTIAL OPERATION — CODE 7'))),
+      z('filtro', h('p', { class: 'pt-filtro' }, L('Filtro: Centro (volta para "Todas" a cada atualização)', 'Filter: Downtown (resets to "All" on every refresh)'))),
+      h('div', { class: 'pt-meio' },
+        z('codigos', h('ul', { class: 'pt-lista' },
+          linha('L-0412', '#5145A8', L('Previsão 14:32', 'ETA 14:32')),
+          linha('L-0730', '#0B6378', L('em 6 min', 'in 6 min')),
+          linha('L-1105', '#8A5A00', '14h40')))),
+      z('previsao', h('p', { class: 'pt-legenda' }, L('Horários em três formatos: "Previsão 14:32", "em 6 min" e "14h40"', 'Times in three formats: "ETA 14:32", "in 6 min" and "14h40"'))),
+      z('mapa', h('div', { class: 'pt-mapa', 'aria-hidden': 'true' }, h('span', {}, L('Mapa ilustrado da cidade', 'Illustrated city map')))),
+      z('atualizado', h('p', { class: 'pt-atual' }, L('dados de 13:45', 'data from 13:45')))));
+}
+
+export const MAQUETES = { 'agenda-a': agendaA, 'agenda-b': agendaB, 'campo-erro': campoErro, painel, 'programacao-desktop': programacaoDesktop, 'botoes-baguncados': botoesBaguncados, 'painel-transporte': painelTransporte };

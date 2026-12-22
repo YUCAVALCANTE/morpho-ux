@@ -1,0 +1,699 @@
+{
+  "id": "um-botao-tres-jeitos",
+  "modulo": 7,
+  "titulo": {
+    "pt": "Um botão, três jeitos",
+    "en": "One button, three ways"
+  },
+  "resumo": {
+    "pt": "Cada etapa da inscrição do Centro Cultural Aroeira foi feita por uma pessoa diferente. O resultado: três botões principais diferentes, avisos de erro que mudam de cara e ninguém sabe qual é o certo.",
+    "en": "Each step of the Aroeira Cultural Centre sign-up was made by a different person. The result: three different primary buttons, error notices that keep changing and nobody knows which one is right."
+  },
+  "duracao": 14,
+  "conceitos": [
+    "componente",
+    "design-system",
+    "token",
+    "estado-componente",
+    "variante"
+  ],
+  "simulado": true,
+  "abertura": [
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Na inscrição do Aroeira, o botão principal é azul e quadrado numa tela, verde e redondo na outra, e só um texto sublinhado na última.",
+        "en": "In Aroeira's sign-up, the primary button is blue and square on one screen, green and round on the next, and just underlined text on the last."
+      }
+    },
+    {
+      "quem": "vera",
+      "texto": {
+        "pt": "Para quem usa leitor de tela ou tem pouca familiaridade com tecnologia, cada mudança é uma pergunta nova: \"isso é um botão?\"",
+        "en": "For screen reader users or people less used to technology, each change is a new question: \"is this a button?\""
+      }
+    },
+    {
+      "quem": "morpho",
+      "texto": {
+        "pt": "Vamos criar uma base comum: os componentes, as decisões por trás deles e os estados que cada um precisa mostrar.",
+        "en": "Let's build a common base: the components, the decisions behind them and the states each must show."
+      }
+    }
+  ],
+  "pergunta": {
+    "pt": "Como padronizar botões, campos e avisos, e quais estados cada um precisa documentar?",
+    "en": "How do we standardise buttons, fields and notices, and which states does each need to document?"
+  },
+  "etapas": [
+    {
+      "id": "antes",
+      "tipo": "conceitos",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Antes de começar",
+        "en": "Before you start"
+      },
+      "instrucao": {
+        "pt": "Leia cada termo com calma. Você pode voltar a eles a qualquer momento em \"Rever os termos\".",
+        "en": "Read each term calmly. You can come back to them any time under \"Review the terms\"."
+      },
+      "fala": {
+        "quem": "morpho",
+        "texto": {
+          "pt": "Hoje a gente vai pensar como quem monta um jogo de peças: cada peça tem forma, regras e jeitos de aparecer. Primeiro, os termos.",
+          "en": "Today we'll think like someone building a set of pieces: each piece has a shape, rules and ways of appearing. First, the terms."
+        }
+      },
+      "cartoes": [
+        {
+          "termo": {
+            "pt": "Componente",
+            "en": "Component"
+          },
+          "simples": {
+            "pt": "Uma peça de interface reutilizável, como botão, campo ou aviso, que funciona e aparece do mesmo jeito em todas as telas.",
+            "en": "A reusable interface piece, such as a button, field or notice, that works and looks the same on every screen."
+          },
+          "diaADia": {
+            "pt": "A tomada de casa: em qualquer cômodo, você sabe usar sem pensar.",
+            "en": "A wall socket: in any room, you know how to use it without thinking."
+          },
+          "naMissao": {
+            "pt": "O botão \"Continuar\" vai ser o mesmo em todas as etapas.",
+            "en": "The \"Continue\" button will be the same at every step."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Design system",
+            "en": "Design system"
+          },
+          "simples": {
+            "pt": "O conjunto de componentes, tokens e regras de uso de um produto, com documentação, para que todas as telas falem a mesma língua.",
+            "en": "A product's set of components, tokens and usage rules, with documentation, so every screen speaks the same language."
+          },
+          "diaADia": {
+            "pt": "As placas de trânsito: mesma forma e cor para o mesmo tipo de aviso, no país inteiro.",
+            "en": "Road signs: the same shape and colour for the same kind of warning, across the whole country."
+          },
+          "naMissao": {
+            "pt": "O Aroeira vai ganhar uma página que documenta seus componentes.",
+            "en": "Aroeira will get a page documenting its components."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Token",
+            "en": "Token"
+          },
+          "simples": {
+            "pt": "Uma decisão visual com nome, como uma cor, um raio de canto ou um espaçamento, usada por vários componentes. Mudou o token, mudou em todo lugar.",
+            "en": "A named visual decision, such as a colour, a corner radius or a spacing, used by several components. Change the token, it changes everywhere."
+          },
+          "diaADia": {
+            "pt": "A receita da casa diz \"uma xícara\", e todo mundo usa a mesma xícara.",
+            "en": "The house recipe says \"one cup\", and everyone uses the same cup."
+          },
+          "naMissao": {
+            "pt": "cor-acao = índigo; raio-medio = 12 px.",
+            "en": "action-colour = indigo; medium-radius = 12 px."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Variante",
+            "en": "Variant"
+          },
+          "simples": {
+            "pt": "Uma versão do mesmo componente para outro uso, como botão principal, secundário ou de perigo. Muda a aparência, não o comportamento básico.",
+            "en": "A version of the same component for another use, such as primary, secondary or danger button. The look changes, not the basic behaviour."
+          },
+          "diaADia": {
+            "pt": "O mesmo modelo de camiseta em tamanhos diferentes.",
+            "en": "The same T-shirt model in different sizes."
+          },
+          "naMissao": {
+            "pt": "\"Continuar\" é principal; \"Voltar\" é secundário; \"Cancelar inscrição\" é de perigo.",
+            "en": "\"Continue\" is primary; \"Back\" is secondary; \"Cancel sign-up\" is danger."
+          }
+        },
+        {
+          "termo": {
+            "pt": "Estado",
+            "en": "State"
+          },
+          "simples": {
+            "pt": "Como o componente aparece em cada situação: normal, com foco do teclado, com erro, desabilitado ou carregando. Só se documentam os estados que fazem sentido para aquele componente.",
+            "en": "How a component looks in each situation: default, with keyboard focus, with an error, disabled or loading. Only states that make sense for that component are documented."
+          },
+          "diaADia": {
+            "pt": "O semáforo tem três estados; uma placa de \"Pare\" tem um só, e está tudo certo.",
+            "en": "A traffic light has three states; a \"Stop\" sign has only one, and that's fine."
+          },
+          "naMissao": {
+            "pt": "O botão mostra \"Enviando…\" enquanto espera a resposta.",
+            "en": "The button shows \"Sending…\" while waiting for the response."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Agora você conhece os termos. Vamos olhar o que existe hoje.",
+        "en": "Now you know the terms. Let's look at what exists today."
+      },
+      "pistas": []
+    },
+    {
+      "id": "inventario",
+      "tipo": "evidencia",
+      "modo": "critique",
+      "titulo": {
+        "pt": "O inventário do que existe",
+        "en": "An inventory of what exists"
+      },
+      "instrucao": {
+        "pt": "Estas são as três telas da inscrição como estão hoje. Escolha a padronização que resolve o problema.",
+        "en": "These are the three sign-up screens as they are today. Pick the standardisation that solves the problem."
+      },
+      "tela": "botoes-baguncados",
+      "pergunta": {
+        "pt": "Qual padronização você propõe?",
+        "en": "Which standardisation do you propose?"
+      },
+      "opcoes": [
+        {
+          "texto": {
+            "pt": "Escolher o botão mais bonito dos três e usar em todas as telas.",
+            "en": "Pick the prettiest of the three buttons and use it on every screen."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Ajuda na consistência, mas \"o mais bonito\" não é critério, e os avisos de erro continuariam sem dizer o que fazer.",
+            "en": "It helps consistency, but \"the prettiest\" isn't a criterion, and the error notices would still not say what to do."
+          },
+          "parcial": true
+        },
+        {
+          "texto": {
+            "pt": "Um botão principal por tela, com os mesmos tokens de cor, raio e texto em verbo (\"Continuar\", \"Confirmar inscrição\"); variantes secundária e de perigo documentadas; e um único componente de aviso de erro que diz o que aconteceu e como resolver.",
+            "en": "One primary button per screen, with the same colour, radius and verb-text tokens (\"Continue\", \"Confirm sign-up\"); documented secondary and danger variants; and a single error notice component that says what happened and how to fix it."
+          },
+          "ok": true,
+          "fb": {
+            "pt": "Isso. Você padronizou pela função (principal, secundário, perigo), apoiou as decisões em tokens e tratou o aviso como componente também.",
+            "en": "Yes. You standardised by function (primary, secondary, danger), based decisions on tokens and treated the notice as a component too."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Deixar como está: cada etapa tem a sua personalidade.",
+            "en": "Leave it as is: each step has its own personality."
+          },
+          "ok": false,
+          "fb": {
+            "pt": "Para quem usa, cada mudança vira uma dúvida sobre o que é clicável e o que é aviso.",
+            "en": "For users, each change becomes a doubt about what's clickable and what's a notice."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "O inventário vira a lista de trabalho: um botão com três variantes, um campo e um aviso.",
+        "en": "The inventory becomes the to-do list: one button with three variants, a field and a notice."
+      },
+      "pistas": [
+        {
+          "pt": "Repare que o problema não é só o botão: os avisos também mudam a cada tela.",
+          "en": "Notice the problem isn't just the button: the notices also change on every screen."
+        },
+        {
+          "pt": "Exemplo parcial: a boa resposta padroniza pela função e usa tokens.",
+          "en": "Partial example: the good answer standardises by function and uses tokens."
+        },
+        {
+          "pt": "É a opção com um botão principal por tela, variantes documentadas e um componente de aviso.",
+          "en": "It's the option with one primary button per screen, documented variants and a notice component."
+        }
+      ]
+    },
+    {
+      "id": "pecas",
+      "tipo": "classificar",
+      "modo": "learn",
+      "titulo": {
+        "pt": "Token, variante ou estado?",
+        "en": "Token, variant or state?"
+      },
+      "instrucao": {
+        "pt": "Cada frase da documentação fala de um tipo de decisão. Classifique.",
+        "en": "Each sentence of the documentation is about a kind of decision. Classify it."
+      },
+      "categorias": [
+        {
+          "id": "token",
+          "nome": {
+            "pt": "Token",
+            "en": "Token"
+          }
+        },
+        {
+          "id": "variante",
+          "nome": {
+            "pt": "Variante",
+            "en": "Variant"
+          }
+        },
+        {
+          "id": "estado",
+          "nome": {
+            "pt": "Estado",
+            "en": "State"
+          }
+        }
+      ],
+      "itens": [
+        {
+          "texto": {
+            "pt": "Índigo #5145A8 em todo botão principal.",
+            "en": "Indigo #5145A8 on every primary button."
+          },
+          "certo": "token",
+          "fb": {
+            "pt": "Uma cor com nome, usada por vários componentes: token.",
+            "en": "A named colour used by several components: token."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Botão secundário: fundo claro e contorno.",
+            "en": "Secondary button: light background and outline."
+          },
+          "certo": "variante",
+          "fb": {
+            "pt": "Outra versão do botão, para ações menos importantes: variante.",
+            "en": "Another version of the button, for less important actions: variant."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Botão com o texto \"Enviando…\" enquanto espera.",
+            "en": "Button reading \"Sending…\" while it waits."
+          },
+          "certo": "estado",
+          "fb": {
+            "pt": "O mesmo botão numa situação: carregando.",
+            "en": "The same button in a situation: loading."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Cantos arredondados de 12 px.",
+            "en": "Rounded corners of 12 px."
+          },
+          "certo": "token",
+          "fb": {
+            "pt": "Raio de canto com nome, compartilhado: token.",
+            "en": "A shared, named corner radius: token."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Botão de perigo para \"Cancelar inscrição\".",
+            "en": "Danger button for \"Cancel sign-up\"."
+          },
+          "certo": "variante",
+          "fb": {
+            "pt": "Versão do botão para ações destrutivas: variante.",
+            "en": "A version of the button for destructive actions: variant."
+          }
+        },
+        {
+          "texto": {
+            "pt": "Campo com borda vermelha e mensagem quando o e-mail está incompleto.",
+            "en": "Field with a red border and a message when the email is incomplete."
+          },
+          "certo": "estado",
+          "fb": {
+            "pt": "O campo numa situação de erro: estado.",
+            "en": "The field in an error situation: state."
+          }
+        }
+      ],
+      "concluido": {
+        "pt": "Tokens são as decisões de base, variantes são versões para usos diferentes e estados são situações do mesmo componente. Separar os três deixa a documentação clara.",
+        "en": "Tokens are base decisions, variants are versions for different uses and states are situations of the same component. Separating the three keeps documentation clear."
+      },
+      "pistas": [
+        {
+          "pt": "Pergunte: é um valor (cor, medida), uma versão para outro uso, ou o mesmo componente numa situação?",
+          "en": "Ask: is it a value (colour, measurement), a version for another use, or the same component in a situation?"
+        },
+        {
+          "pt": "Exemplo parcial: a cor índigo é token; o botão de perigo é variante.",
+          "en": "Partial example: the indigo colour is a token; the danger button is a variant."
+        },
+        {
+          "pt": "Tokens: a cor e o raio. Variantes: secundário e perigo. Estados: \"Enviando…\" e o campo com erro.",
+          "en": "Tokens: colour and radius. Variants: secondary and danger. States: \"Sending…\" and the field with an error."
+        }
+      ]
+    },
+    {
+      "id": "estados",
+      "tipo": "estados",
+      "modo": "studio",
+      "titulo": {
+        "pt": "Os estados de cada peça",
+        "en": "Each piece's states"
+      },
+      "instrucao": {
+        "pt": "Marque, para cada componente, os estados que a documentação precisa mostrar. Nem todo estado se aplica a todo componente: quando não se aplica, deixe sem marcar. A prévia mostra cada estado que você marca.",
+        "en": "Mark, for each component, the states the documentation needs to show. Not every state applies to every component: when it doesn't, leave it unmarked. The preview shows each state you mark."
+      },
+      "fala": {
+        "quem": "vera",
+        "texto": {
+          "pt": "O foco não é enfeite: é como quem usa teclado sabe onde está. E um aviso, que só informa, não recebe foco.",
+          "en": "Focus isn't decoration: it's how keyboard users know where they are. And a notice, which only informs, doesn't receive focus."
+        }
+      },
+      "estados": [
+        {
+          "id": "normal",
+          "nome": {
+            "pt": "Normal",
+            "en": "Default"
+          },
+          "desc": {
+            "pt": "Como o componente aparece quando ninguém está mexendo nele.",
+            "en": "How the component looks when nobody is interacting with it."
+          }
+        },
+        {
+          "id": "foco",
+          "nome": {
+            "pt": "Foco",
+            "en": "Focus"
+          },
+          "desc": {
+            "pt": "Quando a pessoa chega nele pelo teclado (Tab). Precisa de um contorno visível.",
+            "en": "When someone reaches it by keyboard (Tab). It needs a visible outline."
+          }
+        },
+        {
+          "id": "erro",
+          "nome": {
+            "pt": "Erro",
+            "en": "Error"
+          },
+          "desc": {
+            "pt": "Quando algo deu errado ali. Diz o que aconteceu e como resolver, em texto.",
+            "en": "When something went wrong there. It says what happened and how to fix it, in text."
+          }
+        },
+        {
+          "id": "desabilitado",
+          "nome": {
+            "pt": "Desabilitado",
+            "en": "Disabled"
+          },
+          "desc": {
+            "pt": "Quando ainda não dá para usar. Deve dizer por quê, ou a pessoa fica sem saber o que fazer.",
+            "en": "When it can't be used yet. It should say why, or people are left wondering what to do."
+          }
+        },
+        {
+          "id": "carregando",
+          "nome": {
+            "pt": "Carregando",
+            "en": "Loading"
+          },
+          "desc": {
+            "pt": "Enquanto espera uma resposta. Mostra que algo está acontecendo e evita cliques repetidos.",
+            "en": "While waiting for a response. Shows that something is happening and prevents repeated clicks."
+          }
+        }
+      ],
+      "componentes": [
+        {
+          "id": "botao",
+          "nome": {
+            "pt": "Botão",
+            "en": "Button"
+          },
+          "estados": {
+            "normal": "exige",
+            "foco": "exige",
+            "erro": "nao",
+            "desabilitado": "opcional",
+            "carregando": "exige"
+          },
+          "fbs": {
+            "normal": {
+              "pt": "Todo componente precisa do estado normal: é o ponto de partida.",
+              "en": "Every component needs the default state: it's the starting point."
+            },
+            "foco": {
+              "pt": "O botão é interativo: sem foco visível, quem usa teclado não sabe que está nele.",
+              "en": "The button is interactive: without visible focus, keyboard users don't know they're on it."
+            },
+            "erro": {
+              "pt": "Um botão vermelho não diz o que corrigir. O erro aparece no campo ou num aviso; o botão continua igual.",
+              "en": "A red button doesn't say what to fix. The error shows on the field or in a notice; the button stays the same."
+            },
+            "carregando": {
+              "pt": "A inscrição demora alguns segundos. Sem \"Enviando…\", a pessoa clica de novo e se inscreve duas vezes.",
+              "en": "Signing up takes a few seconds. Without \"Sending…\", people click again and sign up twice."
+            }
+          }
+        },
+        {
+          "id": "campo",
+          "nome": {
+            "pt": "Campo",
+            "en": "Field"
+          },
+          "estados": {
+            "normal": "exige",
+            "foco": "exige",
+            "erro": "exige",
+            "desabilitado": "opcional",
+            "carregando": "nao"
+          },
+          "fbs": {
+            "normal": {
+              "pt": "Todo componente precisa do estado normal.",
+              "en": "Every component needs the default state."
+            },
+            "foco": {
+              "pt": "O campo recebe digitação: o foco mostra onde a letra vai aparecer.",
+              "en": "The field receives typing: focus shows where the letter will appear."
+            },
+            "erro": {
+              "pt": "É no campo que o erro de preenchimento aparece, com a mensagem de como corrigir.",
+              "en": "The field is where the input error shows, with the message on how to fix it."
+            },
+            "carregando": {
+              "pt": "O campo em si não carrega; quem espera resposta é o envio, ou seja, o botão.",
+              "en": "The field itself doesn't load; what waits for a response is the submission, that is, the button."
+            }
+          }
+        },
+        {
+          "id": "aviso",
+          "nome": {
+            "pt": "Aviso",
+            "en": "Notice"
+          },
+          "estados": {
+            "normal": "exige",
+            "foco": "nao",
+            "erro": "exige",
+            "desabilitado": "nao",
+            "carregando": "opcional"
+          },
+          "fbs": {
+            "normal": {
+              "pt": "O aviso informativo é o estado normal dele.",
+              "en": "The informational notice is its default state."
+            },
+            "foco": {
+              "pt": "O aviso só informa, não é clicável. Ele é anunciado ao leitor de tela por uma região viva, sem roubar o foco.",
+              "en": "The notice only informs; it isn't clickable. It's announced to screen readers via a live region, without stealing focus."
+            },
+            "erro": {
+              "pt": "O aviso de erro é um dos usos mais importantes: diz o que aconteceu e como seguir.",
+              "en": "The error notice is one of its most important uses: it says what happened and how to continue."
+            },
+            "desabilitado": {
+              "pt": "Desabilitar algo que não se pode usar não faz sentido. Um aviso nunca é desabilitado.",
+              "en": "Disabling something that can't be used makes no sense. A notice is never disabled."
+            }
+          }
+        }
+      ],
+      "inicial": {
+        "botao": [
+          "normal"
+        ],
+        "campo": [
+          "normal"
+        ],
+        "aviso": [
+          "normal"
+        ]
+      },
+      "fbPadrao": {
+        "pt": "Releia a descrição do estado e pense se ele faz sentido para este componente.",
+        "en": "Reread the state's description and think whether it makes sense for this component."
+      },
+      "concluido": {
+        "pt": "Você documentou os estados que se aplicam e deixou de fora os que não fazem sentido, com motivo. \"Desabilitado\" ficou como opcional: serve se a tela realmente precisar, e deve dizer por quê.",
+        "en": "You documented the states that apply and left out the ones that don't, with a reason. \"Disabled\" stayed optional: use it only if the screen really needs it, and it should say why."
+      },
+      "pistas": [
+        {
+          "pt": "Para cada estado, pergunte: este componente recebe clique ou digitação? Ele espera resposta? Ele pode ter um erro próprio?",
+          "en": "For each state, ask: does this component get clicks or typing? Does it wait for a response? Can it have its own error?"
+        },
+        {
+          "pt": "Exemplo parcial: o botão precisa de foco e de carregando, mas não de erro.",
+          "en": "Partial example: the button needs focus and loading, but not error."
+        },
+        {
+          "pt": "Botão: normal, foco, carregando. Campo: normal, foco, erro. Aviso: normal e erro. Desabilitado e o carregando do aviso são opcionais.",
+          "en": "Button: default, focus, loading. Field: default, focus, error. Notice: default and error. Disabled and the notice's loading are optional."
+        }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "transferencia",
+    "tipo": "evidencia",
+    "modo": "critique",
+    "titulo": {
+      "pt": "Um caso novo: o botão de Natal",
+      "en": "A new case: the Christmas button"
+    },
+    "fala": {
+      "quem": "morpho",
+      "texto": {
+        "pt": "A comunicação do Aroeira quer, na página do Natal, um botão de inscrição vermelho e dourado, fora do padrão. Como você responde?",
+        "en": "Aroeira's comms team wants, on the Christmas page, a red and gold sign-up button, off the standard. How do you respond?"
+      }
+    },
+    "instrucao": {
+      "pt": "Escolha a resposta.",
+      "en": "Pick the response."
+    },
+    "pergunta": {
+      "pt": "Como você responde ao pedido?",
+      "en": "How do you respond to the request?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Recusar sempre: o design system não admite exceções.",
+          "en": "Always refuse: the design system allows no exceptions."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Um design system serve às pessoas, não o contrário. Exceções podem existir quando são justificadas e documentadas.",
+          "en": "A design system serves people, not the other way round. Exceptions can exist when justified and documented."
+        },
+        "parcial": true
+      },
+      {
+        "texto": {
+          "pt": "Aceitar a exceção se ela mantiver o contraste e todos os estados (foco, carregando), durar só a campanha e ficar registrada na documentação com o motivo.",
+          "en": "Accept the exception if it keeps contrast and every state (focus, loading), lasts only the campaign and is recorded in the documentation with the reason."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. A exceção é justificada, tem prazo, não quebra acessibilidade e fica documentada.",
+          "en": "Yes. The exception is justified, time-limited, doesn't break accessibility and is documented."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Aceitar e trocar o botão principal de todo o site para vermelho e dourado.",
+          "en": "Accept it and change the site-wide primary button to red and gold."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Isso muda um token de todo o produto por causa de uma campanha, e vermelho costuma significar perigo no padrão.",
+          "en": "That changes a product-wide token for one campaign, and red usually means danger in the standard."
+        }
+      }
+    ],
+    "concluido": {
+      "pt": "Padrão não é prisão: é o ponto de partida. Exceções boas têm motivo, prazo e registro.",
+      "en": "A standard isn't a prison: it's the starting point. Good exceptions have a reason, a deadline and a record."
+    },
+    "pistas": [
+      {
+        "pt": "Qual resposta mantém a acessibilidade e deixa rastro da decisão?",
+        "en": "Which answer keeps accessibility and leaves a trace of the decision?"
+      },
+      {
+        "pt": "Exemplo parcial: uma exceção boa é temporária e documentada.",
+        "en": "Partial example: a good exception is temporary and documented."
+      },
+      {
+        "pt": "É a resposta que aceita a exceção com contraste, estados, prazo e registro.",
+        "en": "It's the answer that accepts the exception with contrast, states, a deadline and a record."
+      }
+    ]
+  },
+  "portfolio": {
+    "pergunta": {
+      "pt": "O que entra na documentação dos componentes do Aroeira?",
+      "en": "What goes into Aroeira's component documentation?"
+    },
+    "opcoes": [
+      {
+        "texto": {
+          "pt": "Uma imagem de cada componente no estado normal.",
+          "en": "An image of each component in its default state."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Sem os outros estados, cada pessoa da equipe inventa o seu foco, o seu erro e o seu carregando, e a bagunça volta.",
+          "en": "Without the other states, each team member invents their own focus, error and loading, and the mess returns."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Os tokens (cor, raio, espaçamento); o botão com variantes principal, secundária e de perigo; os estados que se aplicam a botão, campo e aviso, com o motivo dos que não se aplicam; e as exceções aprovadas, com prazo.",
+          "en": "The tokens (colour, radius, spacing); the button with primary, secondary and danger variants; the applicable states for button, field and notice, with the reason for those that don't apply; and approved exceptions, with deadlines."
+        },
+        "ok": true,
+        "fb": {
+          "pt": "Isso. Quem chegar amanhã na equipe consegue montar uma tela nova sem inventar nada.",
+          "en": "Yes. Someone joining the team tomorrow can build a new screen without inventing anything."
+        }
+      },
+      {
+        "texto": {
+          "pt": "Uma regra: \"use sempre o botão índigo\".",
+          "en": "A rule: \"always use the indigo button\"."
+        },
+        "ok": false,
+        "fb": {
+          "pt": "Ajuda, mas não diz quando usar cada variante, nem como cada componente se comporta em cada situação.",
+          "en": "It helps, but it doesn't say when to use each variant, or how each component behaves in each situation."
+        }
+      }
+    ],
+    "limites": {
+      "pt": "O Centro Cultural Aroeira e as telas são fictícios. A prévia mostra um desenho de cada estado, não um componente pronto; em um produto real, cada estado precisa ser testado com teclado, leitor de tela e pessoas usuárias.",
+      "en": "The Aroeira Cultural Centre and its screens are fictional. The preview shows a drawing of each state, not a finished component; in a real product, every state must be tested with keyboard, screen reader and users."
+    }
+  },
+  "fecho": {
+    "quem": "morpho",
+    "texto": {
+      "pt": "Consistência é uma forma de gentileza: a pessoa aprende uma vez e usa em todo lugar.",
+      "en": "Consistency is a form of kindness: people learn once and use it everywhere."
+    }
+  }
+}
