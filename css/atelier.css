@@ -254,3 +254,71 @@ html.calmo .morpho-voo, html.calmo .morpho-voo * { animation: none !important; t
 body.na-abertura .morpho-voo { display: none; }
 .missao, .atelier, .salas { overflow-x: clip; overflow-clip-margin: 0; }
 @media (max-width: 1020px) { .prancheta .cartao-lateral.pergunta, .prancheta .cartao-lateral:nth-child(2) { transform: none; } }
+
+/* ===== Objetos da bancada (dez/2026) =====
+   As etapas viram objetos de papel sobre a prancheta, não caixas de formulário:
+   fichas pautadas (classificar), caderno de contas (métricas), fichas de avaliação
+   com aba (rubrica), telas de papel coladas (protótipo) e mesas de luz (prévias). */
+
+/* ficha pautada: papel, linha de margem e pauta clara */
+.missao .cls-item, .missao .rb-dim {
+  position: relative; border: 0; border-radius: 4px 4px 14px 4px;
+  background:
+    linear-gradient(90deg, transparent 22px, rgba(81, 69, 168, .16) 22px, rgba(81, 69, 168, .16) 23.5px, transparent 23.5px),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(24, 166, 197, .10) 27px 28px),
+    var(--papel);
+  padding: 14px 16px 14px 36px;
+  box-shadow: 0 1px 0 rgba(34, 57, 90, .06), 0 8px 18px rgba(34, 57, 90, .07), inset 0 0 0 1px rgba(34, 57, 90, .05);
+}
+.missao .cls-lista > li:nth-child(odd) .cls-item, .missao .cls-lista > .cls-item:nth-child(odd) { margin-right: 6px; }
+.missao .cls-lista > li:nth-child(even) .cls-item, .missao .cls-lista > .cls-item:nth-child(even) { margin-left: 6px; }
+.missao .cls-item.certo, .missao .rb-dim.certo { box-shadow: inset 4px 0 0 var(--ok), 0 8px 18px rgba(34, 57, 90, .07); }
+.missao .cls-item.errado, .missao .rb-dim.errado { box-shadow: inset 4px 0 0 var(--erro), 0 8px 18px rgba(34, 57, 90, .07); }
+
+/* caderno de contas: espiral à esquerda, pauta, campos sublinhados */
+.missao .met-lista {
+  position: relative; gap: 0; padding: 10px 18px 10px 44px; border-radius: 6px 16px 16px 6px;
+  background: repeating-linear-gradient(180deg, var(--papel) 0 31px, rgba(24, 166, 197, .12) 31px 32px);
+  box-shadow: 0 10px 24px rgba(34, 57, 90, .09), inset 0 0 0 1px rgba(34, 57, 90, .06);
+}
+.missao .met-lista::before {
+  content: ""; position: absolute; left: 12px; top: 14px; bottom: 14px; width: 16px;
+  background: radial-gradient(circle at 8px 8px, var(--lavanda) 0 5px, var(--indigo-claro) 5px 6.5px, transparent 7px) 0 0 / 16px 30px repeat-y;
+}
+.missao .met-item { background: transparent; border: 0; border-radius: 0; padding: 12px 0; border-bottom: 1px dashed rgba(81, 69, 168, .22); }
+.missao .met-item:last-child { border-bottom: 0; }
+.missao .met-item.certo { box-shadow: -14px 0 0 -10px var(--ok); }
+.missao .met-item.errado { box-shadow: -14px 0 0 -10px var(--erro); }
+.missao .met-input { border: 0; border-bottom: 2px solid #6B7488; border-radius: 6px 6px 0 0; background: rgba(243, 241, 252, .7); font-size: 1.05rem; }
+.missao .met-input:focus-visible { border-bottom-color: var(--indigo); background: var(--lavanda-clara); }
+
+/* rubrica: a ficha ganha uma aba com o peso, e o medidor vira post-it */
+.missao .rb-lista { gap: 22px; padding-top: 10px; }
+.missao .rb-peso { position: absolute; top: -13px; right: 18px; padding: 3px 12px; border-radius: 8px 8px 0 0; background: var(--postit-lav); color: var(--indigo-esc); font-weight: 600; }
+.missao .rb-evid { background: rgba(255, 255, 255, .85); }
+.missao .rb-medidor { background: var(--postit); border-radius: 3px 3px 14px 3px; transform: rotate(.7deg); box-shadow: 0 10px 22px rgba(34, 57, 90, .10); padding-top: 20px; }
+.missao .rb-medidor::before { content: ""; position: absolute; top: -10px; left: 50%; width: 80px; height: 20px; transform: translateX(-50%) rotate(-2deg); background: var(--fita); border-radius: 2px; }
+
+/* protótipo: cada tela é um papel colado com fita, ligado à próxima por um tracejado */
+.missao .fx-ligacoes { background: transparent; border: 0; padding: 0; }
+.missao .fx-tela { position: relative; border: 0; border-radius: 4px 4px 14px 4px; background: var(--papel); padding: 18px 16px 14px; margin: 0 0 22px;
+  box-shadow: 0 8px 18px rgba(34, 57, 90, .08), inset 0 0 0 1px rgba(34, 57, 90, .05); }
+.missao .fx-tela::before { content: ""; position: absolute; top: -9px; left: 26px; width: 64px; height: 18px; transform: rotate(-3deg); background: var(--fita); border-radius: 2px; }
+.missao .fx-tela + .fx-tela::after { content: ""; position: absolute; top: -24px; left: 50%; height: 22px; border-left: 2px dashed var(--ciano); }
+.missao .fx-tela legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; }
+.missao .fx-tela legend + * { clear: both; }
+.missao .fx-acao { border: 0; border-top: 1px dashed rgba(81, 69, 168, .2); border-radius: 0; padding: 8px 0 4px; background: transparent; }
+.missao .fx-acao.certo { box-shadow: inset 3px 0 0 var(--ok); padding-left: 10px; }
+.missao .fx-acao.errado { box-shadow: inset 3px 0 0 var(--erro); padding-left: 10px; }
+
+/* mesas de luz: prévias ao vivo sobre vidro quadriculado */
+.missao .fx-teste, .missao .cp-previa, .missao .ord-caminho {
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(81, 69, 168, .06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(81, 69, 168, .06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(160deg, #F7F5FF, #ECF7FA);
+  box-shadow: inset 0 0 0 1px rgba(81, 69, 168, .14), 0 10px 24px rgba(34, 57, 90, .07);
+}
+@media (prefers-reduced-motion: reduce) { .missao .rb-medidor { transform: none; } }
+html.calmo .missao .rb-medidor { transform: none; }
