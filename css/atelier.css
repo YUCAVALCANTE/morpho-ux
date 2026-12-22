@@ -72,12 +72,44 @@ html.contraste body::before { opacity: .4; }
   background: radial-gradient(circle, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 66%); pointer-events: none; }
 .predio-arte { display: block; width: 100%; height: auto; position: relative; }
 .predio-in { position: relative; }
-.predio-sala { position: absolute; pointer-events: none; }
-.predio-sala .placa { position: absolute; left: 8px; top: 8px; font-size: .74rem; font-weight: 700; color: var(--azul-2); background: rgba(255, 254, 251, .9); padding: 3px 9px; border-radius: 999px; box-shadow: 0 1px 4px rgba(34, 57, 90, .14); }
-.predio-sala .pinos { position: absolute; left: 8px; bottom: 12%; display: flex; gap: 6px; pointer-events: auto; }
+/* cada sala é um botão em cima do desenho */
+.predio-sala { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; font: inherit; text-align: left; transition: box-shadow .18s, transform .18s; }
+.predio-sala .janela-sala { display: none; }
+.predio-sala:hover, .predio-sala:focus-visible { z-index: 2; box-shadow: 0 0 0 4px var(--papel-folha), 0 0 0 8px var(--indigo), 0 18px 40px rgba(34, 57, 90, .45); transform: scale(1.025); outline: none; }
+.predio-sala .placa { position: absolute; left: 8px; top: 8px; font-size: .86rem; font-weight: 700; color: var(--azul-2); background: #FFFEFB; padding: 4px 11px; border-radius: 999px; box-shadow: 0 1px 4px rgba(34, 57, 90, .14); }
+.predio-sala:hover .placa, .predio-sala:focus-visible .placa { background: var(--indigo); color: #fff; }
+.predio-sala .pinos { position: absolute; left: 8px; bottom: 12%; display: flex; gap: 6px; }
+.predio-sala .voce-aqui { right: 8px; bottom: 10px; }
+
+/* por dentro: a sala ocupa o quadro e as missões ficam presas na parede */
+.predio.aberto { padding: 0; scroll-margin-top: 84px; background: var(--parede, #ECE9FA); }
+.predio.aberto::before { display: none; }
+.interior { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); grid-template-rows: 1fr auto; min-height: 520px; background: var(--parede); }
+.interior[hidden], .predio-in[hidden] { display: none; }
+.in-recepcao { --parede: #DDF0F5; --piso: #8FD6E6; }
+.in-pesquisa { --parede: #DCD6F6; --piso: #3F3590; }
+.in-arquitetura { --parede: #EAE6FA; --piso: #C9C2F2; }
+.in-prototipos { --parede: #E6E0F8; --piso: #C9C2F2; }
+.in-interface { --parede: #EFEDFC; --piso: #C9C2F2; }
+.in-testes { --parede: #D5DDEA; --fundo: #1A2F4C; --piso: #0E1E36; }
+.interior-vista { position: relative; align-self: stretch; display: grid; background: linear-gradient(var(--fundo, var(--parede)) 40%, var(--piso) 40%); border-right: 12px solid #18304E; border-bottom: 12px solid #18304E; overflow: hidden; }
+.interior-vista .janela-sala { align-self: center; width: 100%; }
+.interior-parede { padding: 26px 28px 8px; min-width: 0; }
+.interior-parede h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: .15em; }
+.interior-parede h2:focus { outline: none; }
+.interior-parede p { margin: 0 0 .3em; color: var(--azul-2); }
+.interior-parede .sala-conta { font-size: .9rem; font-weight: 700; color: var(--indigo-esc); }
+.interior .estacoes { padding: 16px 0 18px; }
+.interior-portas { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 18px; background: #18304E; }
+.interior-portas .btn { background: var(--papel-folha); color: var(--indigo-esc); }
+@media (max-width: 900px) {
+  .interior { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
+  .predio.aberto { scroll-margin-top: 150px; }
+  .interior-vista { border-right: 0; background: none; }
+  .interior-parede { padding: 20px 18px 4px; }
+}
 .pino { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 999px; font-weight: 800; font-size: .84rem; text-decoration: none;
   background: var(--papel-folha); color: var(--indigo-esc); box-shadow: 0 3px 10px rgba(34, 57, 90, .22), inset 0 0 0 2px var(--indigo); transition: transform .15s; }
-a.pino:hover, a.pino:focus-visible { transform: translateY(-3px) scale(1.06); }
 .pino-aberto { background: var(--indigo); color: #fff; box-shadow: 0 3px 10px rgba(34, 57, 90, .25); }
 .pino-feito { background: var(--ok-claro); color: var(--ok); box-shadow: 0 3px 10px rgba(34, 57, 90, .2), inset 0 0 0 2px var(--ok); }
 .pino-feito .ic { width: 18px; height: 18px; }
@@ -86,28 +118,26 @@ a.pino:hover, a.pino:focus-visible { transform: translateY(-3px) scale(1.06); }
 @keyframes pulsar { 0% { box-shadow: 0 0 0 0 rgba(81, 69, 168, .55), 0 3px 10px rgba(34, 57, 90, .25); } 70% { box-shadow: 0 0 0 14px rgba(81, 69, 168, 0), 0 3px 10px rgba(34, 57, 90, .25); } 100% { box-shadow: 0 0 0 0 rgba(81, 69, 168, 0), 0 3px 10px rgba(34, 57, 90, .25); } }
 @media (max-width: 760px) {
   .predio { padding: 18px 10px 8px; margin-bottom: 26px; border-radius: 22px; }
-  .predio-sala { display: none; } /* no celular o prédio é só a vista; as salas vêm na lista */
+  /* no celular o prédio vira uma torre de três andares, com duas salas por andar */
+  .predio:not(.aberto) { padding: 0; background: none; box-shadow: none; border-radius: 6px; overflow: visible; }
+  .predio:not(.aberto)::before { display: none; }
+  .predio-arte { display: none; }
+  .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 42px 6px 10px; background: linear-gradient(#18304E, #18304E) 0 36px / 100% 100% no-repeat, url("../img/atelier-iris.svg") 20% 0 / 160% auto no-repeat; border-radius: 0 0 6px 6px; }
+  .predio-in[hidden] { display: none; }
+  .predio-sala { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-width: 0; overflow: hidden; }
+  .predio-sala .janela-sala { display: block; }
+  .predio-sala .placa { font-size: .78rem; padding: 3px 8px; left: 5px; top: 5px; max-width: calc(100% - 10px); line-height: 1.2; border-radius: 10px; }
+  .predio-sala .pinos { left: 5px; bottom: 6px; gap: 4px; }
+  .predio-sala .pino { min-width: 28px; height: 28px; font-size: .78rem; }
+  .predio-sala .voce-aqui { display: none; }
 }
 
 /* as salas */
 .salas-cab { max-width: 680px; margin-bottom: 16px; }
-.salas-cab h2 { font-size: 1.6rem; }
-.salas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start; }
-.sala { border-radius: 24px; overflow: hidden; background: var(--sala-fundo, var(--lavanda-clara)); box-shadow: inset 0 0 0 1px var(--sala-borda, var(--linha)), 0 12px 30px rgba(81, 69, 168, .08); }
-.sc-recepcao { --sala-fundo: #E6F3F6; --sala-borda: #C9E6EE; }
-.sc-pesquisa { --sala-fundo: #ECE9FA; --sala-borda: #D6D0F3; }
-.sc-arquitetura { --sala-fundo: #F0EEFB; --sala-borda: #DCD7F3; }
-.sc-prototipos { --sala-fundo: #EEEAF8; --sala-borda: #D9D2EF; }
-.sc-interface { --sala-fundo: #F2F0FC; --sala-borda: #DEDAF4; }
-.sc-testes { --sala-fundo: #E7EBF3; --sala-borda: #CDD5E5; }
-.sala-vista { position: relative; }
+.salas-cab h2 { font-size: 1.6rem; margin-bottom: .1em; }
+.salas-cab p { margin: 0; }
 .janela-sala { width: 100%; aspect-ratio: 418 / 265; background-repeat: no-repeat; }
-.sala .janela-sala { border-bottom: 6px solid #1E3354; }
 .voce-aqui { position: absolute; right: 12px; bottom: 16px; background: var(--indigo); color: #fff; font-weight: 700; font-size: .82rem; padding: 5px 12px; border-radius: 999px; box-shadow: 0 6px 16px rgba(34, 57, 90, .3); }
-.sala-placa { padding: 18px 20px 8px; }
-.sala-placa h2 { font-size: 1.28rem; margin-bottom: .2em; }
-.sala-placa p { margin: 0 0 .3em; color: var(--azul-3); font-size: .95rem; }
-.sala-placa .sala-conta { font-size: .86rem; font-weight: 600; color: var(--indigo-esc); }
 .estacoes { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 12px 18px 22px; }
 
 /* estações (módulos): notas presas no quadro da sala */
@@ -252,7 +282,7 @@ html.calmo .morpho-voo, html.calmo .morpho-voo * { animation: none !important; t
 @media print { .pagina-cert { background: none; box-shadow: none; padding: 0; } }
 @media (prefers-reduced-motion: reduce) { .estacoes .modulo-link, .entrada-portfolio, .personagens li, .postit, .prancheta .cartao-lateral { transform: none !important; } }
 body.na-abertura .morpho-voo { display: none; }
-.missao, .atelier, .salas { overflow-x: clip; overflow-clip-margin: 0; }
+.missao, .atelier { overflow-x: clip; overflow-clip-margin: 0; }
 @media (max-width: 1020px) { .prancheta .cartao-lateral.pergunta, .prancheta .cartao-lateral:nth-child(2) { transform: none; } }
 
 /* ===== Objetos da bancada (dez/2026) =====

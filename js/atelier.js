@@ -1,8 +1,8 @@
 // Morpho.ux: o Atelier Iris como lugar. As salas do prédio ilustrado (img/atelier-iris.svg),
-// os módulos como estações de cada sala e a Morpho voando pela página.
+// os módulos como estações dentro de cada sala e a Morpho voando pela página.
 //
 // As salas recortam a mesma ilustração (coordenadas no viewBox 1500 x 660 do SVG), então o prédio
-// do mapa, a janela da sala na missão e os cartões das salas são sempre a mesma arte.
+// do mapa, a sala por dentro e a janela da sala na missão são sempre a mesma arte.
 import { t, tx, L } from './i18n.js';
 import { h, ic } from './ui.js';
 
@@ -53,52 +53,81 @@ function estadoModulo(w, C, st) {
   return { m, estado: st.missoes[m.id]?.concluida ? 'feito' : 'aberto' };
 }
 
-// O prédio inteiro, com as estações de cada sala marcadas. A lista completa (com textos) vem logo abaixo,
-// então os marcadores do prédio são atalhos: os jogáveis são links, os em obras são só desenho.
-export function predio(C, st, proxima) {
-  const dentro = h('div', { class: 'predio-in' },
-    h('img', { src: ARTE, alt: '', width: ARTE_L, height: ARTE_A, class: 'predio-arte' }));
-  const fig = h('figure', { class: 'predio' }, dentro);
-  SALAS.forEach(sala => {
-    const caixa = h('div', { class: `predio-sala ps-${sala.id}` });
-    Object.assign(caixa.style, {
-      left: `${(sala.x / ARTE_L) * 100}%`, top: `${(sala.y / ARTE_A) * 100}%`,
-      width: `${(SALA_L / ARTE_L) * 100}%`, height: `${(SALA_A / ARTE_A) * 100}%`,
-    });
-    caixa.append(h('span', { class: 'placa', 'aria-hidden': 'true' }, tx(sala.nome)));
-    const pinos = h('span', { class: 'pinos' });
-    sala.modulos.forEach(n => {
-      const w = C.modulos.find(x => x.n === n);
-      if (!w) return;
-      const { m, estado } = estadoModulo(w, C, st);
-      const aqui = proxima && m && proxima.id === m.id;
-      const rot = `${t('modulo')} ${dois(n)} · ${w.nome}${m ? `: ${tx(m.titulo)}` : ` (${t('planejado')})`}`;
-      pinos.append(m
-        ? h('a', { class: `pino pino-${estado}${aqui ? ' aqui' : ''}`, href: `#/missao/${m.id}`, 'aria-label': rot, title: rot, 'data-modulo': n },
-          estado === 'feito' ? ic('ok') : dois(n))
-        : h('span', { class: 'pino pino-obras', title: rot, 'aria-hidden': 'true' }, dois(n)));
-    });
-    caixa.append(pinos);
-    dentro.append(caixa);
-  });
-  fig.append(h('figcaption', { class: 'sr' }, L('Mapa do Atelier Iris: seis salas, cada uma com os seus módulos. A lista completa vem a seguir.', 'Atelier Iris map: six rooms, each with its modules. The full list follows.')));
-  return fig;
-}
+// O prédio é o mapa: cada sala é um botão. Ao escolher uma, o desenho se aproxima até a sala ocupar o quadro,
+// com as missões presas na parede ao lado. O endereço guarda a sala (#/estudio/<sala>), então o "voltar" do
+// navegador também sai dela.
+export function predio(C, st, proxima, cartaoModulo, abrirEm = null) {
+  const mods = sala => sala.modulos.map(n => C.modulos.find(x => x.n === n)).filter(Boolean);
+  const conta = sala => {
+    const lista = mods(sala).map(w => estadoModulo(w, C, st));
+    return { feitas: lista.filter(e => e.estado === 'feito').length, total: lista.filter(e => e.m).length };
+  };
+  const temAqui = sala => !!proxima && mods(sala).some(w => w.missoes.includes(proxima.id));
+  const contaTx = c => L(`${c.feitas} de ${c.total} ${c.total === 1 ? 'missão concluída' : 'missões concluídas'}`, `${c.feitas} of ${c.total} ${c.total === 1 ? 'mission' : 'missions'} completed`);
 
-// Uma sala do mapa: janela ilustrada, placa com o nome e as estações (módulos).
-export function cartaoSala(sala, C, st, proxima, cartaoModulo) {
-  const mods = sala.modulos.map(n => C.modulos.find(x => x.n === n)).filter(Boolean);
-  const feitos = mods.filter(w => estadoModulo(w, C, st).estado === 'feito').length;
-  const jogaveis = mods.filter(w => estadoModulo(w, C, st).m).length;
-  const temAqui = proxima && mods.some(w => w.missoes.includes(proxima.id));
-  return h('section', { class: `sala sala-cartao sc-${sala.id}${temAqui ? ' tem-aqui' : ''}`, 'aria-labelledby': `sala-${sala.id}` },
-    h('div', { class: 'sala-vista' }, janelaSala(sala),
-      temAqui ? h('span', { class: 'voce-aqui' }, L('Você está aqui', 'You are here')) : null),
-    h('div', { class: 'sala-placa' },
-      h('h2', { id: `sala-${sala.id}` }, tx(sala.nome)),
-      h('p', {}, tx(sala.tx)),
-      jogaveis ? h('p', { class: 'sala-conta' }, L(`${feitos} de ${jogaveis} ${jogaveis === 1 ? 'missão concluída' : 'missões concluídas'}`, `${feitos} of ${jogaveis} ${jogaveis === 1 ? 'mission' : 'missions'} completed`)) : h('p', { class: 'sala-conta' }, L('Em obras', 'Under construction'))),
-    h('ol', { class: 'modulos estacoes' }, mods.map(w => cartaoModulo(w, st))));
+  const dentro = h('div', { class: 'predio-in' }, h('img', { src: ARTE, alt: '', width: ARTE_L, height: ARTE_A, class: 'predio-arte' }));
+  const interior = h('section', { class: 'interior', 'aria-labelledby': 'interior-t', hidden: true });
+  const el = h('div', { class: 'predio', role: 'group', 'aria-label': t('salasTitulo') }, dentro, interior);
+
+  const botoes = Object.fromEntries(SALAS.map(sala => {
+    const c = conta(sala), aqui = temAqui(sala);
+    const b = h('button', { class: `predio-sala ps-${sala.id}${aqui ? ' tem-aqui' : ''}${c.total && c.feitas === c.total ? ' pronta' : ''}`, type: 'button', onclick: () => entrar(sala, { gravar: true }) },
+      janelaSala(sala),
+      h('span', { class: 'placa' }, tx(sala.nome)),
+      aqui ? h('span', { class: 'voce-aqui' }, L('Você está aqui', 'You are here')) : null,
+      h('span', { class: 'sr' }, `. ${contaTx(c)}`),
+      h('span', { class: 'pinos', 'aria-hidden': 'true' }, mods(sala).map(w => {
+        const { m, estado } = estadoModulo(w, C, st);
+        return h('span', { class: `pino pino-${estado}${m && proxima?.id === m.id ? ' aqui' : ''}` }, estado === 'feito' ? ic('ok') : dois(w.n));
+      })));
+    Object.assign(b.style, { left: `${(sala.x / ARTE_L) * 100}%`, top: `${(sala.y / ARTE_A) * 100}%`, width: `${(SALA_L / ARTE_L) * 100}%`, height: `${(SALA_A / ARTE_A) * 100}%` });
+    dentro.append(b);
+    return [sala.id, b];
+  }));
+
+  function entrar(sala, { gravar = false, foco = true } = {}) {
+    const de = dentro.hidden ? null : botoes[sala.id].getBoundingClientRect();
+    const i = SALAS.indexOf(sala), seguinte = SALAS[(i + 1) % SALAS.length];
+    const vista = h('div', { class: 'interior-vista' }, janelaSala(sala));
+    interior.className = `interior in-${sala.id}`;
+    interior.replaceChildren(vista,
+      h('div', { class: 'interior-parede' },
+        h('h2', { id: 'interior-t', tabindex: '-1' }, tx(sala.nome)),
+        h('p', {}, tx(sala.tx)),
+        h('p', { class: 'sala-conta' }, contaTx(conta(sala))),
+        h('ol', { class: 'modulos estacoes' }, mods(sala).map(w => cartaoModulo(w, st)))),
+      h('div', { class: 'interior-portas' },
+        h('button', { class: 'btn fantasma mini', type: 'button', onclick: () => sair(sala, { gravar: true }) }, ic('voltar'), L('Ver o prédio', 'See the building')),
+        h('button', { class: 'btn fantasma mini', type: 'button', onclick: () => entrar(seguinte, { gravar: true }) }, L(`Próxima sala: ${tx(seguinte.nome)}`, `Next room: ${tx(seguinte.nome)}`), ic('seta'))));
+    dentro.hidden = true; interior.hidden = false; el.classList.add('aberto');
+    if (gravar) history.pushState(null, '', `#/estudio/${sala.id}`);
+    let zoom = null;
+    // a sala cresce a partir do lugar dela no prédio
+    if (de && !calmo() && vista.animate) {
+      const ate = vista.getBoundingClientRect();
+      zoom = vista.animate([{ transformOrigin: '0 0', transform: `translate(${de.left - ate.left}px, ${de.top - ate.top}px) scale(${de.width / ate.width}, ${de.height / ate.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3, .8, .3, 1)' });
+      interior.querySelector('.interior-parede').animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 220, fill: 'backwards', easing: 'ease-out' });
+    }
+    if (foco) {
+      interior.querySelector('h2').focus({ preventScroll: true });
+      const topo = el.getBoundingClientRect().top;
+      if (topo < 0 || topo > innerHeight * 0.4) el.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+    }
+    // a Morpho só mede o lugar dela depois que a sala parou de crescer
+    const pouso = () => vista.isConnected && !interior.hidden && pousar(vista, { dentro: true, semVoo: !foco });
+    if (zoom) zoom.finished.then(pouso, () => {}); else pouso();
+  }
+  function sair(sala, { gravar = false } = {}) {
+    interior.hidden = true; dentro.hidden = false; el.classList.remove('aberto');
+    if (gravar) history.pushState(null, '', '#/estudio');
+    botoes[sala.id].focus({ preventScroll: true });
+    pousar(el.querySelector('.pino.aqui') || botoes[sala.id], { semVoo: false });
+  }
+  interior.addEventListener('keydown', e => { if (e.key === 'Escape') { const s = SALAS.find(x => interior.classList.contains(`in-${x.id}`)); if (s) sair(s, { gravar: true }); } });
+
+  const inicial = SALAS.find(s => s.id === abrirEm);
+  if (inicial) entrar(inicial, { foco: false });
+  return el;
 }
 
 // ---------- a Morpho voando pela página ----------
@@ -117,13 +146,13 @@ export function morphoVoo() {
     h('div', { class: 'mv-corpo' }, h('img', { src: 'img/morpho.svg', alt: '', width: 96, height: 76 })),
     h('span', { class: 'mv-brilho' }));
   document.body.append(voo);
-  addEventListener('resize', () => alvoAtual && pousar(alvoAtual, { semVoo: true }));
+  addEventListener('resize', () => alvoAtual && pousar(alvoAtual, { semVoo: true, dentro: alvoAtual.classList.contains('interior-vista') }));
   document.addEventListener('morpho:reagir', e => reagir(e.detail));
   return voo;
 }
 
 // Pousa no canto superior direito de um elemento (ou volta para o canto da tela, sem alvo).
-export function pousar(el, { semVoo = false, lado = 'dir' } = {}) {
+export function pousar(el, { semVoo = false, lado = 'dir', dentro = false } = {}) {
   const v = morphoVoo();
   alvoAtual = el || null;
   if (!el || !el.isConnected) {
@@ -132,8 +161,8 @@ export function pousar(el, { semVoo = false, lado = 'dir' } = {}) {
     return;
   }
   const r = el.getBoundingClientRect();
-  const x = (lado === 'esq' ? r.left - 60 : r.right - 8) + scrollX;
-  const y = r.top + scrollY - 50;
+  const x = (dentro ? r.right - 116 : lado === 'esq' ? r.left - 60 : r.right - 8) + scrollX;
+  const y = r.top + scrollY - (dentro ? -14 : el.classList.contains('pino') ? 22 : 50);
   v.classList.toggle('sem-voo', semVoo || calmo());
   v.classList.remove('descansando');
   v.style.setProperty('--x', `${Math.max(4, Math.min(x, document.documentElement.clientWidth - 92))}px`);

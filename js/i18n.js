@@ -19,7 +19,7 @@ const UI = {
     // estúdio
     estudioTitulo: 'Atelier Iris',
     estudioIntro: 'Seis salas, doze módulos, do primeiro olhar à entrega. Cada sala tem as suas estações: entre em qualquer uma que esteja aberta. O Morpho.ux é uma experiência à parte das trilhas da Code Fauna e não depende de nenhum outro jogo.',
-    salasTitulo: 'As salas do atelier', salasIntro: 'Cada módulo é uma estação de trabalho. As acesas já estão abertas; as tracejadas ainda estão em obras.', mesaTitulo: 'Sua mesa', swatchTx: '{a} de {b} missões concluídas',
+    salasTitulo: 'As salas do atelier', salasIntro: 'Escolha uma sala do prédio para entrar e ver as missões dela.', mesaTitulo: 'Sua mesa', swatchTx: '{a} de {b} missões concluídas',
     continuar: 'Continuar: {m}',
     tudoFeito: 'Você concluiu todas as missões do Atelier. Revise quando quiser, faça o seu projeto final e conte o que achou.',
     jogavel: 'Jogável', planejado: 'Em construção', concluida: 'Concluída',
@@ -118,7 +118,7 @@ const UI = {
     welArte: 'Morpho the blue butterfly, wings open, over a cutaway view of Atelier Iris and its six rooms: reception, research, architecture, interface, testing and portfolio.',
     estudioTitulo: 'Atelier Iris',
     estudioIntro: 'Six rooms, twelve modules, from first look to delivery. Each room has its workstations: walk into any one that is open. Morpho.ux is an experience apart from the Code Fauna tracks and doesn\'t depend on any other game.',
-    salasTitulo: 'The atelier rooms', salasIntro: 'Each module is a workstation. The lit ones are open; the dashed ones are still under construction.', mesaTitulo: 'Your desk', swatchTx: '{a} of {b} missions completed',
+    salasTitulo: 'The atelier rooms', salasIntro: 'Pick a room in the building to step inside and see its missions.', mesaTitulo: 'Your desk', swatchTx: '{a} of {b} missions completed',
     continuar: 'Continue: {m}',
     tudoFeito: 'You have completed every Atelier mission. Review whenever you like, do your final project and tell us what you think.',
     jogavel: 'Playable', planejado: 'Under construction', concluida: 'Completed',
