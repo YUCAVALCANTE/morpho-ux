@@ -122,7 +122,7 @@ html.contraste body::before { opacity: .4; }
   .predio:not(.aberto) { padding: 0; background: none; box-shadow: none; border-radius: 6px; overflow: visible; }
   .predio:not(.aberto)::before { display: none; }
   .predio-arte { display: none; }
-  .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 42px 6px 10px; background: linear-gradient(#18304E, #18304E) 0 36px / 100% 100% no-repeat, url("../img/atelier-iris.svg") 28% 0 / 160% auto no-repeat; border-radius: 0 0 6px 6px; }
+  .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 42px 6px 10px; background: linear-gradient(#18304E, #18304E) 0 36px / 100% 100% no-repeat, url("../img/atelier-iris.svg") 20% 0 / 160% auto no-repeat; border-radius: 0 0 6px 6px; }
   .predio-in[hidden] { display: none; }
   .predio-sala { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-width: 0; overflow: hidden; }
   .predio-sala .janela-sala { display: block; }
