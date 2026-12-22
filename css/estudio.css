@@ -632,7 +632,8 @@ dialog.conta hr { border: 0; border-top: 1px solid var(--linha); margin: 18px 0 
 .cert-curso { font-size: 1.2rem; font-weight: 600; margin: .3em 0 1.6em; }
 .cert-rodape { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; text-align: left; border-top: 1px solid var(--linha); padding-top: 18px; }
 .cert-rodape p { margin: 0; }
-.cert-data { margin-bottom: .6em !important; }
+.cert-data { margin-bottom: .1em !important; }
+.cert-carga { margin-bottom: .6em !important; color: var(--mute); }
 .cert-rot { font-size: .82rem; color: var(--mute); }
 .cert-codigo { font: 600 1.15rem ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .06em; color: var(--azul-2); }
 .cert-confira { font-size: .84rem; color: var(--mute); margin-top: .5em !important; }
