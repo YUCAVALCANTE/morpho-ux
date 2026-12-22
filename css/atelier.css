@@ -125,7 +125,7 @@ html.contraste body::before { opacity: .4; }
   .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 42px 6px 10px; background: linear-gradient(#18304E, #18304E) 0 36px / 100% 100% no-repeat, url("../img/atelier-iris.svg") 28% 0 / 160% auto no-repeat; border-radius: 0 0 6px 6px; }
   .predio-in[hidden] { display: none; }
   .predio-sala { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-width: 0; overflow: hidden; }
-  .predio-sala .janela-sala { display: block; aspect-ratio: 418 / 330 !important; background-size: auto 200% !important; }
+  .predio-sala .janela-sala { display: block; }
   .predio-sala .placa { font-size: .78rem; padding: 3px 8px; left: 5px; top: 5px; max-width: calc(100% - 10px); line-height: 1.2; border-radius: 10px; }
   .predio-sala .pinos { left: 5px; bottom: 6px; gap: 4px; }
   .predio-sala .pino { min-width: 28px; height: 28px; font-size: .78rem; }
