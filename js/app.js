@@ -113,29 +113,29 @@ function telaEstudio(sala) {
   // A mesa do designer: o brief da Morpho num post-it e o progresso como amostras de cor.
   const amostras = h('div', { class: 'paleta' },
     h('p', { class: 'paleta-rot' }, t('swatchTx', { a: feitas.length, b: jogaveis.length })),
-    h('ol', { class: 'paleta-lista' }, jogaveis.map(m => {
+    h('ol', { class: 'paleta-lista' }, jogaveis.map((m, i) => {
+      const final = i > 0 && jogaveis[i - 1].modulo === m.modulo; // o projeto final divide o módulo 12
       const ok = !!st.missoes[m.id]?.concluida;
       return h('li', { class: `paleta-chip${ok ? ' cheia' : ''}` },
         h('span', { class: 'paleta-cor', 'aria-hidden': 'true' }),
-        h('span', { class: 'paleta-nome' }, `${dois(m.modulo)}`, h('span', { class: 'sr' }, ` · ${tx(m.titulo)}${ok ? ` (${t('concluida')})` : ''}`)));
+        h('span', { class: 'paleta-nome' }, final ? L('Final', 'Final') : dois(m.modulo), h('span', { class: 'sr' }, ` · ${tx(m.titulo)}${ok ? ` (${t('concluida')})` : ''}`)));
     })));
   pagina('estudio',
+    h('section', { class: 'fachada', 'aria-labelledby': 'estudio-t' },
+      h('h1', { class: 'sr', id: 'estudio-t', tabindex: '-1' }, t('estudioTitulo')),
+      h('div', { class: 'fachada-in' }, predio(C, st, prox, cartaoModulo, sala))),
     h('div', { class: 'atelier largura' },
-      h('div', { class: 'atelier-cab' },
-        h('div', { class: 'atelier-titulo' },
-          h('p', { class: 'kicker' }, 'Code Fauna · Studio Experiences'),
-          h('h1', { tabindex: '-1' }, t('estudioTitulo')),
-          h('p', {}, t('estudioIntro'))),
-        h('div', { class: 'mesa', 'aria-label': t('mesaTitulo'), role: 'group' },
+      h('div', { class: 'mesa', 'aria-label': t('mesaTitulo'), role: 'group' },
+        h('div', { class: 'mesa-brief' },
           h('div', { class: 'postit' }, fala('morpho', prox
             ? { pt: `Tem um brief esperando por você: "${prox.titulo.pt}". Antes de decidir, o que você precisaria saber?`, en: `There's a brief waiting for you: "${prox.titulo.en}". Before deciding, what would you need to know?` }
             : { pt: 'Você concluiu os briefs do protótipo. Os próximos módulos estão em construção.', en: 'You have completed the prototype briefs. The next modules are under construction.' }, C.personagens)),
-          destaque, amostras)),
-      h('div', { class: 'salas-cab' }, h('h2', {}, t('salasTitulo')), h('p', {}, t('salasIntro'))),
-      predio(C, st, prox, cartaoModulo, sala)));
+          destaque),
+        h('div', { class: 'mesa-lado' }, amostras, h('p', { class: 'mesa-tx' }, t('salasIntro')))),
+      h('p', { class: 'atelier-sobre' }, t('estudioIntro'))));
   requestAnimationFrame(() => {
     const vista = app.querySelector('.interior:not([hidden]) .interior-vista');
-    pousar(vista || [app.querySelector('.pino.aqui'), app.querySelector('.mesa .postit')].find(el => el && el.getClientRects().length), { dentro: !!vista });
+    pousar(vista || [app.querySelector('.predio-sala.tem-aqui'), app.querySelector('.mesa .postit')].find(el => el && el.getClientRects().length), { dentro: !!vista });
   });
 }
 

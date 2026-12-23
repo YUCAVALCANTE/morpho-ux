@@ -1,7 +1,7 @@
 // Deixa o Morpho.ux jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
 // As fontes ficam no próprio repositório (fontes/), então tudo vem da mesma origem.
-const VERSAO = 'morpho-ux-v14';
+const VERSAO = 'morpho-ux-v15';
 const BASICO = [
   "./",
   "index.html",
@@ -54,6 +54,7 @@ const BASICO = [
   "img/icone.svg",
   "img/icone-512.png",
   "img/abertura.svg",
+  "img/atelier-jardim.svg",
   "img/morpho-rosto.svg",
   "img/luma.svg",
   "img/nilo.svg",

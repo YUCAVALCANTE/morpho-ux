@@ -38,14 +38,14 @@ html.contraste body::before { opacity: .4; }
 
 /* ---------- Estúdio ---------- */
 .atelier { padding-top: 26px; padding-bottom: 40px; }
-.atelier-cab { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 34px; align-items: center; margin-bottom: 22px; }
-.atelier-titulo h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); letter-spacing: -.035em; margin-bottom: .25em; }
-.atelier-titulo p:last-child { max-width: 56ch; color: var(--azul-3); }
-.mesa { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 26px 22px; border-radius: 26px;
+.mesa { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px 34px; align-items: center; padding: 26px 26px 22px; border-radius: 26px;
   background: var(--mesa); box-shadow: inset 0 0 0 1px var(--mesa-borda), 0 18px 40px rgba(81, 69, 168, .10);
   background-image: linear-gradient(var(--mesa-linha) 1px, transparent 1px), linear-gradient(90deg, var(--mesa-linha) 1px, transparent 1px);
   background-size: 22px 22px; }
+.mesa-brief { display: grid; gap: 18px; min-width: 0; }
 .mesa .btn { justify-self: start; }
+.mesa-tx { margin: 14px 0 0; color: var(--azul-3); }
+.atelier-sobre { max-width: 76ch; margin: 26px 0 0; color: var(--azul-3); }
 
 /* post-it com fita */
 .postit { position: relative; background: var(--postit); border-radius: 3px 3px 14px 3px; padding: 18px 18px 14px; transform: rotate(-.8deg);
@@ -63,28 +63,27 @@ html.contraste body::before { opacity: .4; }
 .paleta-chip.cheia .paleta-cor { background: linear-gradient(160deg, #6A5CC8, var(--indigo) 60%, #2F7FA8); }
 .paleta-nome { display: block; font-size: .78rem; font-weight: 700; color: var(--azul); padding-top: 2px; }
 
-/* o prédio */
-.predio { position: relative; margin: 8px 0 34px; padding: 34px 28px 18px; border-radius: 30px; overflow: hidden;
-  background: linear-gradient(180deg, #E4E0F8 0%, #EEEBFA 52%, #F6F4FB 100%);
-  box-shadow: inset 0 0 0 1px var(--mesa-borda); }
-.predio::before { /* sol/janela redonda difusa atrás do prédio */
-  content: ""; position: absolute; width: 46%; aspect-ratio: 1; left: 27%; top: -30%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 66%); pointer-events: none; }
+/* a fachada: o prédio é a abertura, no meio do jardim de íris */
+#conteudo:has(> .fachada) { padding-top: 0; }
+.fachada { position: relative; overflow: hidden; padding: 22px 20px 60px; background: #C4BCF3 url("../img/atelier-jardim.svg") center bottom / max(100%, 1720px) auto no-repeat; }
+.fachada-in { max-width: 1200px; margin: 0 auto; }
+.predio { position: relative; }
 .predio-arte { display: block; width: 100%; height: auto; position: relative; }
-.predio-in { position: relative; }
-/* cada sala é um botão em cima do desenho */
-.predio-sala { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; font: inherit; text-align: left; transition: box-shadow .18s, transform .18s; }
+.predio-in { position: relative; container-type: inline-size; }
+/* cada sala é um botão em cima do desenho; o nome e os números ficam na faixa do piso */
+.predio-sala { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; border-radius: 4px; font: inherit; text-align: left; transition: box-shadow .18s, transform .18s; }
 .predio-sala .janela-sala { display: none; }
-.predio-sala:hover, .predio-sala:focus-visible { z-index: 2; box-shadow: 0 0 0 4px var(--papel-folha), 0 0 0 8px var(--indigo), 0 18px 40px rgba(34, 57, 90, .45); transform: scale(1.025); outline: none; }
-.predio-sala .placa { position: absolute; left: 8px; top: 8px; font-size: .86rem; font-weight: 700; color: var(--azul-2); background: #FFFEFB; padding: 4px 11px; border-radius: 999px; box-shadow: 0 1px 4px rgba(34, 57, 90, .14); }
-.predio-sala:hover .placa, .predio-sala:focus-visible .placa { background: var(--indigo); color: #fff; }
-.predio-sala .pinos { position: absolute; left: 8px; bottom: 12%; display: flex; gap: 6px; }
-.predio-sala .voce-aqui { right: 8px; bottom: 10px; }
+.predio-sala:hover, .predio-sala:focus-visible { z-index: 2; box-shadow: 0 0 0 4px #FFFEFB, 0 18px 40px rgba(34, 57, 90, .45); transform: scale(1.025); outline: none; }
+.rodape-sala { display: flex; align-items: center; gap: 8px; height: 14.6%; padding: 0 6px; min-width: 0; border-radius: 0 0 4px 4px; }
+.predio-sala:hover .rodape-sala, .predio-sala:focus-visible .rodape-sala { background: var(--indigo); }
+.rodape-sala .placa { font-size: clamp(.8rem, 1.45cqw, 1rem); font-weight: 700; color: #fff; white-space: nowrap; }
+.rodape-sala .pinos { display: flex; gap: 5px; margin-left: auto; }
+.rodape-sala .voce-aqui { position: static; padding: 2px 9px; font-size: .78rem; background: #8FD6E6; color: #12263F; box-shadow: none; white-space: nowrap; }
 
 /* por dentro: a sala ocupa o quadro e as missões ficam presas na parede */
-.predio.aberto { padding: 0; scroll-margin-top: 84px; background: var(--parede, #ECE9FA); }
-.predio.aberto::before { display: none; }
-.interior { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); grid-template-rows: 1fr auto; min-height: 520px; background: var(--parede); }
+.predio.aberto { background: #18304E; max-width: 1000px; margin: 10px auto; scroll-margin-top: 94px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 10px #18304E, 0 24px 50px rgba(34, 57, 90, .3); }
+.interior { position: relative; }
+.interior-parede { background: var(--papel-folha); }
 .interior[hidden], .predio-in[hidden] { display: none; }
 .in-recepcao { --parede: #DDF0F5; --piso: #8FD6E6; }
 .in-pesquisa { --parede: #DCD6F6; --piso: #3F3590; }
@@ -92,22 +91,19 @@ html.contraste body::before { opacity: .4; }
 .in-prototipos { --parede: #E6E0F8; --piso: #C9C2F2; }
 .in-interface { --parede: #EFEDFC; --piso: #C9C2F2; }
 .in-testes { --parede: #D5DDEA; --fundo: #1A2F4C; --piso: #0E1E36; }
-.interior-vista { position: relative; align-self: stretch; display: grid; background: linear-gradient(var(--fundo, var(--parede)) 40%, var(--piso) 40%); border-right: 12px solid #18304E; border-bottom: 12px solid #18304E; overflow: hidden; }
-.interior-vista .janela-sala { align-self: center; width: 100%; }
-.interior-parede { padding: 26px 28px 8px; min-width: 0; }
+.interior-vista { position: relative; overflow: hidden; border-bottom: 10px solid #18304E; }
+.interior-parede { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: 22px 28px 4px; min-width: 0; }
+.interior-parede > h2, .interior-parede > p:not(.sala-conta) { grid-column: 1; }
+.interior-parede > .sala-conta { grid-column: 2; grid-row: 1; align-self: center; }
+.interior-parede > .estacoes { grid-column: 1 / -1; }
 .interior-parede h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: .15em; }
 .interior-parede h2:focus { outline: none; }
 .interior-parede p { margin: 0 0 .3em; color: var(--azul-2); }
 .interior-parede .sala-conta { font-size: .9rem; font-weight: 700; color: var(--indigo-esc); }
-.interior .estacoes { padding: 16px 0 18px; }
+.interior .estacoes { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); padding: 16px 0 20px; }
 .interior-portas { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 18px; background: #18304E; }
 .interior-portas .btn { background: var(--papel-folha); color: var(--indigo-esc); }
-@media (max-width: 900px) {
-  .interior { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
-  .predio.aberto { scroll-margin-top: 150px; }
-  .interior-vista { border-right: 0; background: none; }
-  .interior-parede { padding: 20px 18px 4px; }
-}
+@media (max-width: 760px) { .interior-parede { padding: 18px 16px 4px; grid-template-columns: minmax(0, 1fr); } .interior-parede > .sala-conta { grid-column: 1; grid-row: auto; } .predio.aberto { scroll-margin-top: 150px; } }
 .pino { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 999px; font-weight: 800; font-size: .84rem; text-decoration: none;
   background: var(--papel-folha); color: var(--indigo-esc); box-shadow: 0 3px 10px rgba(34, 57, 90, .22), inset 0 0 0 2px var(--indigo); transition: transform .15s; }
 .pino-aberto { background: var(--indigo); color: #fff; box-shadow: 0 3px 10px rgba(34, 57, 90, .25); }
@@ -116,27 +112,25 @@ html.contraste body::before { opacity: .4; }
 .pino-obras { background: rgba(255, 254, 251, .78); color: var(--mute); box-shadow: inset 0 0 0 1.5px #9A94BE; border: 0; outline: 1.5px dashed transparent; }
 .pino.aqui { animation: pulsar 2.2s ease-out infinite; }
 @keyframes pulsar { 0% { box-shadow: 0 0 0 0 rgba(81, 69, 168, .55), 0 3px 10px rgba(34, 57, 90, .25); } 70% { box-shadow: 0 0 0 14px rgba(81, 69, 168, 0), 0 3px 10px rgba(34, 57, 90, .25); } 100% { box-shadow: 0 0 0 0 rgba(81, 69, 168, 0), 0 3px 10px rgba(34, 57, 90, .25); } }
-@media (max-width: 760px) {
-  .predio { padding: 18px 10px 8px; margin-bottom: 26px; border-radius: 22px; }
+.rodape-sala .pino { min-width: 28px; height: 28px; font-size: .8rem; box-shadow: none; }
+.rodape-sala .pino-aberto { background: #FFFEFB; color: var(--indigo-esc); }
+.rodape-sala .pino-obras { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #9A94BE; }
+@media (max-width: 1100px) { .rodape-sala .voce-aqui { display: none; } }
+@media (max-width: 860px) {
   /* no celular o prédio vira uma torre de três andares, com duas salas por andar */
-  .predio:not(.aberto) { padding: 0; background: none; box-shadow: none; border-radius: 6px; overflow: visible; }
-  .predio:not(.aberto)::before { display: none; }
+  .fachada { padding: 14px 14px 58px; }
   .predio-arte { display: none; }
-  .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 42px 6px 10px; background: linear-gradient(#18304E, #18304E) 0 36px / 100% 100% no-repeat, url("../img/atelier-iris.svg") 20% 0 / 160% auto no-repeat; border-radius: 0 0 6px 6px; }
+  .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 58px 8px 10px; background: linear-gradient(#18304E, #18304E) 0 50px / 100% 100% no-repeat, url("../img/atelier-iris.svg") -42px 1px / 655px auto no-repeat; border-radius: 0 0 6px 6px; }
   .predio-in[hidden] { display: none; }
-  .predio-sala { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-width: 0; overflow: hidden; }
-  .predio-sala .janela-sala { display: block; }
-  .predio-sala .placa { font-size: .78rem; padding: 3px 8px; left: 5px; top: 5px; max-width: calc(100% - 10px); line-height: 1.2; border-radius: 10px; }
-  .predio-sala .pinos { left: 5px; bottom: 6px; gap: 4px; }
-  .predio-sala .pino { min-width: 28px; height: 28px; font-size: .78rem; }
-  .predio-sala .voce-aqui { display: none; }
+  .predio-sala { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-width: 0; justify-content: flex-start; }
+  .predio-sala .janela-sala { display: block; border-radius: 3px; }
+  .rodape-sala { flex-wrap: wrap; gap: 4px 8px; height: auto; padding: 6px 4px 8px; flex: 1; align-content: flex-start; }
+  .rodape-sala .placa { font-size: .9rem; white-space: normal; line-height: 1.2; }
+  .rodape-sala .pinos { margin-left: 0; width: 100%; }
 }
 
 /* as salas */
-.salas-cab { max-width: 680px; margin-bottom: 16px; }
-.salas-cab h2 { font-size: 1.6rem; margin-bottom: .1em; }
-.salas-cab p { margin: 0; }
-.janela-sala { width: 100%; aspect-ratio: 418 / 265; background-repeat: no-repeat; }
+.janela-sala { width: 100%; aspect-ratio: 418 / 262; background-repeat: no-repeat; }
 .voce-aqui { position: absolute; right: 12px; bottom: 16px; background: var(--indigo); color: #fff; font-weight: 700; font-size: .82rem; padding: 5px 12px; border-radius: 999px; box-shadow: 0 6px 16px rgba(34, 57, 90, .3); }
 .estacoes { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 12px 18px 22px; }
 
@@ -147,7 +141,7 @@ html.contraste body::before { opacity: .4; }
 .estacoes .modulo:nth-child(even) .modulo-link { transform: rotate(.45deg); }
 .estacoes .modulo-link:hover { transform: translateY(-3px) rotate(0); box-shadow: 0 14px 26px rgba(34, 57, 90, .14); }
 .estacoes .modulo-link::before { /* alfinete */
-  content: ""; position: absolute; top: 7px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  content: ""; position: absolute; top: -5px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #8C80E0, var(--indigo) 60%, #362C80); box-shadow: 0 2px 3px rgba(34, 57, 90, .35); }
 .estacoes .jogavel .modulo-link { background: var(--papel-folha); }
 .estacoes .concluido .modulo-link { background: linear-gradient(var(--papel-folha), var(--papel-folha)) padding-box; box-shadow: inset 0 0 0 2px #9ED3B7, 0 8px 18px rgba(34, 57, 90, .09); }
@@ -162,7 +156,7 @@ html.contraste body::before { opacity: .4; }
 .estacoes .jogavel .mod-num { background: linear-gradient(160deg, #6A5CC8, var(--indigo)); }
 .estacoes .concluido .mod-num { background: var(--ok); }
 
-@media (max-width: 900px) { .atelier-cab { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+@media (max-width: 900px) { .mesa { grid-template-columns: minmax(0, 1fr); padding: 24px 18px 20px; } }
 
 /* ---------- a Morpho voando ---------- */
 .morpho-voo { position: absolute; left: 0; top: 0; z-index: 40; width: 72px; height: 58px; pointer-events: none;
@@ -352,3 +346,6 @@ body.na-abertura .morpho-voo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .missao .rb-medidor { transform: none; } }
 html.calmo .missao .rb-medidor { transform: none; }
+@media (max-width: 860px) { .morpho-voo { width: 56px; height: 45px; } }
+@media (max-width: 560px) { .conta-btn { justify-content: center; } }
+@media (max-width: 440px) { .topo-in { gap: 6px; padding-inline: 14px; } .topo .marca img { display: none; } }
