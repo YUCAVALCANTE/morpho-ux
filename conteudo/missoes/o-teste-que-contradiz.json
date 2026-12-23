@@ -232,7 +232,7 @@
               "en": "Blocking errors"
             },
             "2",
-            "1"
+            "2"
           ],
           [
             {
@@ -425,8 +425,8 @@
           },
           "certo": "bloqueia",
           "fb": {
-            "pt": "Concluiu, mas com o resultado errado. Conta como erro grave, mesmo entrando na taxa de conclusão.",
-            "en": "Finished, but with the wrong result. It counts as serious, even though it's in the completion rate."
+            "pt": "Terminou, mas não terminou certo. É um erro que bloqueia, mesmo que a pessoa apareça na taxa de conclusão.",
+            "en": "They finished, but didn't finish correctly. It's a blocking error, even though the person shows up in the completion rate."
           }
         },
         {
@@ -442,8 +442,8 @@
         }
       ],
       "concluido": {
-        "pt": "Repare na pessoa do B que se inscreveu na turma errada: ela conta como \"concluiu\" na taxa de 90%. Taxa de conclusão sozinha esconde isso.",
-        "en": "Notice the person on B who signed up for the wrong class: they count as \"finished\" in the 90% rate. Completion rate alone hides that."
+        "pt": "Repare na pessoa do B que se inscreveu na turma errada: ela conta como \"concluiu\" na taxa de 90%, mas é um falso sucesso. Quem terminou certo no B foram 8 de 10, o mesmo que no A. A taxa de conclusão sozinha esconde isso.",
+        "en": "Notice the person on B who signed up for the wrong class: they count as \"finished\" in the 90% rate, but it is a false success. On B, 8 of 10 finished correctly, the same as on A. Completion rate alone hides that."
       },
       "pistas": [
         {
@@ -698,13 +698,13 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "Troque: o novo teve 83% contra 67%, e uma vantagem de dezesseis pontos já é grande o bastante para decidir amanhã; os pedidos de ajuda somem quando os clientes se acostumam.",
-          "en": "Switch: the new one got 83% against 67%, and a sixteen-point lead is already big enough to decide tomorrow; the requests for help will vanish once customers get used to it all."
+          "pt": "Troque: o novo teve 83% contra 67%, e uma vantagem de dezessete pontos já é grande o bastante para decidir amanhã; os pedidos de ajuda somem quando os clientes se acostumam.",
+          "en": "Switch: the new one got 83% against 67%, and a seventeen-point lead is already big enough to decide tomorrow; the requests for help will vanish once customers get used to it all."
         },
         "ok": false,
         "fb": {
-          "pt": "São 16 pontos, mas é uma pessoa em seis. E o novo fez três pessoas pedirem ajuda.",
-          "en": "That's 16 points, but it's one person in six. And the new one made three people ask for help."
+          "pt": "São cerca de 17 pontos (83,3 − 66,7), mas é uma pessoa em seis. E o novo fez três pessoas pedirem ajuda.",
+          "en": "That's about 17 points (83.3 − 66.7), but it's one person in six. And the new one made three people ask for help."
         }
       },
       {
