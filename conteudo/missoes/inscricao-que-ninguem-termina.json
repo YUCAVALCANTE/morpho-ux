@@ -689,8 +689,8 @@
       "opcoes": [
         {
           "texto": {
-            "pt": "Precisamos de um cadastro de uma tela só.",
-            "en": "We need a one-screen sign-up."
+            "pt": "Precisamos de um cadastro de uma tela só, com menos campos, sem código de confirmação e com um botão bem grande, para que mais gente consiga terminar.",
+            "en": "We need a one-screen sign-up, with fewer fields, no confirmation code and a really big button, so that more people manage to get to the end of it successfully."
           },
           "ok": false,
           "fb": {
@@ -700,8 +700,8 @@
         },
         {
           "texto": {
-            "pt": "Quem tenta se inscrever perde o rumo entre criar a conta e preencher o perfil: não entende alguns pedidos, depende de um código que às vezes não chega e não tem certeza de quando terminou. Por isso, de cada cem que começam, só trinta e três concluem.",
-            "en": "People trying to sign up lose their way between creating an account and filling in the profile: some requests make no sense to them, they depend on a code that sometimes doesn't arrive and they're unsure when they're done. So of every hundred who start, only thirty-three finish."
+            "pt": "Quem tenta se inscrever perde o rumo entre criar a conta e preencher o perfil, e só trinta e três de cada cem concluem.",
+            "en": "People trying to sign up lose their way between creating an account and filling in the profile, and only thirty-three in a hundred finish."
           },
           "ok": true,
           "fb": {
@@ -801,8 +801,8 @@
       },
       {
         "texto": {
-          "pt": "Os leitores são desorganizados com as datas.",
-          "en": "Readers are disorganised with dates."
+          "pt": "Os leitores são desorganizados com as datas e deixam para renovar na última hora, mesmo sabendo do prazo, e acabam pagando multa.",
+          "en": "Readers are disorganised with dates and leave renewals to the last minute, even though they know the deadline, and end up paying a fine."
         },
         "ok": false,
         "fb": {
@@ -860,8 +860,8 @@
       },
       {
         "texto": {
-          "pt": "A inscrição é ruim e precisa ser refeita do zero.",
-          "en": "The sign-up is bad and needs redoing from scratch."
+          "pt": "A inscrição é ruim e precisa ser refeita do zero, com um cadastro novo, menos etapas e outro visual, porque só trinta e três de cada cem pessoas que começam conseguem chegar até o fim do processo.",
+          "en": "The sign-up is bad and needs redoing from scratch, with a new form, fewer steps and another look, because only thirty-three out of every hundred people who start manage to reach the end of the process."
         },
         "ok": false,
         "fb": {

@@ -41,7 +41,7 @@ export function etapa(ctx, def) {
   ctx.palco.append(h('div', { class: 'evid' }, blocos), h('section', { class: 'evid-pergunta' }, h('h3', {}, tx(def.pergunta)), esc.el));
   ctx.pistas(def.pistas, () => {
     const i = def.opcoes.findIndex(o => o.ok);
-    const b = esc.el.querySelectorAll('.opcao')[i];
+    const b = esc.el.querySelector(`.opcao[data-op="${i}"]`);
     b?.click();
     b?.focus();
   });

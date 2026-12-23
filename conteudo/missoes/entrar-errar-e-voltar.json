@@ -733,8 +733,8 @@
         },
         {
           "texto": {
-            "pt": "Antes de enviar, mostrar o e-mail digitado (\"Vamos enviar para ana@gmial.com. Está certo?\"), sugerir a correção de domínios comuns e permitir editar ali mesmo.",
-            "en": "Before sending, show the typed email (\"We'll send to ana@gmial.com. Is that right?\"), suggest corrections for common domains and allow editing right there."
+            "pt": "Antes de enviar, mostrar o e-mail digitado, sugerir a correção de domínios comuns e permitir editar ali mesmo.",
+            "en": "Before sending, show the typed email, suggest corrections for common domains and allow editing right there."
           },
           "ok": true,
           "fb": {
@@ -744,8 +744,8 @@
         },
         {
           "texto": {
-            "pt": "Enviar o link e, se não chegar em 24 horas, mandar um aviso.",
-            "en": "Send the link and, if it doesn't arrive in 24 hours, send a notice."
+            "pt": "Enviar o link e, se não chegar em 24 horas, mandar um aviso dizendo que o endereço estava errado e que a inscrição precisa ser refeita.",
+            "en": "Send the link and, if it doesn't arrive in 24 hours, send a notice saying the address was wrong and the sign-up has to be done again."
           },
           "ok": false,
           "fb": {
@@ -800,8 +800,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "Exigir o e-mail: sem ele, não dá para se inscrever.",
-          "en": "Require email: without it, you can't sign up."
+          "pt": "Exigir o e-mail: sem ele, não dá para se inscrever, e quem não consegue abrir a caixa de entrada na hora pode tentar de novo na próxima turma.",
+          "en": "Require email: without it, you can't sign up, and anyone who can't open their inbox right now can try again when the next class opens."
         },
         "ok": false,
         "fb": {
@@ -811,8 +811,8 @@
       },
       {
         "texto": {
-          "pt": "Oferecer outra forma de confirmar (por exemplo, um código por SMS) e guardar a vaga por 48 horas, com uma mensagem que explica como terminar depois e um atendimento presencial como alternativa.",
-          "en": "Offer another way to confirm (for example, an SMS code) and hold the place for 48 hours, with a message explaining how to finish later and in-person help as an alternative."
+          "pt": "Oferecer outra forma de confirmar, como um código por SMS, e guardar a vaga por 48 horas, explicando como terminar depois.",
+          "en": "Offer another way to confirm, such as an SMS code, and hold the place for 48 hours, explaining how to finish later."
         },
         "ok": true,
         "fb": {
@@ -860,8 +860,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "O protótipo resolve o abandono da inscrição.",
-          "en": "The prototype solves sign-up drop-off."
+          "pt": "O protótipo resolve o abandono da inscrição: com o caminho de recuperação desenhado e as mensagens reescritas, ninguém mais vai desistir no meio do processo.",
+          "en": "The prototype solves sign-up drop-off: with the recovery path drawn and the messages rewritten, nobody will give up halfway through any more."
         },
         "ok": false,
         "fb": {
@@ -871,8 +871,8 @@
       },
       {
         "texto": {
-          "pt": "O fluxo permite completar, cancelar e recuperar o acesso, sem becos sem saída; as mensagens dizem o que houve e o que fazer; a recuperação previne e-mails digitados errado; e há alternativa para quem está sem e-mail. Próximo passo: testar com pessoas.",
-          "en": "The flow lets people complete, cancel and recover access, with no dead ends; the messages say what happened and what to do; recovery prevents mistyped emails; and there's an alternative for people without email. Next step: test with people."
+          "pt": "O fluxo permite completar, cancelar e recuperar o acesso, e há alternativa para quem está sem e-mail. Próximo passo: testar com pessoas.",
+          "en": "The flow lets people complete, cancel and recover access, with an alternative for those without email. Next step: test with people."
         },
         "ok": true,
         "fb": {

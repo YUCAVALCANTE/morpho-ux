@@ -457,8 +457,8 @@
       "opcoes": [
         {
           "texto": {
-            "pt": "\"Botão índigo, 48 px de altura.\"",
-            "en": "\"Indigo button, 48 px tall.\""
+            "pt": "\"Botão índigo #3F3D9E, 48 px de altura, cantos de 12 px, letra Atkinson 16 px em negrito, margem interna de 24 px, sombra suave e o texto 'Confirmar inscrição' centralizado.\"",
+            "en": "\"Indigo button #3F3D9E, 48 px tall, 12 px corners, Atkinson 16 px bold lettering, 24 px inner margin, soft shadow and the text 'Confirm sign-up' centred inside it.\""
           },
           "ok": false,
           "fb": {
@@ -468,8 +468,8 @@
         },
         {
           "texto": {
-            "pt": "\"Uso: ação principal, uma por tela. Variante: principal. Estados: normal, foco (contorno visível), carregando ('Enviando…', ignora segundo toque). Texto: verbo + objeto. Leva para: 'Inscrição confirmada'. Por quê: relatos de quem não sabia se tinha terminado.\"",
-            "en": "\"Use: main action, one per screen. Variant: primary. States: default, focus (visible outline), loading ('Sending…', ignores a second tap). Text: verb + object. Leads to: 'Sign-up confirmed'. Why: accounts from people who didn't know if they'd finished.\""
+            "pt": "\"Uso: ação principal, uma por tela. Estados: normal, foco, carregando (ignora segundo toque). Leva para: 'Inscrição confirmada'. Por quê: relatos de dúvida no fim.\"",
+            "en": "\"Use: main action, one per screen. States: default, focus, loading (ignores a second tap). Leads to: 'Sign-up confirmed'. Why: accounts of doubt at the end.\""
           },
           "ok": true,
           "fb": {
@@ -528,8 +528,8 @@
       "opcoes": [
         {
           "texto": {
-            "pt": "Não há riscos: a solução foi testada.",
-            "en": "There are no risks: the solution was tested."
+            "pt": "Não há riscos: a solução foi testada com pessoas, a taxa de conclusão subiu no protótipo e todos os componentes têm ficha, então a equipe pode desenvolver sem ressalvas.",
+            "en": "There are no risks: the solution was tested with people, completion went up in the prototype and every component has a sheet, so the team can build without caveats."
           },
           "ok": false,
           "fb": {
@@ -539,8 +539,8 @@
         },
         {
           "texto": {
-            "pt": "Riscos: (1) não testamos com leitor de tela, então pode haver barreiras; próximo passo: teste com 3 pessoas que usam leitor, com consentimento e remuneração. (2) A confirmação por SMS depende de um serviço novo; se falhar, o atendimento presencial segue disponível. (3) A amostra foi pequena; vamos acompanhar a taxa de conclusão no primeiro mês.",
-            "en": "Risks: (1) we didn't test with a screen reader, so there may be barriers; next step: test with 3 screen reader users, with consent and payment. (2) SMS confirmation relies on a new service; if it fails, in-person help remains available. (3) The sample was small; we'll monitor the completion rate in the first month."
+            "pt": "Riscos: não testamos com leitor de tela (próximo passo: teste com 3 pessoas); o SMS depende de um serviço novo; e a amostra foi pequena.",
+            "en": "Risks: we didn't test with a screen reader (next step: test with 3 people); SMS relies on a new service; and the sample was small."
           },
           "ok": true,
           "fb": {
@@ -629,8 +629,8 @@
       },
       {
         "texto": {
-          "pt": "Os passageiros devem gostar da mudança.",
-          "en": "Passengers should like the change."
+          "pt": "Os passageiros devem gostar da mudança, e pelo menos a maioria deve achar que as linhas ficaram mais claras e mais fáceis de ler do que antes.",
+          "en": "Passengers should like the change, and at least most of them should feel that the lines are now clearer and easier to read than they were before."
         },
         "ok": false,
         "fb": {
@@ -667,8 +667,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "As telas finais em alta resolução.",
-          "en": "The final screens in high resolution."
+          "pt": "As telas finais em alta resolução, organizadas por ordem de uso, com as cores, as fontes e as medidas exatas de cada elemento anotadas ao lado.",
+          "en": "The final screens in high resolution, organised in order of use, with the exact colours, fonts and measurements of each element noted alongside."
         },
         "ok": false,
         "fb": {
@@ -678,8 +678,8 @@
       },
       {
         "texto": {
-          "pt": "A linha problema, evidência, decisão, protótipo e teste; o fluxo com desvios; as fichas dos componentes com estados; critérios de aceitação verificáveis; e os riscos com próximos passos.",
-          "en": "The problem, evidence, decision, prototype and test line; the flow with detours; component sheets with states; checkable acceptance criteria; and risks with next steps."
+          "pt": "A linha do problema ao teste, o fluxo com desvios, as fichas com estados, critérios de aceitação verificáveis e os riscos.",
+          "en": "The line from problem to test, the flow with detours, sheets with states, checkable acceptance criteria and the risks."
         },
         "ok": true,
         "fb": {

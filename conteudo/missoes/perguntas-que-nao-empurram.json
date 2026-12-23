@@ -564,8 +564,8 @@
         },
         {
           "texto": {
-            "pt": "Os relatos não servem para nada, porque oito pessoas é pouco.",
-            "en": "The accounts are useless, because eight people is too few."
+            "pt": "Os relatos não servem para nada, porque oito pessoas é pouco para representar todo o público; seria preciso descartar o que foi dito e recomeçar com um questionário para centenas de participantes, em todos os horários.",
+            "en": "The accounts are useless, because eight people is too few to represent the whole audience; we would have to discard what was said and start again with a questionnaire for hundreds of participants, at all times of day."
           },
           "ok": false,
           "fb": {
@@ -703,8 +703,8 @@
       },
       {
         "texto": {
-          "pt": "\"Você usaria o aplicativo se ele avisasse quando o ônibus está chegando?\"",
-          "en": "\"Would you use the app if it told you when the bus is coming?\""
+          "pt": "\"Você usaria o aplicativo se ele avisasse quando o ônibus está chegando?\" na parada e ainda mostrasse no mapa onde ele está agora",
+          "en": "\"Would you use the app if it told you when the bus is coming?\" at your stop and also showed you on the map where it is right now"
         },
         "ok": false,
         "fb": {
