@@ -1,44 +1,47 @@
 // Morpho.ux: o Atelier Iris como lugar. As salas do prédio ilustrado (img/atelier-iris.svg),
 // os módulos como estações dentro de cada sala e a Morpho voando pela página.
 //
-// As salas recortam a mesma ilustração (coordenadas no viewBox 1500 x 660 do SVG), então o prédio
+// As salas recortam a mesma ilustração (coordenadas no viewBox 1500 x 784 do SVG), então o prédio
 // do mapa, a sala por dentro e a janela da sala na missão são sempre a mesma arte.
 import { t, tx, L } from './i18n.js';
 import { h, ic } from './ui.js';
 
 const ARTE = 'img/atelier-iris.svg';
-const ARTE_L = 1500, ARTE_A = 660;
+const ARTE_L = 1500, ARTE_A = 784;
 
 export const SALAS = [
-  { id: 'recepcao', x: 112, y: 365, modulos: [1],
+  { id: 'recepcao', x: 112, y: 445, modulos: [1],
     nome: { pt: 'Recepção', en: 'Reception' },
     tx: { pt: 'Onde os briefs chegam e acontece o primeiro olhar.', en: 'Where briefs arrive and the first look happens.' } },
-  { id: 'pesquisa', x: 112, y: 90, modulos: [2, 3],
+  { id: 'pesquisa', x: 112, y: 129, modulos: [2, 3],
     nome: { pt: 'Sala de pesquisa', en: 'Research room' },
     tx: { pt: 'Entrevistas, observação e o mural de post-its.', en: 'Interviews, observation and the sticky-note wall.' } },
-  { id: 'arquitetura', x: 541, y: 90, modulos: [4],
+  { id: 'arquitetura', x: 541, y: 129, modulos: [4],
     nome: { pt: 'Sala de arquitetura', en: 'Architecture room' },
     tx: { pt: 'Árvores de navegação, rótulos e o mapa do conteúdo.', en: 'Navigation trees, labels and the content map.' } },
-  { id: 'prototipos', x: 541, y: 365, modulos: [5, 12],
+  { id: 'prototipos', x: 541, y: 445, modulos: [5, 12],
     nome: { pt: 'Oficina de protótipos', en: 'Prototype workshop' },
     tx: { pt: 'Rascunhos, versões v1, v2, v3 e a entrega.', en: 'Sketches, versions v1, v2, v3 and the handoff.' } },
-  { id: 'interface', x: 971, y: 90, modulos: [6, 7, 8],
+  { id: 'interface', x: 971, y: 129, modulos: [6, 7, 8],
     nome: { pt: 'Sala de interface', en: 'Interface room' },
     tx: { pt: 'Cor, tipografia, componentes e interações.', en: 'Colour, type, components and interactions.' } },
-  { id: 'testes', x: 971, y: 365, modulos: [9, 10, 11],
+  { id: 'testes', x: 971, y: 445, modulos: [9, 10, 11],
     nome: { pt: 'Laboratório de testes', en: 'Testing lab' },
     tx: { pt: 'Acessibilidade, crítica e testes com pessoas.', en: 'Accessibility, critique and testing with people.' } },
 ];
-const SALA_L = 418, SALA_A = 265;
+const SALA_L = 418, SALA_A = 262;
+// Embaixo de cada sala o piso tem uma faixa lisa: é nela que ficam o nome e os números, sem cobrir o desenho.
+const FAIXA = 45;
 
 export const salaDoModulo = n => SALAS.find(s => s.modulos.includes(Number(n)));
 const dois = n => String(n).padStart(2, '0');
 
 // Recorte de uma sala da ilustração, como uma janela.
 // altura: quanto da sala aparece (em unidades do SVG); a faixa das outras telas mostra só uma tira.
-export function janelaSala(sala, cls = '', altura = SALA_A) {
+// base: onde o corte fica (0 = teto, 1 = piso).
+export function janelaSala(sala, cls = '', altura = SALA_A, base = 0.55) {
   const el = h('div', { class: `janela-sala sala-${sala.id} ${cls}`, 'aria-hidden': 'true' });
-  const y = sala.y + (SALA_A - altura) * 0.55;
+  const y = sala.y + (SALA_A - altura) * base;
   el.style.backgroundImage = `url("${ARTE}")`;
   el.style.backgroundSize = `${(ARTE_L / SALA_L) * 100}% auto`;
   el.style.backgroundPosition = `${(sala.x / (ARTE_L - SALA_L)) * 100}% ${(y / (ARTE_A - altura)) * 100}%`;
@@ -73,14 +76,15 @@ export function predio(C, st, proxima, cartaoModulo, abrirEm = null) {
     const c = conta(sala), aqui = temAqui(sala);
     const b = h('button', { class: `predio-sala ps-${sala.id}${aqui ? ' tem-aqui' : ''}${c.total && c.feitas === c.total ? ' pronta' : ''}`, type: 'button', onclick: () => entrar(sala, { gravar: true }) },
       janelaSala(sala),
-      h('span', { class: 'placa' }, tx(sala.nome)),
-      aqui ? h('span', { class: 'voce-aqui' }, L('Você está aqui', 'You are here')) : null,
-      h('span', { class: 'sr' }, `. ${contaTx(c)}`),
-      h('span', { class: 'pinos', 'aria-hidden': 'true' }, mods(sala).map(w => {
-        const { m, estado } = estadoModulo(w, C, st);
-        return h('span', { class: `pino pino-${estado}${m && proxima?.id === m.id ? ' aqui' : ''}` }, estado === 'feito' ? ic('ok') : dois(w.n));
-      })));
-    Object.assign(b.style, { left: `${(sala.x / ARTE_L) * 100}%`, top: `${(sala.y / ARTE_A) * 100}%`, width: `${(SALA_L / ARTE_L) * 100}%`, height: `${(SALA_A / ARTE_A) * 100}%` });
+      h('span', { class: 'rodape-sala' },
+        h('span', { class: 'placa' }, tx(sala.nome)),
+        aqui ? h('span', { class: 'voce-aqui' }, L('Você está aqui', 'You are here')) : null,
+        h('span', { class: 'sr' }, `. ${contaTx(c)}`),
+        h('span', { class: 'pinos', 'aria-hidden': 'true' }, mods(sala).map(w => {
+          const { m, estado } = estadoModulo(w, C, st);
+          return h('span', { class: `pino pino-${estado}${m && proxima?.id === m.id ? ' aqui' : ''}` }, estado === 'feito' ? ic('ok') : dois(w.n));
+        }))));
+    Object.assign(b.style, { left: `${(sala.x / ARTE_L) * 100}%`, top: `${(sala.y / ARTE_A) * 100}%`, width: `${(SALA_L / ARTE_L) * 100}%`, height: `${((SALA_A + FAIXA) / ARTE_A) * 100}%` });
     dentro.append(b);
     return [sala.id, b];
   }));
@@ -88,7 +92,7 @@ export function predio(C, st, proxima, cartaoModulo, abrirEm = null) {
   function entrar(sala, { gravar = false, foco = true } = {}) {
     const de = dentro.hidden ? null : botoes[sala.id].getBoundingClientRect();
     const i = SALAS.indexOf(sala), seguinte = SALAS[(i + 1) % SALAS.length];
-    const vista = h('div', { class: 'interior-vista' }, janelaSala(sala));
+    const vista = h('div', { class: 'interior-vista' }, janelaSala(sala, '', 214, 1));
     interior.className = `interior in-${sala.id}`;
     interior.replaceChildren(vista,
       h('div', { class: 'interior-parede' },
@@ -121,7 +125,7 @@ export function predio(C, st, proxima, cartaoModulo, abrirEm = null) {
     interior.hidden = true; dentro.hidden = false; el.classList.remove('aberto');
     if (gravar) history.pushState(null, '', '#/estudio');
     botoes[sala.id].focus({ preventScroll: true });
-    pousar(el.querySelector('.pino.aqui') || botoes[sala.id], { semVoo: false });
+    pousar(el.querySelector('.tem-aqui') || botoes[sala.id], { semVoo: false });
   }
   interior.addEventListener('keydown', e => { if (e.key === 'Escape') { const s = SALAS.find(x => interior.classList.contains(`in-${x.id}`)); if (s) sair(s, { gravar: true }); } });
 
@@ -161,8 +165,18 @@ export function pousar(el, { semVoo = false, lado = 'dir', dentro = false } = {}
     return;
   }
   const r = el.getBoundingClientRect();
+  if (el.classList.contains('predio-sala')) { // no prédio, ela pousa no alto da parede, no canto da sala
+    // (na torre do celular, pousa no telhado, para não tapar a sala)
+    const torre = el.querySelector('.janela-sala').getClientRects().length ? el.parentElement.getBoundingClientRect() : null;
+    if (torre) por(v, torre.right + scrollX - 66, torre.top + scrollY - 2, semVoo);
+    else por(v, r.left + scrollX + 4, r.top + scrollY + 2, semVoo);
+    return;
+  }
   const x = (dentro ? r.right - 116 : lado === 'esq' ? r.left - 60 : r.right - 8) + scrollX;
-  const y = r.top + scrollY - (dentro ? -14 : el.classList.contains('pino') ? 22 : 50);
+  const y = r.top + scrollY - (dentro ? -14 : 50);
+  por(v, x, y, semVoo);
+}
+function por(v, x, y, semVoo) {
   v.classList.toggle('sem-voo', semVoo || calmo());
   v.classList.remove('descansando');
   v.style.setProperty('--x', `${Math.max(4, Math.min(x, document.documentElement.clientWidth - 92))}px`);
