@@ -703,8 +703,8 @@
       },
       {
         "texto": {
-          "pt": "\"Você usaria o aplicativo se ele avisasse quando o ônibus está chegando?\" na parada e ainda mostrasse no mapa onde ele está agora",
-          "en": "\"Would you use the app if it told you when the bus is coming?\" at your stop and also showed you on the map where it is right now"
+          "pt": "\"Você usaria o aplicativo se ele avisasse na parada quando o ônibus está chegando e ainda mostrasse no mapa onde ele está agora?\"",
+          "en": "\"Would you use the app if it told you at your stop when the bus is coming and also showed you on the map where it is right now?\""
         },
         "ok": false,
         "fb": {

@@ -65,8 +65,8 @@
             "en": "Like the rules for a ramp: maximum slope, handrail, minimum width."
           },
           "naMissao": {
-            "pt": "Vamos verificar três critérios da WCAG 2.2 no painel. Só três, não todos.",
-            "en": "We'll check three WCAG 2.2 criteria on the dashboard. Just three, not all of them."
+            "pt": "Vamos verificar quatro critérios da WCAG 2.2 no painel: uso da cor, contraste, ordem do foco e foco visível. Só quatro, não todos.",
+            "en": "We'll check four WCAG 2.2 criteria on the dashboard: use of colour, contrast, focus order and focus visible. Just four, not all of them."
           }
         },
         {
@@ -226,13 +226,13 @@
     "pergunta": { "pt": "O que podemos afirmar no relatório para a Cozinha Ipê?", "en": "What can we claim in the report to the Ipê Kitchen?" },
     "opcoes": [
       { "texto": { "pt": "O painel agora está em conformidade com a WCAG 2.2 nível AA.", "en": "The dashboard now conforms to WCAG 2.2 level AA." }, "ok": false,
-        "fb": { "pt": "Verificamos três critérios num painel. Conformidade exige todos os critérios aplicáveis, em todas as telas do escopo.", "en": "We checked three criteria on one dashboard. Conformance requires every applicable criterion, on every screen in scope." } },
+        "fb": { "pt": "Verificamos quatro critérios num painel. Conformidade exige todos os critérios aplicáveis, em todas as telas do escopo.", "en": "We checked four criteria on one dashboard. Conformance requires every applicable criterion, on every screen in scope." } },
       { "texto": { "pt": "Os critérios que verificamos passam neste painel. É uma checagem parcial, e falta testar com quem usa tecnologia assistiva.", "en": "The criteria we checked pass on this dashboard. It is a partial check, and testing with assistive technology users is still needed." }, "ok": true,
         "fb": { "pt": "Isso. Você afirmou o que verificou, deixou claro o que não foi verificado e apontou o próximo passo.", "en": "Yes. You claimed what you checked, made clear what wasn't checked and pointed to the next step." } },
       { "texto": { "pt": "O painel ficou acessível para pessoas com deficiência visual, porque simulamos tons de cinza, medimos o contraste do texto e conferimos a ordem do foco.", "en": "The dashboard is now accessible to people with visual impairments, because we simulated greyscale, measured the text contrast and checked the focus order." }, "ok": false, "parcial": true,
         "fb": { "pt": "Simular tons de cinza ajuda a encontrar problemas, mas não representa a vivência real de quem tem deficiência visual. Isso só se confirma testando com essas pessoas.", "en": "Simulating greyscale helps find problems, but it doesn't represent the lived experience of people with visual impairments. That can only be confirmed by testing with them." } }
     ],
-    "limites": { "pt": "O painel, os voluntários e os casos são fictícios. Checamos três critérios da WCAG 2.2 em uma tela; isso não é conformidade integral. Simulações de deficiência não substituem testes com pessoas reais, com consentimento e, quando apropriado, remuneração.", "en": "The dashboard, volunteers and cases are fictional. We checked three WCAG 2.2 criteria on one screen; that is not full conformance. Disability simulations don't replace testing with real people, with consent and, where appropriate, payment." }
+    "limites": { "pt": "O painel, os voluntários e os casos são fictícios. Checamos quatro critérios da WCAG 2.2 em uma tela; isso não é conformidade integral. Simulações de deficiência não substituem testes com pessoas reais, com consentimento e, quando apropriado, remuneração.", "en": "The dashboard, volunteers and cases are fictional. We checked four WCAG 2.2 criteria on one screen; that is not full conformance. Disability simulations don't replace testing with real people, with consent and, where appropriate, payment." }
   },
   "fecho": { "quem": "vera", "texto": { "pt": "Acessibilidade não é um selo que se cola no fim. É um jeito de olhar que entra em cada decisão, e que se confirma com as pessoas.", "en": "Accessibility isn't a seal you stick on at the end. It's a way of looking that goes into every decision, and gets confirmed with people." } }
 }

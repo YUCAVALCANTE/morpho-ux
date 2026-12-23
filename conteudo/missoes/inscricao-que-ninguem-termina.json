@@ -705,8 +705,8 @@
           },
           "ok": true,
           "fb": {
-            "pt": "Isso. Diz quem, onde, por quê (com os temas da síntese) e o tamanho do impacto, sem escolher a solução.",
-            "en": "Yes. It says who, where, why (with the synthesis themes) and the size of the impact, without choosing the solution."
+            "pt": "Isso. Diz quem, em que ponto a pessoa se perde e o tamanho do impacto, sem escolher a solução.",
+            "en": "Yes. It says who, at which point people get lost and the size of the impact, without choosing the solution."
           }
         },
         {
@@ -743,12 +743,12 @@
           "en": "Be wary of statements that already say \"we need…\" or that blame people."
         },
         {
-          "pt": "Exemplo parcial: uma boa declaração cita onde as pessoas se perdem e por quê, usando os temas.",
-          "en": "Partial example: a good statement names where people get lost and why, using the themes."
+          "pt": "Exemplo parcial: uma boa declaração cita onde as pessoas se perdem e traz um número que mostra o impacto.",
+          "en": "Partial example: a good statement names where people get lost and gives a number that shows the impact."
         },
         {
-          "pt": "É a declaração longa, que fala de perder o rumo entre a conta e o perfil e termina com os trinta e três de cada cem.",
-          "en": "It's the long statement about losing the way between account and profile that ends with thirty-three out of a hundred."
+          "pt": "É a que diz quem tem a dificuldade (quem tenta se inscrever), onde (entre a conta e o perfil) e com que evidência (trinta e três de cada cem concluem).",
+          "en": "It's the one that says who has the difficulty (people trying to sign up), where (between account and profile) and with what evidence (thirty-three in a hundred finish)."
         }
       ]
     }

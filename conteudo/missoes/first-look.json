@@ -845,8 +845,8 @@
         "en": "Partial example: 9/10 completed Y, but 4 people found it long. A good recommendation uses both facts."
       },
       {
-        "pt": "A recomendação sustentada é ficar com a Y por enquanto, investigar a sensação de passos demais e testar uma versão com rótulos claros em menos etapas.",
-        "en": "The supported recommendation is to keep Y for now, investigate the too-many-steps feeling and test a version with clear labels in fewer steps."
+        "pt": "A recomendação sustentada é ficar com a Y por enquanto, porque mais pessoas concluíram em tempo parecido, e investigar a sensação de \"passos demais\".",
+        "en": "The supported recommendation is to keep Y for now, because more people completed it in a similar time, and to investigate the \"too many steps\" feeling."
       }
     ]
   },

@@ -473,8 +473,8 @@
           },
           "ok": true,
           "fb": {
-            "pt": "Isso. Uso, variante, estados, texto, destino e o porquê, ligado à evidência.",
-            "en": "Yes. Use, variant, states, text, destination and the why, linked to the evidence."
+            "pt": "Isso. Uso, estados, destino e o porquê, ligado à evidência.",
+            "en": "Yes. Use, states, destination and the why, linked to the evidence."
           }
         },
         {
@@ -504,8 +504,8 @@
           "en": "Partial example: the complete sheet has states and the why."
         },
         {
-          "pt": "É a ficha longa, com uso, variante, estados, texto, destino e o porquê.",
-          "en": "It's the long sheet, with use, variant, states, text, destination and the why."
+          "pt": "É a ficha que diz o uso, os estados, para onde o botão leva e o porquê.",
+          "en": "It's the sheet that gives the use, the states, where the button leads and the why."
         }
       ]
     },
@@ -539,13 +539,13 @@
         },
         {
           "texto": {
-            "pt": "Riscos: não testamos com leitor de tela (próximo passo: teste com 3 pessoas); o SMS depende de um serviço novo; e a amostra foi pequena.",
-            "en": "Risks: we didn't test with a screen reader (next step: test with 3 people); SMS relies on a new service; and the sample was small."
+            "pt": "Riscos: não testamos com leitor de tela (testar com 3 pessoas); o SMS depende de um serviço novo (manter o e-mail); a amostra foi pequena (medir de novo no lançamento).",
+            "en": "Risks: no screen reader test yet (test with 3 people); SMS relies on a new service (keep email too); the sample was small (measure again at launch)."
           },
           "ok": true,
           "fb": {
-            "pt": "Isso. Cada risco vem com o que se sabe, o que pode acontecer e o que fazer.",
-            "en": "Yes. Each risk comes with what is known, what might happen and what to do."
+            "pt": "Isso. Cada risco é específico e vem com o que fazer.",
+            "en": "Yes. Each risk is specific and comes with what to do."
           }
         },
         {
@@ -575,8 +575,8 @@
           "en": "Partial example: a useful risk says what to do, such as testing with a screen reader."
         },
         {
-          "pt": "É a declaração com três riscos numerados, cada um com um plano.",
-          "en": "It's the statement with three numbered risks, each with a plan."
+          "pt": "É a declaração com três riscos, cada um com um plano entre parênteses.",
+          "en": "It's the statement with three risks, each with a plan in brackets."
         }
       ]
     }
