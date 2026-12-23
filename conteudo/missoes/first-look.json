@@ -649,8 +649,8 @@
         },
         {
           "texto": {
-            "pt": "Neste cenário, a tela B ajudou mais pessoas a agendar. Os relatos ligam os abandonos da A aos ícones sem nome, aos horários só por cor e ao erro técnico. Como são 10 pessoas por tela, vale confirmar com mais testes.",
-            "en": "In this scenario, screen B helped more people book. The accounts link the drop-offs on A to unnamed icons, colour-only time slots and the technical error. With 10 people per screen, it's worth confirming with more tests."
+            "pt": "Neste cenário, a tela B ajudou mais pessoas a agendar, e os relatos explicam os abandonos da A. São 10 pessoas por tela: vale testar mais.",
+            "en": "In this scenario, screen B helped more people book, and the accounts explain the drop-offs on A. With 10 people per screen, test more."
           },
           "ok": true,
           "fb": {
@@ -660,8 +660,8 @@
         },
         {
           "texto": {
-            "pt": "A tela B é melhor em tudo, para qualquer público, e não precisa de mudanças.",
-            "en": "Screen B is better at everything, for any audience, and needs no changes."
+            "pt": "A tela B é melhor em tudo, para qualquer público: mais pessoas agendaram, ninguém reclamou dos ícones e, por isso, ela não precisa de mudanças nem de mais testes.",
+            "en": "Screen B is better at everything, for any audience: more people booked, nobody complained about the icons and so it needs no changes and no further testing."
           },
           "ok": false,
           "parcial": true,
@@ -798,8 +798,8 @@
       },
       {
         "texto": {
-          "pt": "Versão Y por enquanto: mais pessoas concluíram e o tempo foi parecido. Vale investigar a sensação de \"passos demais\" e testar uma versão com rótulos claros em menos etapas.",
-          "en": "Version Y for now: more people completed it and the time was similar. It's worth investigating the \"too many steps\" feeling and testing a version with clear labels in fewer steps."
+          "pt": "Versão Y por enquanto: mais pessoas concluíram, em tempo parecido. Vale investigar a sensação de \"passos demais\".",
+          "en": "Version Y for now: more people completed it, in a similar time. The \"too many steps\" feeling is worth investigating."
         },
         "ok": true,
         "fb": {
@@ -809,8 +809,8 @@
       },
       {
         "texto": {
-          "pt": "Versão Y, e as reclamações de \"passos demais\" podem ser ignoradas.",
-          "en": "Version Y, and the \"too many steps\" complaints can be ignored."
+          "pt": "Versão Y, e as reclamações de \"passos demais\" podem ser ignoradas, porque quem conclui a tarefa não se incomoda de verdade com o número de telas.",
+          "en": "Version Y, and the \"too many steps\" complaints can be ignored, because people who finish the task aren't really bothered by the number of screens."
         },
         "ok": false,
         "parcial": true,
@@ -858,8 +858,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "Adotar a tela A, porque a maioria gostou mais da aparência.",
-          "en": "Adopt screen A, because most people liked how it looks."
+          "pt": "Adotar a tela A, porque a maioria gostou mais da aparência, e acrescentar depois os nomes dos ícones e o endereço da unidade, se alguém ainda reclamar.",
+          "en": "Adopt screen A, because most people liked how it looks, and add the icon names and the branch address later, if anyone still complains about them."
         },
         "ok": false,
         "fb": {
@@ -869,8 +869,8 @@
       },
       {
         "texto": {
-          "pt": "Seguir com a estrutura da tela B, acrescentar o endereço da unidade que faltou e testar de novo com mais pessoas, incluindo quem usa leitor de tela. A aparência pode evoluir sem perder os rótulos claros.",
-          "en": "Go with screen B's structure, add the missing branch address and test again with more people, including screen reader users. The look can evolve without losing the clear labels."
+          "pt": "Seguir com a estrutura da tela B, acrescentar o endereço que faltou e testar de novo com mais gente, incluindo quem usa leitor de tela.",
+          "en": "Go with screen B's structure, add the missing address and test again with more people, including screen reader users."
         },
         "ok": true,
         "fb": {

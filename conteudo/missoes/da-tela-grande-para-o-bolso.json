@@ -594,8 +594,8 @@
       "opcoes": [
         {
           "texto": {
-            "pt": "A, porque mostra tudo o que existe no computador.",
-            "en": "A, because it shows everything on desktop."
+            "pt": "A, porque mostra tudo o que existe no computador, na mesma ordem e no mesmo tamanho.",
+            "en": "A, because it shows everything that exists on desktop, in the same order and size."
           },
           "ok": false,
           "fb": {
@@ -673,8 +673,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "Tirar o botão \"Reservar marmita\", porque no celular não cabe.",
-          "en": "Remove the \"Reserve a meal box\" button, because it doesn't fit on phones."
+          "pt": "Tirar o botão \"Reservar marmita\", porque no celular não cabe na tela, e deixar um aviso pedindo para a pessoa abrir a página no computador quando quiser reservar.",
+          "en": "Remove the \"Reserve a meal box\" button, because it doesn't fit on phone screens, and leave a notice asking people to open the page on a computer when they want to reserve."
         },
         "ok": false,
         "fb": {
@@ -743,8 +743,8 @@
       },
       {
         "texto": {
-          "pt": "Nenhuma ação foi perdida; a lista de oficinas virou o bloco principal; a escala caiu de sete para três tamanhos; e a versão passou no teste de reflow a 320 px com texto em 200%. Falta testar com quem usa a programação no celular.",
-          "en": "No action was lost; the workshop list became the main block; the scale went from seven to three sizes; and the version passed the reflow check at 320 px with 200% text. Testing with people who use the programme on phones is still needed."
+          "pt": "Nenhuma ação foi perdida, a escala caiu de sete para três tamanhos e a versão passou no reflow a 320 px. Falta testar com quem usa o celular.",
+          "en": "No action was lost, the scale went from seven to three sizes and the version passed reflow at 320 px. Testing with phone users is still needed."
         },
         "ok": true,
         "fb": {
@@ -754,8 +754,8 @@
       },
       {
         "texto": {
-          "pt": "A página agora é totalmente acessível.",
-          "en": "The page is now fully accessible."
+          "pt": "A página agora é totalmente acessível: passou no teste de reflow a 320 px com texto em 200%, então não precisa mais ser testada com pessoas.",
+          "en": "The page is now fully accessible: it passed the reflow check at 320 px with 200% text, so it no longer needs to be tested with people at all."
         },
         "ok": false,
         "fb": {

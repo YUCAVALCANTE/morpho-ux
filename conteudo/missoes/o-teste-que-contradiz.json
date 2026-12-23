@@ -514,8 +514,8 @@
       "opcoes": [
         {
           "texto": {
-            "pt": "O B é melhor: 90% contra 80%.",
-            "en": "B is better: 90% against 80%."
+            "pt": "O B é melhor: teve 90% de conclusão contra 80%, foi mais rápido e os erros a mais não importam, porque as pessoas conseguiram se recuperar sozinhas.",
+            "en": "B is better: it had 90% completion against 80%, it was faster and the extra errors don't matter, because people managed to recover on their own."
           },
           "ok": false,
           "fb": {
@@ -525,8 +525,8 @@
         },
         {
           "texto": {
-            "pt": "A diferença de conclusão (uma pessoa em dez) não prova que um é superior. O B parece mais rápido, mas gera mais erros recuperáveis e houve uma inscrição na turma errada. Precisamos de um teste que mire esses erros antes de decidir.",
-            "en": "The completion difference (one person in ten) doesn't prove either is superior. B seems faster, but causes more recoverable errors and there was one wrong-class sign-up. We need a test targeting those errors before deciding."
+            "pt": "Uma pessoa de diferença em dez não prova que um é superior. O B gerou mais erros recuperáveis; falta um teste que mire esses erros.",
+            "en": "One person's difference in ten doesn't prove either is superior. B caused more recoverable errors; a test targeting them is needed."
           },
           "ok": true,
           "fb": {
@@ -698,8 +698,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "Troque: o novo teve 83% contra 67%.",
-          "en": "Switch: the new one got 83% against 67%."
+          "pt": "Troque: o novo teve 83% contra 67%, e uma vantagem de dezesseis pontos já é grande o bastante para decidir amanhã; os pedidos de ajuda somem quando os clientes se acostumam.",
+          "en": "Switch: the new one got 83% against 67%, and a sixteen-point lead is already big enough to decide tomorrow; the requests for help will vanish once customers get used to it all."
         },
         "ok": false,
         "fb": {

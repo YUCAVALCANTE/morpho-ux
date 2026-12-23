@@ -775,8 +775,8 @@
         },
         {
           "texto": {
-            "pt": "Cada uma serve um objetivo: mostrar Continuar jogando e Meus empréstimos no topo quando a pessoa tem algo em andamento, e Busca e Categorias quando não tem. Antes de desenhar a interface final, testar os dois wireframes com pessoas dos dois perfis.",
-            "en": "Each serves a goal: show Keep playing and My loans at the top when the person has something in progress, and Search and Categories when they don't. Before designing the final interface, test both wireframes with people from both profiles."
+            "pt": "Cada uma serve um objetivo: retomar no topo para quem tem algo em andamento, busca para quem não tem. Antes da interface final, testar as duas.",
+            "en": "Each serves a goal: resuming at the top for people with something in progress, search for those without. Test both before the final interface."
           },
           "ok": true,
           "fb": {
@@ -786,8 +786,8 @@
         },
         {
           "texto": {
-            "pt": "Juntar os dois: todos os blocos na tela, cada um grande, para ninguém ficar sem nada.",
-            "en": "Merge both: every block on screen, each one large, so nobody misses out."
+            "pt": "Juntar os dois: todos os blocos na tela, cada um grande, com Continuar jogando, Meus empréstimos, Busca e Categorias lado a lado, para ninguém ficar sem nada.",
+            "en": "Merge both: every block on screen, each one large, with Keep playing, My loans, Search and Categories side by side, so that nobody misses out on anything."
           },
           "ok": false,
           "fb": {
@@ -853,8 +853,8 @@
       },
       {
         "texto": {
-          "pt": "Esboçar em baixa fidelidade duas versões: quem tem consulta marcada vê a próxima consulta no topo, com data, hora e como remarcar; quem não tem vê o agendamento em destaque. Depois testar com pessoas dos dois perfis.",
-          "en": "Sketch two low-fidelity versions: people with an appointment see the next one at the top, with date, time and how to reschedule; people without one see booking highlighted. Then test with people from both profiles."
+          "pt": "Esboçar em baixa fidelidade duas versões, uma para quem já tem consulta marcada e outra para quem não tem, e testar com os dois perfis.",
+          "en": "Sketch two low-fidelity versions, one for people with an appointment and one for people without, and test with both profiles."
         },
         "ok": true,
         "fb": {
@@ -864,8 +864,8 @@
       },
       {
         "texto": {
-          "pt": "Começar pela paleta de cores e pelos ícones da tela final, para o cliente aprovar logo.",
-          "en": "Start with the final screen's colours and icons, so the client approves quickly."
+          "pt": "Começar pela paleta de cores, pelos ícones e pela tipografia da tela final, para o cliente aprovar logo a aparência e a equipe só depois decidir o conteúdo.",
+          "en": "Start with the final screen's colours, icons and typography, so the client approves the look quickly and the team decides the content only afterwards."
         },
         "ok": false,
         "parcial": true,
@@ -913,8 +913,8 @@
     "opcoes": [
       {
         "texto": {
-          "pt": "Home com duas versões por objetivo: quem tem algo em andamento vê Continuar jogando e Meus empréstimos no topo; quem chega pela primeira vez vê Busca e Categorias. São wireframes de baixa fidelidade, ou seja, hipóteses: o próximo passo é testá-los com pessoas dos dois perfis.",
-          "en": "Home with two versions by goal: people with something in progress see Keep playing and My loans at the top; first-time visitors see Search and Categories. These are low-fidelity wireframes, that is, hypotheses: the next step is testing them with people from both profiles."
+          "pt": "Home com duas versões por objetivo, uma para quem retoma e outra para quem chega. São hipóteses em baixa fidelidade: falta testá-las com os dois perfis.",
+          "en": "Home with two versions by goal, one for people resuming and one for newcomers. They are low-fidelity hypotheses: they still need testing with both profiles."
         },
         "ok": true,
         "fb": {
@@ -936,8 +936,8 @@
       },
       {
         "texto": {
-          "pt": "Os wireframes estão aprovados e podem ir direto para o desenvolvimento.",
-          "en": "The wireframes are approved and can go straight to development."
+          "pt": "Os wireframes estão aprovados: como cada perfil ganhou a sua versão da home, eles podem ir direto para o desenvolvimento, sem outra rodada com pessoas.",
+          "en": "The wireframes are approved: since each profile got its own version of the home, they can go straight to development, without another round with people."
         },
         "ok": false,
         "fb": {

@@ -718,8 +718,8 @@
         },
         {
           "texto": {
-            "pt": "Três, porque o filtro só um revisor achou e não conta.",
-            "en": "Three, because only one reviewer found the filter and it doesn't count."
+            "pt": "Três, porque o filtro só um revisor achou e não conta, já que uma suspeita isolada costuma ser só gosto pessoal de quem revisou.",
+            "en": "Three, because only one reviewer found the filter and it doesn't count, since an isolated suspicion is usually just that reviewer's personal taste."
           },
           "ok": false,
           "fb": {
@@ -797,8 +797,8 @@
       },
       {
         "texto": {
-          "pt": "Fere a consistência, porque outros aplicativos fazem diferente.",
-          "en": "It breaks consistency, because other apps do it differently."
+          "pt": "Fere a consistência, porque outros aplicativos fazem diferente, e quem usa mais de um aplicativo espera encontrar a confirmação sempre no mesmo lugar, com o mesmo texto, a mesma cor e o mesmo ícone de sucesso no final.",
+          "en": "It breaks consistency, because other apps do it differently, and people who use more than one app expect to find confirmation always in the same place, with the same text, the same colour and the same success icon at the end."
         },
         "ok": false,
         "fb": {
@@ -857,8 +857,8 @@
       },
       {
         "texto": {
-          "pt": "O painel é ruim e precisa ser refeito.",
-          "en": "The board is bad and must be redone."
+          "pt": "O painel é ruim e precisa ser refeito do zero: são sete achados em uma só tela, o que mostra que a estrutura atual não serve e que não vale a pena investir tempo em correções separadas.",
+          "en": "The board is bad and must be redone from scratch: there are seven findings on a single screen, which shows that the current structure doesn't work and that separate fixes aren't worth the time."
         },
         "ok": false,
         "fb": {

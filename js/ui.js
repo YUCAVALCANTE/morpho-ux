@@ -1,6 +1,7 @@
 // Morpho.ux: peças de interface reutilizadas por todas as telas e missões.
 import { t, tx } from './i18n.js';
 import { estado } from './estado.js';
+import { ordemNaTela } from './ordem.js';
 
 // Cria elementos: h('button', {class:'btn', onclick}, 'Texto', filho...)
 export function h(tag, attrs = {}, ...filhos) {
@@ -133,10 +134,10 @@ export function retorno(tipo, titulo, texto) {
 
 // Componente de múltipla escolha acessível: grupo de botões com aria-pressed + Verificar.
 // aoResponder(opcao, indice) devolve true para encerrar (resposta aceita).
-export function escolha({ opcoes, rotulo, aoResponder, embaralhar = false, botao }) {
+// As alternativas aparecem embaralhadas (ordem.js); `indice` é sempre a posição original. fixa: true mantém a ordem do conteúdo.
+export function escolha({ opcoes, rotulo, aoResponder, fixa = false, botao }) {
   let sel = -1;
-  const ordem = opcoes.map((_, i) => i);
-  if (embaralhar) ordem.sort(() => Math.random() - 0.5);
+  const ordem = fixa ? opcoes.map((_, i) => i) : ordemNaTela(opcoes);
   const lista = h('div', { class: 'opcoes', role: 'group', 'aria-label': rotulo || t('escolhaUma') });
   const botoes = [];
   const area = h('div', { class: 'area-retorno' });
@@ -146,7 +147,7 @@ export function escolha({ opcoes, rotulo, aoResponder, embaralhar = false, botao
     if (fim) { botoes.forEach(b => { b.disabled = true; }); verificar.disabled = true; }
   } }, botao || t('verificar'));
   ordem.forEach(i => {
-    const b = h('button', { class: 'opcao', 'aria-pressed': 'false', onclick: () => {
+    const b = h('button', { class: 'opcao', 'data-op': i, 'aria-pressed': 'false', onclick: () => {
       sel = i;
       botoes.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       verificar.disabled = false;
