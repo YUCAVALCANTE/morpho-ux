@@ -6,7 +6,7 @@ Este arquivo registra o que já foi conferido, o que foi corrigido e o que ainda
 
 **Como foi feita:** axe-core 4.14 no Chromium (Playwright), com as regras WCAG 2.0, 2.1 e 2.2 A/AA e as boas práticas do axe. Rodou em três tamanhos: computador (1280 × 900), celular emulado (iPhone 13) e tela estreita de 320 px. Além do axe, o teste confere a rolagem horizontal (reflow, WCAG 1.4.10) e os alvos de toque menores que 24 px (WCAG 2.5.8; links no meio do texto são exceção). O script está em `testes/acessibilidade.mjs` e roda no GitHub a cada envio e a cada pull request (job "acessibilidade"). O teste roda sem rede externa (sem Supabase e sem CDN), como quem joga sem conta.
 
-**Telas auditadas:** abertura (primeira visita), estúdio, módulo ainda não jogável, portfólio, biblioteca, sobre, certificado, as 4 missões jogáveis (abertura e uma etapa de cada), estúdio em inglês e uma página de módulo (`modulos/wireframe/`). O Morpho.ux é uma experiência Studio, com formato próprio; a auditoria segue o formato dele.
+**Telas auditadas:** abertura (primeira visita), estúdio, módulo ainda não jogável, portfólio, biblioteca, sobre, certificado, as missões jogáveis (abertura e uma etapa de cada; a lista no teste cresce com as missões), estúdio em inglês e uma página de módulo (`modulos/wireframe/`). O Morpho.ux é uma experiência Studio, com formato próprio; a auditoria segue o formato dele.
 
 ### O que foi encontrado e corrigido
 

@@ -123,3 +123,68 @@ export function avaliarWireframe(blocos, regras) {
   if (regras.maxGrandes != null && blocos.filter(b => b.tamanho === 'grande').length > regras.maxGrandes) falhas.push('maxGrandes');
   return { ok: !falhas.length, falhas };
 }
+
+// ---------- Módulos 03, 08, 10 e 12: ordenar ----------
+
+// itens: [{id, nivel}]. Uma ordem está certa quando o nível nunca diminui de cima para baixo
+// (itens com o mesmo nível podem ficar em qualquer ordem entre si: há mais de uma resposta válida).
+// Devolve os itens que estão acima de algum item que deveria vir antes deles.
+export function avaliarOrdem(itens, ordem) {
+  const nivel = Object.fromEntries(itens.map(i => [i.id, i.nivel]));
+  const foraDoLugar = ordem.filter((id, i) => ordem.slice(i + 1).some(o => nivel[o] < nivel[id]));
+  const completa = ordem.length === itens.length && itens.every(i => ordem.includes(i.id));
+  return { ok: completa && !foraDoLugar.length, foraDoLugar, certos: ordem.length - foraDoLugar.length, total: itens.length };
+}
+
+// ---------- Módulo 07: estados dos componentes ----------
+
+// componentes: [{id, estados: {estado: 'exige' | 'opcional' | 'nao'}}]; marcados: {idComponente: [estados]}.
+// Faltam os estados exigidos não marcados; sobram os marcados que não se aplicam ao componente.
+export function avaliarEstados(componentes, marcados) {
+  const faltam = [];
+  const sobram = [];
+  for (const c of componentes) {
+    const sel = new Set(marcados[c.id] || []);
+    for (const [estado, regra] of Object.entries(c.estados)) {
+      if (regra === 'exige' && !sel.has(estado)) faltam.push(`${c.id}:${estado}`);
+      if (regra === 'nao' && sel.has(estado)) sobram.push(`${c.id}:${estado}`);
+    }
+  }
+  return { ok: !faltam.length && !sobram.length, faltam, sobram };
+}
+
+// ---------- Módulo 11: métricas de teste ----------
+
+// Lê um número escrito por uma pessoa: "80", "80%", "0,8" ou "4,5".
+export function lerNumero(texto) {
+  const s = String(texto ?? '').trim().replace('%', '').replace(/\s/g, '').replace(',', '.');
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return Number(s);
+}
+
+// campos: [{id, certo, tolerancia}]; respostas: {id: texto}.
+export function avaliarMetricas(campos, respostas) {
+  const vazios = [];
+  const erros = [];
+  for (const c of campos) {
+    const v = lerNumero(respostas[c.id]);
+    if (v === null) vazios.push(c.id);
+    else if (Math.abs(v - c.certo) > (c.tolerancia ?? 0)) erros.push(c.id);
+  }
+  return { ok: !vazios.length && !erros.length, vazios, erros };
+}
+
+// ---------- Projeto final: rubrica ----------
+
+// dimensoes: [{peso}] (somam 100); notas: 0 a 3 por dimensão. Devolve a porcentagem ponderada.
+export function pontuacaoRubrica(dimensoes, notas) {
+  const total = dimensoes.reduce((a, d, i) => a + d.peso * ((notas[i] ?? 0) / 3), 0);
+  return Math.round(total * 10) / 10;
+}
+
+// Calibrar a leitura da rubrica: cada nota pode ficar a até `tolerancia` níveis da referência.
+export function avaliarRubrica(dimensoes, notas, tolerancia = 1) {
+  const vazios = dimensoes.map((_, i) => i).filter(i => notas[i] == null);
+  const longe = dimensoes.map((d, i) => i).filter(i => notas[i] != null && Math.abs(notas[i] - dimensoes[i].referencia) > tolerancia);
+  return { ok: !vazios.length && !longe.length, vazios, longe, porcentagem: pontuacaoRubrica(dimensoes, notas) };
+}

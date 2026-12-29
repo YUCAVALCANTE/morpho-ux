@@ -38,14 +38,14 @@ html.contraste body::before { opacity: .4; }
 
 /* ---------- Estúdio ---------- */
 .atelier { padding-top: 26px; padding-bottom: 40px; }
-.atelier-cab { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 34px; align-items: center; margin-bottom: 22px; }
-.atelier-titulo h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); letter-spacing: -.035em; margin-bottom: .25em; }
-.atelier-titulo p:last-child { max-width: 56ch; color: var(--azul-3); }
-.mesa { position: relative; display: grid; gap: 16px; padding: 26px 26px 22px; border-radius: 26px;
+.mesa { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px 34px; align-items: center; padding: 26px 26px 22px; border-radius: 26px;
   background: var(--mesa); box-shadow: inset 0 0 0 1px var(--mesa-borda), 0 18px 40px rgba(81, 69, 168, .10);
   background-image: linear-gradient(var(--mesa-linha) 1px, transparent 1px), linear-gradient(90deg, var(--mesa-linha) 1px, transparent 1px);
   background-size: 22px 22px; }
+.mesa-brief { display: grid; gap: 18px; min-width: 0; }
 .mesa .btn { justify-self: start; }
+.mesa-tx { margin: 14px 0 0; color: var(--azul-3); }
+.atelier-sobre { max-width: 76ch; margin: 26px 0 0; color: var(--azul-3); }
 
 /* post-it com fita */
 .postit { position: relative; background: var(--postit); border-radius: 3px 3px 14px 3px; padding: 18px 18px 14px; transform: rotate(-.8deg);
@@ -57,57 +57,81 @@ html.contraste body::before { opacity: .4; }
 
 /* amostras de cor (o progresso como paleta) */
 .paleta-rot { margin: 0 0 6px; font-weight: 600; color: var(--azul-3); font-size: .92rem; }
-.paleta-lista { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+.paleta-lista { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .paleta-chip { width: 54px; border-radius: 8px; background: var(--papel-folha); box-shadow: 0 2px 6px rgba(34, 57, 90, .12), inset 0 0 0 1px var(--linha); padding: 4px 4px 3px; text-align: center; }
 .paleta-cor { display: block; height: 34px; border-radius: 5px; background: repeating-linear-gradient(135deg, var(--lavanda) 0 6px, var(--lavanda-clara) 6px 12px); }
 .paleta-chip.cheia .paleta-cor { background: linear-gradient(160deg, #6A5CC8, var(--indigo) 60%, #2F7FA8); }
 .paleta-nome { display: block; font-size: .78rem; font-weight: 700; color: var(--azul); padding-top: 2px; }
 
-/* o prédio */
-.predio { position: relative; margin: 8px 0 34px; padding: 34px 28px 18px; border-radius: 30px; overflow: hidden;
-  background: linear-gradient(180deg, #E4E0F8 0%, #EEEBFA 52%, #F6F4FB 100%);
-  box-shadow: inset 0 0 0 1px var(--mesa-borda); }
-.predio::before { /* sol/janela redonda difusa atrás do prédio */
-  content: ""; position: absolute; width: 46%; aspect-ratio: 1; left: 27%; top: -30%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 66%); pointer-events: none; }
+/* a fachada: o prédio é a abertura, no meio do jardim de íris */
+#conteudo:has(> .fachada) { padding-top: 0; }
+.fachada { position: relative; overflow: hidden; padding: 22px 20px 60px; background: #C4BCF3 url("../img/atelier-jardim.svg") center bottom / max(100%, 1720px) auto no-repeat; }
+.fachada-in { max-width: 1200px; margin: 0 auto; }
+.predio { position: relative; }
 .predio-arte { display: block; width: 100%; height: auto; position: relative; }
-.predio-in { position: relative; }
-.predio-sala { position: absolute; pointer-events: none; }
-.predio-sala .placa { position: absolute; left: 8px; top: 8px; font-size: .74rem; font-weight: 700; color: var(--azul-2); background: rgba(255, 254, 251, .9); padding: 3px 9px; border-radius: 999px; box-shadow: 0 1px 4px rgba(34, 57, 90, .14); }
-.predio-sala .pinos { position: absolute; left: 8px; bottom: 12%; display: flex; gap: 6px; pointer-events: auto; }
+.predio-in { position: relative; container-type: inline-size; }
+/* cada sala é um botão em cima do desenho; o nome e os números ficam na faixa do piso */
+.predio-sala { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; border-radius: 4px; font: inherit; text-align: left; transition: box-shadow .18s, transform .18s; }
+.predio-sala .janela-sala { display: none; }
+.predio-sala:hover, .predio-sala:focus-visible { z-index: 2; box-shadow: 0 0 0 4px #FFFEFB, 0 18px 40px rgba(34, 57, 90, .45); transform: scale(1.025); outline: none; }
+.rodape-sala { display: flex; align-items: center; gap: 8px; height: 14.6%; padding: 0 6px; min-width: 0; border-radius: 0 0 4px 4px; }
+.predio-sala:hover .rodape-sala, .predio-sala:focus-visible .rodape-sala { background: var(--indigo); }
+.rodape-sala .placa { font-size: clamp(.8rem, 1.45cqw, 1rem); font-weight: 700; color: #fff; white-space: nowrap; }
+.rodape-sala .pinos { display: flex; gap: 5px; margin-left: auto; }
+.rodape-sala .voce-aqui { position: static; padding: 2px 9px; font-size: .78rem; background: #8FD6E6; color: #12263F; box-shadow: none; white-space: nowrap; }
+
+/* por dentro: a sala ocupa o quadro e as missões ficam presas na parede */
+.predio.aberto { background: #18304E; max-width: 1000px; margin: 10px auto; scroll-margin-top: 94px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 10px #18304E, 0 24px 50px rgba(34, 57, 90, .3); }
+.interior { position: relative; }
+.interior-parede { background: var(--papel-folha); }
+.interior[hidden], .predio-in[hidden] { display: none; }
+.in-recepcao { --parede: #DDF0F5; --piso: #8FD6E6; }
+.in-pesquisa { --parede: #DCD6F6; --piso: #3F3590; }
+.in-arquitetura { --parede: #EAE6FA; --piso: #C9C2F2; }
+.in-prototipos { --parede: #E6E0F8; --piso: #C9C2F2; }
+.in-interface { --parede: #EFEDFC; --piso: #C9C2F2; }
+.in-testes { --parede: #D5DDEA; --fundo: #1A2F4C; --piso: #0E1E36; }
+.interior-vista { position: relative; overflow: hidden; border-bottom: 10px solid #18304E; }
+.interior-parede { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: 22px 28px 4px; min-width: 0; }
+.interior-parede > h2, .interior-parede > p:not(.sala-conta) { grid-column: 1; }
+.interior-parede > .sala-conta { grid-column: 2; grid-row: 1; align-self: center; }
+.interior-parede > .estacoes { grid-column: 1 / -1; }
+.interior-parede h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: .15em; }
+.interior-parede h2:focus { outline: none; }
+.interior-parede p { margin: 0 0 .3em; color: var(--azul-2); }
+.interior-parede .sala-conta { font-size: .9rem; font-weight: 700; color: var(--indigo-esc); }
+.interior .estacoes { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); padding: 16px 0 20px; }
+.interior-portas { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 18px; background: #18304E; }
+.interior-portas .btn { background: var(--papel-folha); color: var(--indigo-esc); }
+@media (max-width: 760px) { .interior-parede { padding: 18px 16px 4px; grid-template-columns: minmax(0, 1fr); } .interior-parede > .sala-conta { grid-column: 1; grid-row: auto; } .predio.aberto { scroll-margin-top: 150px; } }
 .pino { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 999px; font-weight: 800; font-size: .84rem; text-decoration: none;
   background: var(--papel-folha); color: var(--indigo-esc); box-shadow: 0 3px 10px rgba(34, 57, 90, .22), inset 0 0 0 2px var(--indigo); transition: transform .15s; }
-a.pino:hover, a.pino:focus-visible { transform: translateY(-3px) scale(1.06); }
 .pino-aberto { background: var(--indigo); color: #fff; box-shadow: 0 3px 10px rgba(34, 57, 90, .25); }
 .pino-feito { background: var(--ok-claro); color: var(--ok); box-shadow: 0 3px 10px rgba(34, 57, 90, .2), inset 0 0 0 2px var(--ok); }
 .pino-feito .ic { width: 18px; height: 18px; }
 .pino-obras { background: rgba(255, 254, 251, .78); color: var(--mute); box-shadow: inset 0 0 0 1.5px #9A94BE; border: 0; outline: 1.5px dashed transparent; }
 .pino.aqui { animation: pulsar 2.2s ease-out infinite; }
 @keyframes pulsar { 0% { box-shadow: 0 0 0 0 rgba(81, 69, 168, .55), 0 3px 10px rgba(34, 57, 90, .25); } 70% { box-shadow: 0 0 0 14px rgba(81, 69, 168, 0), 0 3px 10px rgba(34, 57, 90, .25); } 100% { box-shadow: 0 0 0 0 rgba(81, 69, 168, 0), 0 3px 10px rgba(34, 57, 90, .25); } }
-@media (max-width: 760px) {
-  .predio { padding: 18px 10px 8px; margin-bottom: 26px; border-radius: 22px; }
-  .predio-sala { display: none; } /* no celular o prédio é só a vista; as salas vêm na lista */
+.rodape-sala .pino { min-width: 28px; height: 28px; font-size: .8rem; box-shadow: none; }
+.rodape-sala .pino-aberto { background: #FFFEFB; color: var(--indigo-esc); }
+.rodape-sala .pino-obras { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #9A94BE; }
+@media (max-width: 1100px) { .rodape-sala .voce-aqui { display: none; } }
+@media (max-width: 860px) {
+  /* no celular o prédio vira uma torre de três andares, com duas salas por andar */
+  .fachada { padding: 14px 14px 58px; }
+  .predio-arte { display: none; }
+  .predio-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 58px 8px 10px; background: linear-gradient(#18304E, #18304E) 0 50px / 100% 100% no-repeat, url("../img/atelier-iris.svg") -42px 1px / 655px auto no-repeat; border-radius: 0 0 6px 6px; }
+  .predio-in[hidden] { display: none; }
+  .predio-sala { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; min-width: 0; justify-content: flex-start; }
+  .predio-sala .janela-sala { display: block; border-radius: 3px; }
+  .rodape-sala { flex-wrap: wrap; gap: 4px 8px; height: auto; padding: 6px 4px 8px; flex: 1; align-content: flex-start; }
+  .rodape-sala .placa { font-size: .9rem; white-space: normal; line-height: 1.2; }
+  .rodape-sala .pinos { margin-left: 0; width: 100%; }
 }
 
 /* as salas */
-.salas-cab { max-width: 680px; margin-bottom: 16px; }
-.salas-cab h2 { font-size: 1.6rem; }
-.salas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start; }
-.sala { border-radius: 24px; overflow: hidden; background: var(--sala-fundo, var(--lavanda-clara)); box-shadow: inset 0 0 0 1px var(--sala-borda, var(--linha)), 0 12px 30px rgba(81, 69, 168, .08); }
-.sc-recepcao { --sala-fundo: #E6F3F6; --sala-borda: #C9E6EE; }
-.sc-pesquisa { --sala-fundo: #ECE9FA; --sala-borda: #D6D0F3; }
-.sc-arquitetura { --sala-fundo: #F0EEFB; --sala-borda: #DCD7F3; }
-.sc-prototipos { --sala-fundo: #EEEAF8; --sala-borda: #D9D2EF; }
-.sc-interface { --sala-fundo: #F2F0FC; --sala-borda: #DEDAF4; }
-.sc-testes { --sala-fundo: #E7EBF3; --sala-borda: #CDD5E5; }
-.sala-vista { position: relative; }
-.janela-sala { width: 100%; aspect-ratio: 418 / 265; background-repeat: no-repeat; }
-.sala .janela-sala { border-bottom: 6px solid #1E3354; }
+.janela-sala { width: 100%; aspect-ratio: 418 / 262; background-repeat: no-repeat; }
 .voce-aqui { position: absolute; right: 12px; bottom: 16px; background: var(--indigo); color: #fff; font-weight: 700; font-size: .82rem; padding: 5px 12px; border-radius: 999px; box-shadow: 0 6px 16px rgba(34, 57, 90, .3); }
-.sala-placa { padding: 18px 20px 8px; }
-.sala-placa h2 { font-size: 1.28rem; margin-bottom: .2em; }
-.sala-placa p { margin: 0 0 .3em; color: var(--azul-3); font-size: .95rem; }
-.sala-placa .sala-conta { font-size: .86rem; font-weight: 600; color: var(--indigo-esc); }
 .estacoes { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 12px 18px 22px; }
 
 /* estações (módulos): notas presas no quadro da sala */
@@ -117,7 +141,7 @@ a.pino:hover, a.pino:focus-visible { transform: translateY(-3px) scale(1.06); }
 .estacoes .modulo:nth-child(even) .modulo-link { transform: rotate(.45deg); }
 .estacoes .modulo-link:hover { transform: translateY(-3px) rotate(0); box-shadow: 0 14px 26px rgba(34, 57, 90, .14); }
 .estacoes .modulo-link::before { /* alfinete */
-  content: ""; position: absolute; top: 7px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  content: ""; position: absolute; top: -5px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #8C80E0, var(--indigo) 60%, #362C80); box-shadow: 0 2px 3px rgba(34, 57, 90, .35); }
 .estacoes .jogavel .modulo-link { background: var(--papel-folha); }
 .estacoes .concluido .modulo-link { background: linear-gradient(var(--papel-folha), var(--papel-folha)) padding-box; box-shadow: inset 0 0 0 2px #9ED3B7, 0 8px 18px rgba(34, 57, 90, .09); }
@@ -132,7 +156,7 @@ a.pino:hover, a.pino:focus-visible { transform: translateY(-3px) scale(1.06); }
 .estacoes .jogavel .mod-num { background: linear-gradient(160deg, #6A5CC8, var(--indigo)); }
 .estacoes .concluido .mod-num { background: var(--ok); }
 
-@media (max-width: 900px) { .atelier-cab { grid-template-columns: 1fr; gap: 22px; } }
+@media (max-width: 900px) { .mesa { grid-template-columns: minmax(0, 1fr); padding: 24px 18px 20px; } }
 
 /* ---------- a Morpho voando ---------- */
 .morpho-voo { position: absolute; left: 0; top: 0; z-index: 40; width: 72px; height: 58px; pointer-events: none;
@@ -252,5 +276,76 @@ html.calmo .morpho-voo, html.calmo .morpho-voo * { animation: none !important; t
 @media print { .pagina-cert { background: none; box-shadow: none; padding: 0; } }
 @media (prefers-reduced-motion: reduce) { .estacoes .modulo-link, .entrada-portfolio, .personagens li, .postit, .prancheta .cartao-lateral { transform: none !important; } }
 body.na-abertura .morpho-voo { display: none; }
-.missao, .atelier, .salas { overflow-x: clip; overflow-clip-margin: 0; }
+.missao, .atelier { overflow-x: clip; overflow-clip-margin: 0; }
 @media (max-width: 1020px) { .prancheta .cartao-lateral.pergunta, .prancheta .cartao-lateral:nth-child(2) { transform: none; } }
+
+/* ===== Objetos da bancada (dez/2026) =====
+   As etapas viram objetos de papel sobre a prancheta, não caixas de formulário:
+   fichas pautadas (classificar), caderno de contas (métricas), fichas de avaliação
+   com aba (rubrica), telas de papel coladas (protótipo) e mesas de luz (prévias). */
+
+/* ficha pautada: papel, linha de margem e pauta clara */
+.missao .cls-item, .missao .rb-dim {
+  position: relative; border: 0; border-radius: 4px 4px 14px 4px;
+  background:
+    linear-gradient(90deg, transparent 22px, rgba(81, 69, 168, .16) 22px, rgba(81, 69, 168, .16) 23.5px, transparent 23.5px),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(24, 166, 197, .10) 27px 28px),
+    var(--papel);
+  padding: 14px 16px 14px 36px;
+  box-shadow: 0 1px 0 rgba(34, 57, 90, .06), 0 8px 18px rgba(34, 57, 90, .07), inset 0 0 0 1px rgba(34, 57, 90, .05);
+}
+.missao .cls-lista > li:nth-child(odd) .cls-item, .missao .cls-lista > .cls-item:nth-child(odd) { margin-right: 6px; }
+.missao .cls-lista > li:nth-child(even) .cls-item, .missao .cls-lista > .cls-item:nth-child(even) { margin-left: 6px; }
+.missao .cls-item.certo, .missao .rb-dim.certo { box-shadow: inset 4px 0 0 var(--ok), 0 8px 18px rgba(34, 57, 90, .07); }
+.missao .cls-item.errado, .missao .rb-dim.errado { box-shadow: inset 4px 0 0 var(--erro), 0 8px 18px rgba(34, 57, 90, .07); }
+
+/* caderno de contas: espiral à esquerda, pauta, campos sublinhados */
+.missao .met-lista {
+  position: relative; gap: 0; padding: 10px 18px 10px 44px; border-radius: 6px 16px 16px 6px;
+  background: repeating-linear-gradient(180deg, var(--papel) 0 31px, rgba(24, 166, 197, .12) 31px 32px);
+  box-shadow: 0 10px 24px rgba(34, 57, 90, .09), inset 0 0 0 1px rgba(34, 57, 90, .06);
+}
+.missao .met-lista::before {
+  content: ""; position: absolute; left: 12px; top: 14px; bottom: 14px; width: 16px;
+  background: radial-gradient(circle at 8px 8px, var(--lavanda) 0 5px, var(--indigo-claro) 5px 6.5px, transparent 7px) 0 0 / 16px 30px repeat-y;
+}
+.missao .met-item { background: transparent; border: 0; border-radius: 0; padding: 12px 0; border-bottom: 1px dashed rgba(81, 69, 168, .22); }
+.missao .met-item:last-child { border-bottom: 0; }
+.missao .met-item.certo { box-shadow: -14px 0 0 -10px var(--ok); }
+.missao .met-item.errado { box-shadow: -14px 0 0 -10px var(--erro); }
+.missao .met-input { border: 0; border-bottom: 2px solid #6B7488; border-radius: 6px 6px 0 0; background: rgba(243, 241, 252, .7); font-size: 1.05rem; }
+.missao .met-input:focus-visible { border-bottom-color: var(--indigo); background: var(--lavanda-clara); }
+
+/* rubrica: a ficha ganha uma aba com o peso, e o medidor vira post-it */
+.missao .rb-lista { gap: 22px; padding-top: 10px; }
+.missao .rb-peso { position: absolute; top: -13px; right: 18px; padding: 3px 12px; border-radius: 8px 8px 0 0; background: var(--postit-lav); color: var(--indigo-esc); font-weight: 600; }
+.missao .rb-evid { background: rgba(255, 255, 255, .85); }
+.missao .rb-medidor { background: var(--postit); border-radius: 3px 3px 14px 3px; transform: rotate(.7deg); box-shadow: 0 10px 22px rgba(34, 57, 90, .10); padding-top: 20px; }
+.missao .rb-medidor::before { content: ""; position: absolute; top: -10px; left: 50%; width: 80px; height: 20px; transform: translateX(-50%) rotate(-2deg); background: var(--fita); border-radius: 2px; }
+
+/* protótipo: cada tela é um papel colado com fita, ligado à próxima por um tracejado */
+.missao .fx-ligacoes { background: transparent; border: 0; padding: 0; }
+.missao .fx-tela { position: relative; border: 0; border-radius: 4px 4px 14px 4px; background: var(--papel); padding: 18px 16px 14px; margin: 0 0 22px;
+  box-shadow: 0 8px 18px rgba(34, 57, 90, .08), inset 0 0 0 1px rgba(34, 57, 90, .05); }
+.missao .fx-tela::before { content: ""; position: absolute; top: -9px; left: 26px; width: 64px; height: 18px; transform: rotate(-3deg); background: var(--fita); border-radius: 2px; }
+.missao .fx-tela + .fx-tela::after { content: ""; position: absolute; top: -24px; left: 50%; height: 22px; border-left: 2px dashed var(--ciano); }
+.missao .fx-tela legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; }
+.missao .fx-tela legend + * { clear: both; }
+.missao .fx-acao { border: 0; border-top: 1px dashed rgba(81, 69, 168, .2); border-radius: 0; padding: 8px 0 4px; background: transparent; }
+.missao .fx-acao.certo { box-shadow: inset 3px 0 0 var(--ok); padding-left: 10px; }
+.missao .fx-acao.errado { box-shadow: inset 3px 0 0 var(--erro); padding-left: 10px; }
+
+/* mesas de luz: prévias ao vivo sobre vidro quadriculado */
+.missao .fx-teste, .missao .cp-previa, .missao .ord-caminho {
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(81, 69, 168, .06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(81, 69, 168, .06) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(160deg, #F7F5FF, #ECF7FA);
+  box-shadow: inset 0 0 0 1px rgba(81, 69, 168, .14), 0 10px 24px rgba(34, 57, 90, .07);
+}
+@media (prefers-reduced-motion: reduce) { .missao .rb-medidor { transform: none; } }
+html.calmo .missao .rb-medidor { transform: none; }
+@media (max-width: 860px) { .morpho-voo { width: 56px; height: 45px; } }
+@media (max-width: 560px) { .conta-btn { justify-content: center; } }
+@media (max-width: 440px) { .topo-in { gap: 6px; padding-inline: 14px; } .topo .marca img { display: none; } }

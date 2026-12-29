@@ -14,6 +14,7 @@ export function etapa(ctx, def) {
 function prever(ctx, def) {
   const lado = h('div', { class: 'telas-lado' }, def.telas.map(id => MAQUETES[id]()));
   const esc = escolha({
+    fixa: true, // tela A e tela B, na mesma ordem das figuras
     opcoes: def.opcoes.map(o => ({ ...o, ok: true })),
     rotulo: L('Seu palpite', 'Your guess'),
     botao: L('Registrar palpite', 'Save guess'),

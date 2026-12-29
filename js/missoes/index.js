@@ -10,5 +10,10 @@ import * as arvore from './arvore.js';
 import * as estrutura from './estrutura.js';
 import * as wireframe from './wireframe.js';
 import * as conceitos from './conceitos.js';
+import * as ordenar from './ordenar.js';
+import * as estados from './estados.js';
+import * as fluxo from './fluxo.js';
+import * as metricas from './metricas.js';
+import * as rubrica from './rubrica.js';
 
-export const TIPOS = { classificar, telas, evidencia, contraste, sinais, foco, arvore, estrutura, wireframe, conceitos };
+export const TIPOS = { classificar, telas, evidencia, contraste, sinais, foco, arvore, estrutura, wireframe, conceitos, ordenar, estados, fluxo, metricas, rubrica };

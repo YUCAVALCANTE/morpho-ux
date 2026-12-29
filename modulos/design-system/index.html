@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system e estados de componentes: exercício grátis · Morpho.ux</title>
+<meta name="description" content="Exercício grátis de UX, do zero e sem programar: Cada etapa da inscrição do Centro Cultural Aroeira foi feita por uma pessoa diferente. O resultado: três…">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/morpho-ux/modulos/design-system/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Morpho.ux">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Design system e estados de componentes: exercício grátis">
+<meta property="og:description" content="Cada etapa da inscrição do Centro Cultural Aroeira foi feita por uma pessoa diferente. O resultado: três botões principais diferentes, avisos de erro que mudam de cara e ninguém sabe qual é o certo.">
+<meta property="og:url" content="https://yucavalcante.com/morpho-ux/modulos/design-system/">
+<meta property="og:image" content="https://yucavalcante.com/morpho-ux/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morpho, a borboleta azul mentora do curso, ao lado do título Curso de UI e UX grátis">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fontes/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/estudio.css">
+<link rel="stylesheet" href="../../css/paginas.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Design system e estados de componentes: exercício grátis",
+  "description": "Cada etapa da inscrição do Centro Cultural Aroeira foi feita por uma pessoa diferente. O resultado: três botões principais diferentes, avisos de erro que mudam de cara e ninguém sabe qual é o certo.",
+  "url": "https://yucavalcante.com/morpho-ux/modulos/design-system/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "learningResourceType": "Exercício interativo",
+  "timeRequired": "PT14M",
+  "teaches": [
+   "Componente",
+   "Design system",
+   "Token",
+   "Variante",
+   "Estado"
+  ],
+  "image": "https://yucavalcante.com/morpho-ux/img/og.png",
+  "author": {
+   "@type": "Person",
+   "name": "Yury Cavalcante",
+   "url": "https://yucavalcante.com/"
+  },
+  "provider": {
+   "@type": "Organization",
+   "name": "Code Fauna",
+   "url": "https://yucavalcante.com/code-fauna/"
+  },
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Morpho.ux: curso de UI e UX grátis",
+   "url": "https://yucavalcante.com/morpho-ux/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Curso de UI e UX grátis",
+    "item": "https://yucavalcante.com/morpho-ux/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Design system e estados de componentes, na prática",
+    "item": "https://yucavalcante.com/morpho-ux/modulos/design-system/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="pag-topo">
+<a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span aria-hidden="true"> Code Fauna</span></a>
+<a class="pag-marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"> Morpho.ux</a>
+<a class="btn mini alt" href="../../#/missao/um-botao-tres-jeitos">Jogar este módulo</a>
+</header>
+<main id="conteudo" class="pag">
+<nav class="pag-trilha" aria-label="Você está em"><a href="../../">Curso de UI e UX grátis</a> <span aria-hidden="true">›</span> Módulo 07 · Components</nav>
+<h1>Design system e estados de componentes, na prática</h1>
+<p class="pag-lead">Cada etapa da inscrição do Centro Cultural Aroeira foi feita por uma pessoa diferente. O resultado: três botões principais diferentes, avisos de erro que mudam de cara e ninguém sabe qual é o certo.</p>
+<p class="pag-meta">Módulo 07 de 12 · cerca de 14 minutos · grátis, sem cadastro e sem programar</p>
+<p><a class="btn grande" href="../../#/missao/um-botao-tres-jeitos">Jogar este módulo</a></p>
+<section aria-labelledby="t-aprende">
+<h2 id="t-aprende">O que você aprende</h2>
+<p>Design systems, tokens, estados, variantes, padrões e documentação.</p>
+<p>Ao terminar, você consegue: representar estados normal, foco, erro, desabilitado e carregamento quando aplicáveis; justificar exceções.</p>
+</section>
+<section aria-labelledby="t-termos">
+<h2 id="t-termos">Os termos, explicados do zero</h2>
+<p>Antes de qualquer pergunta, a missão apresenta cada termo com uma definição simples e um exemplo. São estes:</p>
+<dl class="pag-termos">
+<div class="pag-termo"><dt>Componente</dt><dd>Uma peça de interface reutilizável, como botão, campo ou aviso, que funciona e aparece do mesmo jeito em todas as telas.<span class="pag-exemplo">No dia a dia: A tomada de casa: em qualquer cômodo, você sabe usar sem pensar.</span></dd></div>
+<div class="pag-termo"><dt>Design system</dt><dd>O conjunto de componentes, tokens e regras de uso de um produto, com documentação, para que todas as telas falem a mesma língua.<span class="pag-exemplo">No dia a dia: As placas de trânsito: mesma forma e cor para o mesmo tipo de aviso, no país inteiro.</span></dd></div>
+<div class="pag-termo"><dt>Token</dt><dd>Uma decisão visual com nome, como uma cor, um raio de canto ou um espaçamento, usada por vários componentes. Mudou o token, mudou em todo lugar.<span class="pag-exemplo">No dia a dia: A receita da casa diz &quot;uma xícara&quot;, e todo mundo usa a mesma xícara.</span></dd></div>
+<div class="pag-termo"><dt>Variante</dt><dd>Uma versão do mesmo componente para outro uso, como botão principal, secundário ou de perigo. Muda a aparência, não o comportamento básico.<span class="pag-exemplo">No dia a dia: O mesmo modelo de camiseta em tamanhos diferentes.</span></dd></div>
+<div class="pag-termo"><dt>Estado</dt><dd>Como o componente aparece em cada situação: normal, com foco do teclado, com erro, desabilitado ou carregando. Só se documentam os estados que fazem sentido para aquele componente.<span class="pag-exemplo">No dia a dia: O semáforo tem três estados; uma placa de &quot;Pare&quot; tem um só, e está tudo certo.</span></dd></div>
+</dl>
+</section>
+<section aria-labelledby="t-etapas">
+<h2 id="t-etapas">Como é a missão</h2>
+<p>Como padronizar botões, campos e avisos, e quais estados cada um precisa documentar?</p>
+<ol class="pag-etapas">
+<li>O inventário do que existe</li>
+<li>Token, variante ou estado?</li>
+<li>Os estados de cada peça</li>
+</ol>
+<p>Depois das etapas, um caso novo mostra se você consegue usar o que aprendeu sozinho, e o que você produziu vai para o seu portfólio.</p>
+</section>
+<section class="pag-fim" aria-labelledby="t-comece">
+<h2 id="t-comece">Pronto para tentar?</h2>
+<p>Seu progresso fica salvo no seu navegador, então dá para parar e voltar de onde parou.</p>
+<p><a class="btn grande" href="../../#/missao/um-botao-tres-jeitos">Jogar este módulo</a> <a class="btn alt" href="../../">Ver o curso completo</a></p>
+</section>
+<section aria-labelledby="t-outros">
+<h2 id="t-outros">Outros módulos que você já pode jogar</h2>
+<ul>
+<li><a href="../diferenca-entre-ui-e-ux/">Diferença entre UI e UX, na prática</a></li>
+<li><a href="../arquitetura-da-informacao/">Arquitetura da informação e card sorting, na prática</a></li>
+<li><a href="../wireframe/">Como fazer um wireframe, na prática</a></li>
+<li><a href="../acessibilidade-digital/">Acessibilidade digital e WCAG, na prática</a></li>
+<li><a href="../pesquisa-com-usuarios/">Pesquisa com usuários e entrevistas, na prática</a></li>
+<li><a href="../jornada-do-usuario/">Jornada do usuário e definição do problema, na prática</a></li>
+<li><a href="../design-responsivo/">Design responsivo e tipografia, na prática</a></li>
+<li><a href="../prototipagem-e-ux-writing/">Prototipagem e mensagens de erro, na prática</a></li>
+<li><a href="../avaliacao-heuristica/">Avaliação heurística, na prática</a></li>
+<li><a href="../teste-de-usabilidade/">Teste de usabilidade e métricas, na prática</a></li>
+<li><a href="../handoff-de-design/">Handoff de design e critérios de aceitação, na prática</a></li>
+<li><a href="../projeto-final-de-ux/">Projeto final de UX para o portfólio</a></li>
+</ul>
+</section>
+</main>
+<footer class="pag-rodape">
+<p>Morpho.ux faz parte da <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a>, jogos gratuitos e open source para aprender tecnologia.
+Código sob AGPL-3.0, conteúdo sob CC BY-NC-SA 4.0. <a href="https://github.com/YUCAVALCANTE/morpho-ux">Código no GitHub</a>.</p>
+<p><a href="https://yucavalcante.com/code-fauna/privacidade/">Privacidade</a> · <a href="https://yucavalcante.com/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

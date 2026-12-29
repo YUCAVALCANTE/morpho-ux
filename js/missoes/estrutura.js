@@ -12,7 +12,7 @@ export function etapa(ctx, def) {
 
   function desenharPrevia() {
     limpar(previa).append(
-      h('p', { class: 'kicker' }, L('Prévia da navegação', 'Navigation preview')),
+      h('p', { class: 'kicker' }, def.rotuloPrevia ? tx(def.rotuloPrevia) : L('Prévia da navegação', 'Navigation preview')),
       h('ul', { class: 'est-grupos' }, def.grupos.map(g => {
         const itens = def.itens.filter(it => atrib[it.id] === g.id);
         return h('li', { class: 'est-grupo' },
@@ -33,12 +33,15 @@ export function etapa(ctx, def) {
       som('clique');
       desenharPrevia();
     } },
-      h('option', { value: '' }, L('Escolha a seção…', 'Choose a section…')),
+      h('option', { value: '' }, def.rotuloEscolha ? tx(def.rotuloEscolha) : L('Escolha a seção…', 'Choose a section…')),
       def.grupos.map(g => h('option', { value: g.id }, tx(g.nome))));
     const fb = h('p', { class: 'cls-fb', 'aria-live': 'polite' });
-    const votos = h('p', { class: 'small est-votos' },
-      h('span', { class: 'est-barra', 'aria-hidden': 'true', style: { '--v': it.votos / 12 } }),
-      L(`${it.votos} de 12 colocaram em "${nomeGrupo(it.grupoVotado)}"`, `${it.votos} of 12 put it in "${nomeGrupo(it.grupoVotado)}"`));
+    // Sem "votos" (ex.: agrupar relatos por afinidade), o cartão mostra só a descrição, se houver.
+    const total = def.participantes || 12;
+    const votos = it.votos ? h('p', { class: 'small est-votos' },
+      h('span', { class: 'est-barra', 'aria-hidden': 'true', style: { '--v': it.votos / total } }),
+      L(`${it.votos} de ${total} colocaram em "${nomeGrupo(it.grupoVotado)}"`, `${it.votos} of ${total} put it in "${nomeGrupo(it.grupoVotado)}"`))
+      : it.desc ? h('p', { class: 'small est-votos' }, tx(it.desc)) : null;
     const linha = h('li', { class: 'est-item' }, h('label', { for: id, class: 'est-nome' }, tx(it.nome)), votos, sel, fb);
     linha._sel = sel; linha._fb = fb;
     return linha;
@@ -73,7 +76,7 @@ export function etapa(ctx, def) {
   desenharPrevia();
   ctx.palco.append(
     h('div', { class: 'est-bancada' },
-      h('ol', { class: 'est-lista', 'aria-label': L('Cartões do card sorting', 'Card sort cards') }, linhas),
+      h('ol', { class: 'est-lista', 'aria-label': def.rotuloLista ? tx(def.rotuloLista) : L('Cartões do card sorting', 'Card sort cards') }, linhas),
       previa),
     h('div', { class: 'acoes' }, verificar));
 
