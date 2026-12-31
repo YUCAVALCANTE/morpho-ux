@@ -272,8 +272,8 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { class: 'btn perigo mini', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('ajApagarQ'); return; }
-    E.apagarTudo(); aplicarAjustes(); anunciar(t('ajApagado')); fechar(); rotear();
-  } }, t('ajApagar'));
+    E.apagarTudo(Conta.usuario()?.id); aplicarAjustes(); anunciar(t('ajApagado')); fechar(); rotear();
+  } }, Conta.usuario() ? L('Apagar todo o progresso, neste aparelho e na conta', 'Erase all progress, on this device and in the account') : t('ajApagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajTitulo')), h('button', { class: 'icbtn', 'aria-label': t('fechar'), onclick: fechar }, ic('x'))),
     h('div', { class: 'aj-linha' }, h('span', {}, t('ajTexto')), tamanhos),
@@ -347,12 +347,21 @@ async function iniciar() {
   rotear();
   // Conta: só conecta se já houver sessão. Ao entrar ou sair, redesenha a tela,
   // menos no meio de uma missão (ali só troca o botão da conta, para não perder a etapa).
-  Conta.iniciarConta(() => {
-    if (location.hash.startsWith('#/missao/')) {
+  // Progresso que chega da conta ou de outra aba não refaz a tela por baixo de quem está respondendo, escrevendo ou navegando nela.
+  let quem = Conta.usuario()?.id;
+  const semAtrapalhar = () => {
+    const trocou = quem !== Conta.usuario()?.id, foco = document.activeElement, main = app.querySelector('main'), campos = 'input, textarea, select';
+    quem = Conta.usuario()?.id;
+    const ocupada = main?.contains(foco) && (trocou ? foco.matches(campos) : foco !== main && !foco.matches('h1'));
+    if (/^#\/missao\//.test(location.hash) || ocupada || (!trocou && (!Conta.telaDeConsulta() || main?.querySelector('input[type="text"], textarea')))) {
       app.querySelector('.conta-btn')?.replaceWith(Conta.botaoConta());
       app.querySelector('.topo .xp')?.replaceChildren(`${E.estado().xp} ${t('xp')}`);
-    } else rotear();
-  });
+      return;
+    }
+    const y = scrollY; rotear(); if (!trocou) scrollTo(0, y);
+  };
+  E.quandoVierDeFora(() => { aplicarAjustes(); semAtrapalhar(); });
+  Conta.iniciarConta(semAtrapalhar);
 }
 
 iniciar();
