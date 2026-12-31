@@ -345,11 +345,9 @@ async function iniciar() {
   window.addEventListener('hashchange', () => { rotear(); depoisDeRotear(); });
   document.querySelector('.pular')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('conteudo')?.focus(); });
   rotear();
-  // Conta opcional: só conecta se já houver sessão. Ao entrar ou sair, redesenha a tela,
+  // Conta: só conecta se já houver sessão. Ao entrar ou sair, redesenha a tela,
   // menos no meio de uma missão (ali só troca o botão da conta, para não perder a etapa).
   Conta.iniciarConta(() => {
-    const voltar = Conta.usuario() && Conta.telaDepoisDoLogin();
-    if (voltar && voltar !== location.hash) { location.hash = voltar; return; }
     if (location.hash.startsWith('#/missao/')) {
       app.querySelector('.conta-btn')?.replaceWith(Conta.botaoConta());
       app.querySelector('.topo .xp')?.replaceChildren(`${E.estado().xp} ${t('xp')}`);
