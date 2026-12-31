@@ -57,3 +57,5 @@ jobs:
         run: node testes/acessibilidade.mjs http://localhost:8000/
       - name: Progresso da conta protegido quando a leitura da nuvem falha
         run: node testes/nuvem.mjs http://localhost:8000/
+      - name: Primeira missão livre e login para continuar
+        run: node testes/porta.mjs http://localhost:8000/

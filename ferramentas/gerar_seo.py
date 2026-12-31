@@ -326,7 +326,7 @@ def pagina(modulo, missao, pag, todos):
 <nav class="pag-trilha" aria-label="Você está em"><a href="../../">Curso de UI e UX grátis</a> <span aria-hidden="true">›</span> Módulo {modulo['n']:02d} · {e(modulo['nome'])}</nav>
 <h1>{e(pag['h1'])}</h1>
 <p class="pag-lead">{e(resumo)}</p>
-<p class="pag-meta">Módulo {modulo['n']:02d} de 12 · cerca de {missao['duracao']} minutos · grátis, sem cadastro e sem programar</p>
+<p class="pag-meta">Módulo {modulo['n']:02d} de 12 · cerca de {missao['duracao']} minutos · grátis, sem programar, com a primeira missão sem conta</p>
 <p><a class="btn grande" href="{jogar}">Jogar este módulo</a></p>
 <section aria-labelledby="t-aprende">
 <h2 id="t-aprende">O que você aprende</h2>
