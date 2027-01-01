@@ -355,3 +355,7 @@ html.calmo .missao .rb-medidor { transform: none; }
 @keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .oi { display: none; } }
 html.calmo .oi { display: none; }
+
+/* clicar na Morpho faz ela falar */
+.mv-corpo img { pointer-events: auto; cursor: pointer; }
+.fala-morpho .retrato { cursor: pointer; }
