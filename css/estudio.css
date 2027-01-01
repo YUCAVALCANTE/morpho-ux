@@ -817,3 +817,10 @@ html.calmo .cp-giro { animation: none; }
 /* tabela do painel rola dentro da janela em telas estreitas */
 .pn-rolar { overflow-x: auto; }
 .pn-rolar:focus-visible { outline: 3px solid var(--indigo); outline-offset: -3px; }
+
+/* o nível alcançado entra como quadro na parede: pendura torto e é endireitado; uma vez só */
+.resultado .res-nivel { transform-origin: 50% 0; }
+.resultado .res-nivel { animation: quadro-pendura 1.1s ease-in-out .35s both; }
+@keyframes quadro-pendura { 0% { opacity: 0; transform: translateY(-22px) rotate(-5deg); } 35% { opacity: 1; transform: translateY(0) rotate(-5deg); } 55% { transform: rotate(-5deg); } 76% { transform: rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .resultado .res-nivel { animation: none; } }
+html.calmo .resultado .res-nivel { animation: none; }
