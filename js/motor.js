@@ -5,6 +5,7 @@ import { oiDaTela } from './espera.js';
 import { t, tx } from './i18n.js';
 import { h, ic, fala, retorno, escolha, anunciar, som, limpar } from './ui.js';
 import * as E from './estado.js';
+import { vozDoBicho } from './voz.js';
 import { TIPOS } from './missoes/index.js';
 import { reverTermos, termosDaEtapa } from './missoes/conceitos.js';
 import { salaDoModulo, janelaSala, pousar, reagir } from './atelier.js';
@@ -278,6 +279,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   }
 
   function faseResultado() {
+    setTimeout(() => { if (bancada.isConnected && bancada.querySelector('.resultado')) vozDoBicho(); }, 1600); // depois da música, a Morpho comemora
     montarPistas(null);
     const n = E.nivel(def.id, def);
     const m = E.missao(def.id);

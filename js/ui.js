@@ -45,7 +45,7 @@ export function calmo() {
   return estado().ajustes.movimento || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Sons curtos sintetizados (nada de arquivos). Desligados por padrão; nada essencial depende deles.
+// Sons curtos sintetizados (nada de arquivos). Desligam nos ajustes; nada essencial depende deles.
 let ctxAudio;
 export function som(tipo) {
   if (!estado().ajustes.som) return;

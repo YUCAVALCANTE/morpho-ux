@@ -9,7 +9,7 @@ function novo() {
     versao: VERSAO,
     lang: null,
     viuAbertura: false,
-    ajustes: { texto: 'normal', contraste: false, movimento: false, som: false },
+    ajustes: { texto: 'normal', contraste: false, movimento: false, som: true },
     missoes: {}, // id -> {etapas:{}, transf:null, portfolio:null, erros:[], previsoes:[], concluida:false, xp:0}
     notas: {},
     notasEm: {}, // quando cada nota foi escrita

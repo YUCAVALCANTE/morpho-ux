@@ -4,6 +4,7 @@ import { h, ic, anunciar, limpar, fala } from './ui.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import * as Conta from './conta.js';
+import { vozDoBicho, ligarVoz } from './voz.js';
 import { telaCertificado, situacaoCurso } from './certificado.js';
 import { predio, pousar, faixaSala, salaDoModulo, janelaSala } from './atelier.js';
 
@@ -29,8 +30,11 @@ async function carregarConteudo() {
 const dois = n => String(n).padStart(2, '0');
 
 // ---------- ajustes visuais ----------
+// clicar no bicho, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.morpho-voo, .fala-morpho .retrato')) vozDoBicho(); });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
+  ligarVoz(a.somBicho ?? a.som); // quem já jogava sem som continua sem som
   const r = document.documentElement;
   r.classList.toggle('texto-maior', a.texto === 'maior');
   r.classList.toggle('texto-grande', a.texto === 'grande');
@@ -256,12 +260,13 @@ function abrirAjustes() {
   const a = E.estado().ajustes;
   const voltarFoco = document.activeElement;
   const fechar = () => { dlg.close(); dlg.remove(); voltarFoco?.focus?.(); };
-  const alternar = (chave, rotulo) => {
+  a.somBicho ??= a.som;
+  const alternar = (chave, rotulo, depois) => {
     const b = h('button', { class: 'alternar', role: 'switch', 'aria-checked': String(!!a[chave]), onclick: () => {
       a[chave] = !a[chave];
       b.setAttribute('aria-checked', String(a[chave]));
       b.querySelector('.estado').textContent = a[chave] ? t('ligado') : t('desligado');
-      E.salvar(); aplicarAjustes();
+      E.salvar(); aplicarAjustes(); depois?.();
     } }, h('span', {}, rotulo), h('span', { class: 'estado' }, a[chave] ? t('ligado') : t('desligado')));
     return b;
   };
@@ -279,7 +284,8 @@ function abrirAjustes() {
     h('div', { class: 'aj-linha' }, h('span', {}, t('ajTexto')), tamanhos),
     alternar('contraste', t('ajContraste')),
     alternar('movimento', t('ajMovimento')),
-    alternar('som', t('ajSom')),
+    alternar('som', L('Sons do jogo', 'Game sounds')),
+    alternar('somBicho', L('Som do bicho', 'Animal sounds'), vozDoBicho),
     h('p', { class: 'small' }, t('ajSalvo')),
     apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
