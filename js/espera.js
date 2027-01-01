@@ -53,5 +53,5 @@ export function oiDaTela(tela, bichos, reage) {
     oi.style.left = `${Math.max(8, Math.min(innerWidth - 80, r.left + r.width * 0.8))}px`; oi.style.top = `${Math.max(8, r.top - (r.height < 80 ? 26 : 8))}px`;
     reage(b);
   });
-  quemEsta = quem;
+  quemEsta = () => quem()?.querySelector('.mv-corpo') || quem(); // a borboleta voa por transform: quem se inclina é o corpo dela, e não o lugar do voo
 }
