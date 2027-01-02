@@ -137,7 +137,7 @@ export function telaCertificado(main, C, { aoMudarConta } = {}) {
         if (e.motivo === 'nome_invalido') erro.textContent = t('certErroNome');
         else if (e.motivo === 'curso_incompleto') erro.textContent = t('certErroIncompleto', { a: e.feitos ?? '?', b: e.minimo ?? sit.missoes.length });
         else if (e.motivo === 'precisa_entrar') { erro.textContent = t('certEntrarTx'); aoMudarConta?.(); }
-        else erro.textContent = t('certErroRede');
+        else erro.textContent = e.texto || t('certErroRede');
       }
     } },
       h('label', { for: id }, t('certNome')),
