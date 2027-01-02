@@ -1,4 +1,5 @@
 // Morpho.ux: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço (#/...).
+import './cuidados.js';
 import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
 import { h, ic, anunciar, limpar, fala, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
