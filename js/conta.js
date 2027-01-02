@@ -13,7 +13,7 @@
 // Não há nenhuma chave secreta neste repositório.
 
 import { t, L } from './i18n.js';
-import { h, ic, anunciar } from './ui.js';
+import { h, ic, anunciar, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
 
 const NUVEM = {
@@ -296,8 +296,9 @@ export function abrirConta(erro = '', pedir = false) {
   dlg.showModal();
 
   if (U) {
-    let confirmar = false;
-    const apagar = h('button', { class: 'btn perigo mini', onclick: async () => {
+    let confirmar = false; const separado = cliqueSeparado();
+    const apagar = h('button', { class: 'btn perigo mini', onclick: async e => {
+      if (!separado(e)) return;
       if (!confirmar) { confirmar = true; apagar.textContent = t('apagarContaQ'); aviso.hidden = false; return; }
       apagar.disabled = true;
       const ok = await apagarConta();

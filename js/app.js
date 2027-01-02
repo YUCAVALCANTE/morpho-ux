@@ -1,6 +1,6 @@
 // Morpho.ux: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço (#/...).
 import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
-import { h, ic, anunciar, limpar, fala } from './ui.js';
+import { h, ic, anunciar, limpar, fala, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import * as Conta from './conta.js';
@@ -274,8 +274,9 @@ function abrirAjustes() {
     a.texto = k; E.salvar(); aplicarAjustes();
     tamanhos.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
   } }, t(k))));
-  let confirmar = false;
-  const apagar = h('button', { class: 'btn perigo mini', onclick: () => {
+  let confirmar = false; const separado = cliqueSeparado();
+  const apagar = h('button', { class: 'btn perigo mini', onclick: e => {
+    if (!separado(e)) return;
     if (!confirmar) { confirmar = true; apagar.textContent = t('ajApagarQ'); return; }
     E.apagarTudo(Conta.usuario()?.id); aplicarAjustes(); anunciar(t('ajApagado')); fechar(); rotear();
   } }, Conta.usuario() ? L('Apagar todo o progresso, neste aparelho e na conta', 'Erase all progress, on this device and in the account') : t('ajApagar'));
